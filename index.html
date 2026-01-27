@@ -426,6 +426,28 @@
             gap: 2.5rem;
         }
 
+        .card-image {
+            height: 180px;
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--glass-border);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            image-rendering: -webkit-optimize-contrast; /* Enhance clarity */
+        }
+
+        .experience-card:hover .card-image img, .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
         .experience-header {
             display: flex;
             justify-content: space-between;
@@ -501,20 +523,12 @@
             height: 100%;
             object-fit: cover;
             transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            image-rendering: -webkit-optimize-contrast; /* Enhance clarity */
         }
 
         .project-card:hover .project-image img {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
-
-        /* Specific Project Backgrounds (for backwards compatibility if needed) */
-        .tunisco-bg { background-image: url('prog.png'); background-size: cover; background-position: center; }
-        .wizard-world-bg { background-image: url('wizard.png'); background-size: cover; background-position: center; }
-        .mars-bg { background-image: url('mars.png'); background-size: cover; background-position: center; }
-        .hangman-bg { background-image: url('hangman.png'); background-size: cover; background-position: center; }
-        .vmd-bg { background-image: url('vmd.png'); background-size: cover; background-position: center; }
-        .progress-engineering-bg { background-image: url('prog.png'); background-size: cover; background-position: center; }
-        .tis-bg { background-image: url('tis.png'); background-size: cover; background-position: center; }
 
         /* Skills */
         .skills-grid {
@@ -830,7 +844,10 @@
             <h2 class="section-title">Experience</h2>
             <p class="section-subtitle">My professional journey through internships and industrial environments</p>
             <div class="experience-grid">
-                <div class="experience-card vmd-bg">
+                <div class="experience-card">
+                    <div class="card-image">
+                        <img src="vmd.png" alt="VMD">
+                    </div>
                     <div class="experience-header">
                         <h3>Summer Internship - VMD</h3>
                         <span class="experience-date">2025</span>
@@ -846,7 +863,10 @@
                     </div>
                 </div>
                 
-                <div class="experience-card progress-engineering-bg">
+                <div class="experience-card">
+                    <div class="card-image">
+                        <img src="prog.png" alt="Progress Engineering">
+                    </div>
                     <div class="experience-header">
                         <h3>Summer Internship - Progress Engineering</h3>
                         <span class="experience-date">2025</span>
@@ -862,7 +882,10 @@
                     </div>
                 </div>
                 
-                <div class="experience-card tis-bg">
+                <div class="experience-card">
+                    <div class="card-image">
+                        <img src="tis.png" alt="TIS-ALL Circuits">
+                    </div>
                     <div class="experience-header">
                         <h3>Observation Internship - TIS-ALL Circuits</h3>
                         <span class="experience-date">2024</span>
@@ -887,7 +910,10 @@
             <h2 class="section-title">Certifications</h2>
             <p class="section-subtitle">Professional credentials and academic milestones</p>
             <div class="experience-grid">
-                <div class="experience-card redhat-card">
+                <div class="experience-card">
+                    <div class="card-image">
+                        <img src="red.jpg" alt="RHCSA">
+                    </div>
                     <div class="experience-header">
                         <h3>RHCSA - System Administrator</h3>
                         <span class="experience-date">2024</span>
@@ -903,6 +929,9 @@
                 </div>
                 
                 <div class="experience-card">
+                    <div class="card-image">
+                        <img src="pic.png" alt="Deutsch Zertifikat">
+                    </div>
                     <div class="experience-header">
                         <h3>Deutsch Zertifikat A2</h3>
                         <span class="experience-date">2024</span>
@@ -916,7 +945,10 @@
                     </div>
                 </div>
                 
-                <div class="experience-card python-cert-card">
+                <div class="experience-card">
+                    <div class="card-image">
+                        <img src="python.png" alt="Python Certification">
+                    </div>
                     <div class="experience-header">
                         <h3>PCAP™ - Associate Python Programmer</h3>
                         <span class="experience-date">2024</span>
