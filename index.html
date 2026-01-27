@@ -186,17 +186,18 @@
             height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: flex-start;
-            text-align: left;
+            justify-content: center;
+            text-align: center;
             position: relative;
             overflow: hidden;
-            padding-left: 8%;
+            padding: 0 2rem;
         }
 
         .hero-content {
             max-width: 1200px;
             padding: 0 2rem;
             animation: fadeInUp 1s ease;
+            width: 100%;
         }
 
         .hero-subtitle {
@@ -205,7 +206,7 @@
             margin-bottom: 1rem;
             opacity: 0;
             animation: fadeInUp 1s ease 0.2s forwards;
-            text-align: left;
+            text-align: center;
         }
 
         .hero h1 {
@@ -221,13 +222,13 @@
             letter-spacing: -0.02em;
             line-height: 1.1;
             text-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
-            text-align: left;
+            text-align: center;
         }
 
         .hero-main {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: center;
             gap: 3rem;
             flex-wrap: nowrap;
             margin-bottom: 2rem;
@@ -260,12 +261,13 @@
             font-weight: 400;
             letter-spacing: -0.01em;
             line-height: 1.6;
+            text-align: center;
         }
 
         .hero-buttons {
             display: flex;
             gap: 1rem;
-            justify-content: flex-start;
+            justify-content: center;
             flex-wrap: wrap;
             opacity: 0;
             animation: fadeInUp 1s ease 0.8s forwards;
@@ -1255,20 +1257,20 @@
 
             .hero {
                 padding: 0 5%;
-                justify-content: flex-start;
-                text-align: left;
+                justify-content: center;
+                text-align: center;
             }
 
             .hero h1 {
                 font-size: clamp(2.5rem, 12vw, 4rem);
                 margin-bottom: 1rem;
-                text-align: left;
+                text-align: center;
             }
 
             .hero-main {
                 gap: 1.5rem;
                 flex-wrap: wrap;
-                justify-content: flex-start;
+                justify-content: center;
             }
 
             .hero-profile-img {
@@ -1279,7 +1281,7 @@
             .hero-description {
                 font-size: 1.2rem;
                 margin-bottom: 2rem;
-                text-align: left;
+                text-align: center;
             }
 
             .about-content {
@@ -1290,7 +1292,7 @@
 
             .hero-buttons {
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: center;
                 gap: 1rem;
             }
 
@@ -1970,7 +1972,6 @@
             <div class="floating-icon"><i class="fab fa-php"></i></div>
         </div>
         <div class="hero-content">
-            <p class="hero-subtitle">Hello, I'm</p>
             <div class="hero-main">
                 <img src="profile.jpg" alt="Mohamed Raed BOUHALI" class="hero-profile-img">
                 <h1>Mohamed Raed BOUHALI</h1>
