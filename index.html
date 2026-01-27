@@ -590,6 +590,66 @@
             visibility: hidden;
         }
 
+        /* Python Certification Card Hover Effect */
+        .python-cert-card {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .python-cert-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('python.png') center/contain no-repeat;
+            background-size: 85% auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 20px;
+            z-index: 1;
+        }
+
+        .python-cert-card::before {
+            content: 'PCAP™ – Certified Associate Python Programmer';
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+            max-width: 85%;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+            line-height: 1.2;
+        }
+
+        .python-cert-card:hover::after {
+            opacity: 1;
+        }
+
+        .python-cert-card:hover::before {
+            opacity: 1;
+        }
+
+        .python-cert-card .experience-header,
+        .python-cert-card .experience-content {
+            transition: opacity 0.3s ease;
+        }
+
+        .python-cert-card:hover .experience-header,
+        .python-cert-card:hover .experience-content {
+            opacity: 0;
+            visibility: hidden;
+        }
+
         .about-image {
             position: relative;
         }
@@ -1970,6 +2030,16 @@
             <div class="floating-icon"><i class="fab fa-redhat"></i></div>
             <div class="floating-icon"><i class="fab fa-java"></i></div>
             <div class="floating-icon"><i class="fab fa-php"></i></div>
+            <div class="floating-icon"><i class="fas fa-terminal"></i></div>
+            <div class="floating-icon"><i class="fas fa-code"></i></div>
+            <div class="floating-icon"><i class="fas fa-microchip"></i></div>
+            <div class="floating-icon"><i class="fas fa-server"></i></div>
+            <div class="floating-icon"><i class="fas fa-cloud"></i></div>
+            <div class="floating-icon"><i class="fas fa-cogs"></i></div>
+            <div class="floating-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="floating-icon"><i class="fas fa-network-wired"></i></div>
+            <div class="floating-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="floating-icon"><i class="fas fa-file-code"></i></div>
         </div>
         <div class="hero-content">
             <div class="hero-main">
@@ -2127,6 +2197,21 @@
                                 <li>Intercultural Competence: Demonstrated ability to engage with a new language and culture.
 
                                 </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="experience-card python-cert-card">
+                        <div class="experience-header">
+                            <h3>PCAP™ – Certified Associate Python Programmer</h3>
+                            <span class="experience-date">2024</span>
+                        </div>
+                        <div class="experience-content">
+                            <ul>
+                                <li>Module 1: Modules, Packages, and PIP</li>
+                                <li>Module 2: Exceptions, Strings, and List Methods</li>
+                                <li>Module 3: Object-Oriented Programming (OOP)</li>
+                                <li>Module 4: Miscellaneous (Generators, Closures, and File I/O)</li>
                             </ul>
                         </div>
                     </div>
