@@ -511,29 +511,35 @@
             filter: brightness(1.2) contrast(1.1);
         }
 
-        /* Experience & Certificate Backgrounds */
-        .experience-card[class*="-bg"], 
-        .experience-card[class*="-card"],
-        .experience-card.deutsch-card {
+        /* Experience & Certificate Backgrounds (Appear on Hover) */
+        .experience-card::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 80px;
+            height: 80px;
             background-repeat: no-repeat;
-            background-position: calc(100% - 2rem) 2rem;
-            background-size: 80px auto;
-            background-image: none; /* Default */
+            background-position: center;
+            background-size: contain;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 1;
+            filter: grayscale(0.2) brightness(1.1);
         }
 
-        .vmd-bg { background-image: url('vmd.png') !important; }
-        .progress-engineering-bg { background-image: url('prog.png') !important; }
-        .tis-bg { background-image: url('tis.png') !important; }
-        
-        .redhat-card { background-image: url('red.jpg') !important; }
-        .python-cert-card { background-image: url('python.png') !important; }
-        .deutsch-card { background-image: url('pic.png') !important; }
-
-        .experience-card:hover[class*="-bg"], 
-        .experience-card:hover[class*="-card"],
-        .experience-card:hover.deutsch-card {
-            background-size: 90px auto;
+        .experience-card:hover::after {
+            opacity: 1;
+            transform: scale(1.1) rotate(5deg);
         }
+
+        .vmd-bg::after { background-image: url('vmd.png'); }
+        .progress-engineering-bg::after { background-image: url('prog.png'); }
+        .tis-bg::after { background-image: url('tis.png'); }
+        .redhat-card::after { background-image: url('red.jpg'); }
+        .python-cert-card::after { background-image: url('python.png'); }
+        .deutsch-card::after { background-image: url('pic.png'); }
 
         /* Skills */
         .skills-grid {
@@ -921,7 +927,7 @@
                     </div>
                 </div>
                 
-                <div class="experience-card">
+                <div class="experience-card deutsch-card">
                     <div class="experience-header">
                         <h3>Deutsch Zertifikat A2</h3>
                         <span class="experience-date">2024</span>
