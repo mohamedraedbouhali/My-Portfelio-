@@ -12,26 +12,26 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none !important;
         }
 
         :root {
-            --bg-deep: #030308;
-            --bg-alt: #08081a;
-            --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.5);
-            --secondary: #a855f7;
-            --secondary-glow: rgba(168, 85, 247, 0.5);
-            --accent: #06b6d4;
-            --accent-glow: rgba(6, 182, 212, 0.5);
-            
-            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-            --secondary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --bg-deep: #03151d;
+            --bg-alt: #0b2733;
+            --primary: #10b981;
+            --primary-rgb: 16, 185, 129;
+            --primary-glow: rgba(16, 185, 129, 0.45);
+            --secondary: #22d3ee;
+            --secondary-glow: rgba(34, 211, 238, 0.45);
+            --accent: #f97316;
+            --accent-glow: rgba(249, 115, 22, 0.42);
+
+            --primary-gradient: linear-gradient(135deg, #10b981 0%, #22d3ee 55%, #f97316 100%);
+            --secondary-gradient: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 100%);
             --text-main: #f8fafc;
-            --text-dim: #94a3b8;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            --text-dim: #9bb8c6;
+            --glass-bg: rgba(11, 39, 51, 0.45);
+            --glass-border: rgba(125, 211, 252, 0.2);
+            --card-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
             --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
@@ -39,7 +39,11 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             line-height: 1.6;
             color: var(--text-main);
-            background: var(--bg-deep);
+            background:
+                radial-gradient(1200px 800px at 8% 8%, rgba(16, 185, 129, 0.12), transparent 45%),
+                radial-gradient(900px 700px at 88% 12%, rgba(34, 211, 238, 0.12), transparent 48%),
+                radial-gradient(1100px 800px at 50% 100%, rgba(249, 115, 22, 0.09), transparent 60%),
+                var(--bg-deep);
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
@@ -73,9 +77,9 @@
 
         /* Custom Cursor */
         .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background: #fff;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.9);
             position: fixed;
             top: 0;
             left: 0;
@@ -83,24 +87,28 @@
             z-index: 10001;
             pointer-events: none;
             mix-blend-mode: difference;
+            will-change: transform;
+            display: none;
         }
 
         .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 2px solid rgba(255, 255, 255, 0.5);
+            width: 26px;
+            height: 26px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
             position: fixed;
             top: 0;
             left: 0;
             border-radius: 50%;
             z-index: 10000;
             pointer-events: none;
-            transition: transform 0.15s ease-out;
+            transition: transform 0.12s ease-out, border-color 0.12s ease-out, background 0.12s ease-out;
+            will-change: transform;
+            display: none;
         }
 
         .cursor-outline.hover {
-            transform: scale(2);
-            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.35);
+            background: rgba(255, 255, 255, 0.06);
             border-color: #fff;
         }
 
@@ -130,7 +138,7 @@
             transform: translateX(-50%);
             z-index: 1000;
             padding: 0.5rem;
-            background: rgba(3, 3, 8, 0.7);
+            background: rgba(4, 22, 31, 0.78);
             backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 100px;
@@ -140,7 +148,7 @@
 
         nav:hover {
             border-color: var(--primary-glow);
-            box-shadow: 0 0 30px rgba(99, 102, 241, 0.15);
+            box-shadow: 0 0 30px rgba(var(--primary-rgb), 0.18);
         }
 
         .nav-links {
@@ -148,6 +156,40 @@
             list-style: none;
             gap: 0.25rem;
             align-items: center;
+        }
+
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-left: 0.35rem;
+            padding-left: 0.35rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .lang-btn {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 0.35rem 0.65rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+
+        .lang-btn.active {
+            color: #021014;
+            background: var(--secondary-gradient);
+            border-color: transparent;
+            box-shadow: 0 8px 20px rgba(34, 211, 238, 0.26);
         }
 
         .nav-links a {
@@ -178,54 +220,226 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: 6rem 2rem 3rem;
             position: relative;
             overflow: hidden;
         }
 
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(20px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero::before {
+            width: 420px;
+            height: 420px;
+            top: 8%;
+            left: -120px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
+        }
+
+        .hero::after {
+            width: 520px;
+            height: 520px;
+            right: -180px;
+            bottom: -120px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.12), transparent 68%);
+        }
+
         .hero-content {
-            text-align: center;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
             z-index: 2;
         }
 
         .hero-main {
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
             align-items: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
+            gap: 5rem;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.48rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 230, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #d9f4ff;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 10px 28px rgba(7, 17, 27, 0.2);
+            backdrop-filter: blur(14px);
+        }
+
+        .hero-kicker::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 12px var(--primary-glow);
         }
 
         .hero-profile-container {
             position: relative;
-            width: 200px;
-            height: 200px;
+            width: min(520px, 100%);
+            height: 580px;
+            margin-left: auto;
+            border-radius: 44px;
+            padding: 18px;
+            background: linear-gradient(145deg, rgba(248, 252, 255, 0.72), rgba(228, 244, 255, 0.42));
+            border: 1px solid rgba(148, 230, 255, 0.25);
+            box-shadow: 0 30px 70px rgba(1, 12, 18, 0.28);
+            overflow: hidden;
+            animation: heroFloat 6.5s ease-in-out infinite;
+        }
+
+        .hero-profile-container::before {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border-radius: 30px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.15));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-profile-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 44px;
+            background: radial-gradient(circle at 22% 20%, rgba(16, 185, 129, 0.14), transparent 32%), radial-gradient(circle at 78% 76%, rgba(249, 115, 22, 0.12), transparent 28%);
+            animation: heroShine 7.5s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-profile-ring {
+            position: absolute;
+            inset: 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: linear-gradient(155deg, rgba(203, 251, 235, 0.3), rgba(207, 232, 255, 0.18) 45%, rgba(229, 220, 255, 0.24));
+            z-index: 2;
+        }
+
+        .hero-profile-shell {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            background: linear-gradient(145deg, rgba(11, 39, 51, 0.28), rgba(11, 39, 51, 0.16));
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+            z-index: 3;
         }
 
         .hero-profile-img {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
+            border-radius: 30px;
             object-fit: cover;
-            border: 5px solid var(--bg-deep);
-            box-shadow: 0 0 0 5px var(--primary-glow), 0 20px 40px rgba(0,0,0,0.5);
+            object-position: center top;
+            border: none;
+            box-shadow: none;
             transition: var(--transition);
-            z-index: 2;
-            position: relative;
+            filter: contrast(1.06) saturate(1.04);
+        }
+
+        .hero-profile-container:hover .hero-profile-img {
+            transform: scale(1.025);
+            filter: contrast(1.1) saturate(1.08);
         }
 
         .profile-glow {
             position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            background: var(--primary-gradient);
-            border-radius: 50%;
-            filter: blur(20px);
-            opacity: 0.3;
-            z-index: 1;
-            animation: pulse 4s infinite alternate;
+            top: -100px;
+            left: -100px;
+            right: -100px;
+            bottom: -100px;
+            background: radial-gradient(circle at 35% 35%, rgba(34, 211, 238, 0.2), transparent 58%), radial-gradient(circle at 75% 70%, rgba(249, 115, 22, 0.15), transparent 60%);
+            border-radius: 60px;
+            filter: blur(38px);
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        .hero-badge {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.58rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(191, 220, 238, 0.65);
+            color: #d8f6ff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: #304356;
+            letter-spacing: 0.02em;
+            z-index: 5;
+            box-shadow: 0 14px 34px rgba(7, 17, 27, 0.12);
+            backdrop-filter: blur(8px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .hero-profile-container:hover .hero-badge {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(7, 17, 27, 0.26);
+        }
+
+        .hero-badge-top {
+            top: 62px;
+            right: -18px;
+        }
+
+        .hero-badge-bottom {
+            bottom: 52px;
+            left: -16px;
+        }
+
+        .hero-badge i {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: linear-gradient(135deg, #10b981 0%, #22d3ee 100%);
+            font-size: 0.75rem;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        @keyframes heroShine {
+            0%, 30% { left: -70%; opacity: 0; }
+            45% { opacity: 1; }
+            60% { left: 125%; opacity: 0.7; }
+            100% { left: 125%; opacity: 0; }
         }
 
         @keyframes pulse {
@@ -233,20 +447,64 @@
             100% { transform: scale(1.05); opacity: 0.4; }
         }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 5.5rem);
-            font-weight: 800;
-            margin: 0;
-            background: linear-gradient(to bottom, #fff 40%, #94a3b8);
+        .hero-meta {
+            color: #b9d0dc;
+            font-size: 1rem;
+            margin-top: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            min-width: 130px;
+            padding: 1rem 1.1rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(191, 220, 238, 0.16);
+            box-shadow: 0 16px 32px rgba(7, 17, 27, 0.16);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1;
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-            letter-spacing: -0.04em;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.72rem;
+            color: #bdd4df;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7.8vw, 5.9rem);
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, #f8fcff 0%, #d8f6ff 45%, #7b61ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 0.96;
+            letter-spacing: -0.05em;
+            text-shadow: 0 10px 26px rgba(1, 12, 18, 0.2);
         }
 
         .hero-description {
-            font-size: 1.25rem;
-            color: var(--text-dim);
+            font-size: 1.12rem;
+            color: #d2dee7;
             max-width: 650px;
             margin: 1.5rem auto 2.5rem;
             min-height: 3rem;
@@ -276,8 +534,8 @@
 
         /* Buttons */
         .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 14px;
+            padding: 0.95rem 2.25rem;
+            border-radius: 999px;
             font-weight: 600;
             text-decoration: none;
             transition: var(--transition);
@@ -293,25 +551,25 @@
         .btn-primary {
             background: var(--primary-gradient);
             color: #fff;
-            box-shadow: 0 10px 25px var(--primary-glow);
+            box-shadow: 0 16px 34px rgba(16, 185, 129, 0.24);
         }
 
         .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px var(--primary-glow);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px rgba(16, 185, 129, 0.3);
         }
 
         .btn-secondary {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(191, 220, 238, 0.18);
+            color: #eaf6fb;
+            backdrop-filter: blur(14px);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(148, 230, 255, 0.35);
+            transform: translateY(-4px);
         }
 
         /* Sections */
@@ -332,7 +590,7 @@
             margin-bottom: 1.5rem;
             text-align: center;
             letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #fff 0%, #64748b 100%);
+            background: linear-gradient(135deg, #f1fffc 0%, #89aec0 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -375,7 +633,7 @@
             height: 100%;
             top: 0;
             left: 0;
-            background: radial-gradient(600px circle at var(--x) var(--y), rgba(99, 102, 241, 0.15), transparent 40%);
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(var(--primary-rgb), 0.18), transparent 40%);
             opacity: 0;
             transition: opacity 0.5s;
             pointer-events: none;
@@ -435,14 +693,14 @@
         }
 
         .experience-date {
-            background: rgba(99, 102, 241, 0.1);
+            background: rgba(var(--primary-rgb), 0.14);
             color: var(--primary);
             padding: 0.4rem 0.8rem;
             border-radius: 8px;
             font-size: 0.75rem;
             font-weight: 700;
             white-space: nowrap;
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(var(--primary-rgb), 0.3);
             backdrop-filter: blur(4px);
         }
 
@@ -464,6 +722,38 @@
             left: 0;
             color: var(--primary);
             font-weight: bold;
+        }
+
+        html[dir="rtl"] .hero-text,
+        html[dir="rtl"] .about-text,
+        html[dir="rtl"] .experience-header,
+        html[dir="rtl"] .experience-content,
+        html[dir="rtl"] .project-content {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .hero-buttons,
+        html[dir="rtl"] .about-text .hero-buttons {
+            justify-content: flex-end !important;
+        }
+
+        html[dir="rtl"] .experience-content li {
+            padding-left: 0;
+            padding-right: 1.5rem;
+        }
+
+        html[dir="rtl"] .experience-content li::before {
+            left: auto;
+            right: 0;
+        }
+
+        html[dir="rtl"] .lang-switcher {
+            margin-left: 0;
+            padding-left: 0;
+            margin-right: 0.35rem;
+            padding-right: 0.35rem;
+            border-left: 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         /* Project Cards */
@@ -537,8 +827,36 @@
         .vmd-bg::after { background-image: url('vmd.png'); }
         .progress-engineering-bg::after { background-image: url('prog.png'); }
         .tis-bg::after { background-image: url('tis.png'); }
-        .redhat-card::after { background-image: url('red.jpg'); }
+        .rhcsa-card::after { background-image: url('red.jpg'); }
+        .ex188-card::after { background-image: url('ex188.jpg'); }
         .python-cert-card::after { background-image: url('python.png'); }
+        .cisco-cert-card::after { background-image: url('cis.jpg'); }
+
+        .cert-verify {
+            margin-top: 1rem;
+        }
+
+        .cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #d8f6ff;
+            text-decoration: none;
+            padding: 0.5rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+
+        .cert-link:hover {
+            color: #ffffff;
+            border-color: rgba(125, 211, 252, 0.75);
+            background: rgba(255, 255, 255, 0.09);
+            transform: translateY(-2px);
+        }
 
 
         /* Skills */
@@ -733,7 +1051,7 @@
             padding: 4rem 0;
             border-top: 1px solid var(--glass-border);
             text-align: center;
-            background: rgba(3, 3, 8, 0.5);
+            background: rgba(4, 22, 31, 0.68);
         }
 
         footer p { color: var(--text-dim); font-size: 0.9rem; }
@@ -755,6 +1073,12 @@
             .about-content { grid-template-columns: 1fr; gap: 3rem; }
             .about-image { max-width: 500px; margin: 0 auto; }
             .hero h1 { font-size: 4rem; }
+            .hero-main { grid-template-columns: 1fr; gap: 2.4rem; }
+            .hero-text { text-align: center; }
+            .hero-profile-container { width: min(470px, 92vw); height: 500px; margin: 0 auto; }
+            .hero-stats { justify-content: center; }
+            .hero-meta { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center !important; }
         }
 
         @media (max-width: 768px) {
@@ -762,9 +1086,38 @@
             .hero h1 { font-size: 3rem; }
             .nav-links a { padding: 0.5rem 0.8rem; font-size: 0.75rem; }
             nav { width: 95%; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .lang-switcher { width: 100%; justify-content: center; margin-left: 0; padding-left: 0; border-left: 0; margin-top: 0.35rem; }
             .experience-grid { grid-template-columns: 1fr; }
             .social-link { width: 55px; height: 55px; font-size: 1.3rem; }
             .popup-close { top: 1rem; right: 1.5rem; }
+            .hero-main { gap: 2rem; }
+            .hero-kicker { font-size: 0.68rem; }
+            .hero-meta { font-size: 0.95rem; margin-bottom: 1.5rem; }
+            .hero-profile-container { height: 410px; padding: 12px; border-radius: 26px; }
+            .hero-profile-container::before,
+            .hero-profile-container::after,
+            .hero-profile-ring,
+            .hero-profile-shell,
+            .hero-profile-img { border-radius: 20px; }
+            .hero-badge { font-size: 0.61rem; padding: 0.45rem 0.6rem; }
+            .hero-badge i { width: 22px; height: 22px; font-size: 0.63rem; }
+            .hero-badge-top { top: 26px; right: 4px; }
+            .hero-badge-bottom { bottom: 26px; left: 4px; }
+            .hero-stat-number { font-size: 1.7rem; }
+            .hero-buttons { justify-content: center !important; }
+            .hero-stat { min-width: 110px; padding: 0.9rem 1rem; }
+        }
+
+        @media (pointer: coarse) {
+            * {
+                cursor: auto !important;
+            }
+
+            .cursor-dot,
+            .cursor-outline {
+                display: none !important;
+            }
         }
     </style>
 </head>
@@ -787,6 +1140,13 @@
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li class="lang-switcher">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <button class="lang-btn" data-lang="fr" type="button">FR</button>
+                <button class="lang-btn" data-lang="es" type="button">ES</button>
+                <button class="lang-btn" data-lang="de" type="button">DE</button>
+                <button class="lang-btn" data-lang="ar" type="button">AR</button>
+            </li>
         </ul>
     </nav>
 
@@ -813,16 +1173,40 @@
         </div>
         <div class="hero-content">
             <div class="hero-main">
+                <div class="hero-text">
+                    <span class="hero-kicker">AI & Data Science Engineer</span>
+                    <h1><span id="heroGreeting">Hello, I'm</span><br><span id="heroName">Mohamed Raed BOUHALI</span></h1>
+                    <p class="hero-description" id="typingHero"></p>
+                    <p class="hero-meta">Machine Learning | Data Engineering | DevOps and Cloud</p>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">5+</div>
+                            <div class="hero-stat-label">Years Learning</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">12+</div>
+                            <div class="hero-stat-label">Projects</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">5</div>
+                            <div class="hero-stat-label">Certifications</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-buttons" style="justify-content: flex-start;">
+                        <a href="#projects" class="btn btn-primary magnetic-btn">Explore Projects <i class="fas fa-arrow-right"></i></a>
+                        <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="btn btn-secondary magnetic-btn">LinkedIn Profile <i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
                 <div class="hero-profile-container">
                     <div class="profile-glow"></div>
-                    <img src="profile.jpg" alt="Mohamed Raed BOUHALI" class="hero-profile-img">
+                    <div class="hero-profile-ring"></div>
+                    <div class="hero-profile-shell">
+                        <img src="profile.jpg" alt="Mohamed Raed BOUHALI" class="hero-profile-img">
+                    </div>
                 </div>
-                <h1>Mohamed Raed BOUHALI</h1>
-            </div>
-            <p class="hero-description" id="typingHero"></p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary magnetic-btn">Explore Projects <i class="fas fa-arrow-right"></i></a>
-                <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="btn btn-secondary magnetic-btn">LinkedIn Profile <i class="fab fa-linkedin"></i></a>
             </div>
         </div>
     </section>
@@ -913,18 +1297,40 @@
             <h2 class="section-title">Certifications</h2>
             <p class="section-subtitle">Professional credentials and academic milestones</p>
             <div class="experience-grid">
-                <div class="experience-card redhat-card">
+                <div class="experience-card redhat-card rhcsa-card">
                     <div class="experience-header">
-                        <h3>RHCSA - System Administrator</h3>
+                        <h3>Red Hat Certified System Administrator | EX200</h3>
                         <span class="experience-date">2024</span>
                     </div>
                     <div class="experience-content">
                         <ul>
-                            <li>Mastering Linux Command Line & Shell Scripting</li>
-                            <li>User/Group & Storage Management (LVM/NFS)</li>
-                            <li>Container Management & Task Automation</li>
-                            <li>Service Management & Networking Configuration</li>
+                            <li>🐧 Mastering Linux Command Line & Shell Scripting</li>
+                            <li>👥 User/Group & Storage Management (LVM/NFS)</li>
+                            <li>📦 Container Management & Task Automation</li>
+                            <li>🌐 Service Management & Networking Configuration</li>
                         </ul>
+                        <div class="cert-verify">
+                            <a class="cert-link" href="https://www.credly.com/badges/7b627604-6e1a-47fd-83e4-6f557aefc06c/public_url" target="_blank" rel="noopener noreferrer">Verify Credential <i class="fas fa-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-card ex188-card">
+                    <div class="experience-header">
+                        <h3>Red Hat Certified Specialist in Containers (EX188)</h3>
+                        <span class="experience-date">2025</span>
+                    </div>
+                    <div class="experience-content">
+                        <ul>
+                            <li>🛠️ Image Implementation & Management</li>
+                            <li>🚀 Running Containers with Podman</li>
+                            <li>💾 Data Persistence & Networking</li>
+                            <li>📦 Multi-Container Applications</li>
+                            <li>🏥 Troubleshooting & Orchestration</li>
+                        </ul>
+                        <div class="cert-verify">
+                            <a class="cert-link" href="https://www.credly.com/badges/5f900515-d3ef-4b76-869a-67d8f65622a9/public_url" target="_blank" rel="noopener noreferrer">Verify Credential <i class="fas fa-up-right-from-square"></i></a>
+                        </div>
                     </div>
                 </div>
                 
@@ -935,9 +1341,9 @@
                     </div>
                     <div class="experience-content">
                         <ul>
-                            <li>Foundational Communication in everyday contexts</li>
-                            <li>Information Comprehension for basic announcements</li>
-                            <li>Intercultural Competence & Language Proficiency</li>
+                            <li>🗣️ Foundational Communication in everyday contexts</li>
+                            <li>🧾 Information Comprehension for basic announcements</li>
+                            <li>🌍 Intercultural Competence & Language Proficiency</li>
                         </ul>
                     </div>
                 </div>
@@ -949,11 +1355,31 @@
                     </div>
                     <div class="experience-content">
                         <ul>
-                            <li>Modules, Packages, and PIP ecosystems</li>
-                            <li>Object-Oriented Programming (OOP) paradigms</li>
-                            <li>Exceptions, Strings, and Advanced List Methods</li>
-                            <li>Generators, Closures, and File I/O operations</li>
+                            <li>📚 Modules, Packages, and PIP ecosystems</li>
+                            <li>🧩 Object-Oriented Programming (OOP) paradigms</li>
+                            <li>⚠️ Exceptions, Strings, and Advanced List Methods</li>
+                            <li>🗂️ Generators, Closures, and File I/O operations</li>
                         </ul>
+                        <div class="cert-verify">
+                            <a class="cert-link" href="https://www.credly.com/badges/73441df3-dfe6-4cc8-9435-15239c73c06d/public_url" target="_blank" rel="noopener noreferrer">Verify Credential <i class="fas fa-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-card cisco-cert-card">
+                    <div class="experience-header">
+                        <h3>Cisco Python Essentials 2</h3>
+                        <span class="experience-date">2024</span>
+                    </div>
+                    <div class="experience-content">
+                        <ul>
+                            <li>🐍 Intermediate Python programming and automation</li>
+                            <li>🧠 Core problem-solving with practical coding tasks</li>
+                            <li>🔧 Better code organization and reusable logic</li>
+                        </ul>
+                        <div class="cert-verify">
+                            <a class="cert-link" href="https://www.credly.com/badges/00ecca3a-fa39-486e-90f6-e3093c33afe4/public_url" target="_blank" rel="noopener noreferrer">Verify Credential <i class="fas fa-up-right-from-square"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -996,6 +1422,33 @@
             <h2 class="section-title">Projects</h2>
             <p class="section-subtitle">A showcase of my recent work and creative solutions</p>
             <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="lao.png" alt="Laourine Logistique Plateforme Digitale">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">🚛 Laourine Logistique — Plateforme Digitale</h3>
+                        <p class="project-description">Digital logistics platform for shipment tracking, operations coordination, and streamlined delivery workflow management.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="vigor.png" alt="VigorTerra">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">🌿 VigorTerra</h3>
+                        <p class="project-description">🤖 VigorTerra is an end-to-end Machine Learning system for Tunisian precision agriculture. The platform combines real-time climate data with soil analytics to deliver three intelligent prediction services: 🌾 yield forecasting, 🦠 disease risk assessment, and 📊 productivity classification.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="progress_engineering_logo.jpg" alt="Progress Opportunities Business Management Platform">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">📊 Progress Opportunities - Business Management Platform</h3>
+                        <p class="project-description">A business management platform focused on opportunity tracking, structured workflows, user management, and operational visibility.</p>
+                    </div>
+                </div>
                 <div class="project-card">
                     <div class="project-image">
                         <img src="pic.png" alt="TUNISCO">
@@ -1108,13 +1561,664 @@
                 this.canvas = document.getElementById('bgCanvas');
                 this.ctx = this.canvas.getContext('2d');
                 this.particles = [];
+                this.primaryRGB = getComputedStyle(document.documentElement).getPropertyValue('--primary-rgb').trim() || '16, 185, 129';
                 this.cursorDot = document.getElementById('cursorDot');
                 this.cursorOutline = document.getElementById('cursorOutline');
                 this.navLinks = document.querySelectorAll('.nav-links a');
+                this.langButtons = document.querySelectorAll('.lang-btn');
                 this.sections = document.querySelectorAll('section');
                 this.backToTop = document.getElementById('backToTop');
                 this.mouseX = 0;
                 this.mouseY = 0;
+                this.currentLang = localStorage.getItem('portfolioLang') || 'en';
+                this.typingTimer = null;
+                this.translations = {
+                    en: {
+                        dir: 'ltr',
+                        nav: ['Home', 'About', 'Experience', 'Certificates', 'Skills', 'Projects', 'Contact'],
+                        hero: {
+                            kicker: 'AI & Data Science Engineer',
+                            greeting: "Hello, I'm",
+                            name: 'Mohamed Raed BOUHALI',
+                            typing: 'Data Sciences and Artificial Intelligence Engineer 💻🤖📊📈',
+                            meta: 'Machine Learning | Data Engineering | DevOps and Cloud',
+                            stats: ['Years Learning', 'Projects', 'Certifications'],
+                            ctas: ['Explore Projects', 'LinkedIn Profile']
+                        },
+                        about: {
+                            title: 'About Me',
+                            subtitle: 'Passionate about creating innovative solutions and pushing the boundaries of technology',
+                            heading: 'Turning Data into Intelligence',
+                            paragraphs: [
+                                "I'm a Data Science and Artificial Intelligence Engineer, dedicated to building intelligent systems that solve real-world problems. My approach combines rigorous data analysis with creative AI implementation.",
+                                "When I'm not developing algorithms, I'm deeply involved in community service. As a Scout member and volunteer for the Red Crescent and Civil Protection, I believe in using technology and human effort to make a positive impact.",
+                                'I thrive in environments that challenge my technical skills while allowing me to contribute to the greater good. My goal is to leverage AI to create a more efficient and compassionate world.'
+                            ],
+                            buttons: ['GitHub', 'View my CV']
+                        },
+                        experience: {
+                            title: 'Experience',
+                            subtitle: 'My professional journey through internships and industrial environments',
+                            roles: [
+                                'Summer Internship - VMD',
+                                'Summer Internship - Progress Engineering',
+                                'Observation Internship - TIS-ALL Circuits'
+                            ],
+                            bullets: [
+                                'Accelerate Deployment: Streamlining feature releases and bug fixes',
+                                'Improve Code Quality: Automated testing to ensure stable applications',
+                                'Enhance Collaboration: Frictionless developer integration workflows',
+                                'Increase Reliability: Consistent, repeatable build and deployment processes',
+                                'Automate Processes: Eliminating manual, error-prone tasks',
+                                'Technical Architecture: Defining functional and technical platform structures',
+                                'Full-Stack Development: Managing business opportunity tracking modules',
+                                'Implementation: User authentication and advanced data filtering systems',
+                                'Optimization: Fixing anomalies and enhancing platform performance',
+                                'Documentation: Creating technical guides and maintenance records',
+                                'Manufacturing Process: Complete electronic board design to assembly flow',
+                                'Board Assembly: Manual and automated SMT component placement',
+                                'Quality Control: Verification tests for produced electronic boards',
+                                'Standards: Learning ISO and IPC industrial certifications',
+                                'Industrialization: Observing logistics in the electronic product lifecycle'
+                            ]
+                        },
+                        certifications: {
+                            title: 'Certifications',
+                            subtitle: 'Professional credentials and academic milestones',
+                            titles: [
+                                'Red Hat Certified System Administrator | EX200',
+                                'Red Hat Certified Specialist in Containers (EX188)',
+                                'Deutsch Zertifikat A2',
+                                'PCAP™ - Associate Python Programmer',
+                                'Cisco Python Essentials 2'
+                            ],
+                            bullets: [
+                                '🐧 Mastering Linux Command Line & Shell Scripting',
+                                '👥 User/Group & Storage Management (LVM/NFS)',
+                                '📦 Container Management & Task Automation',
+                                '🌐 Service Management & Networking Configuration',
+                                '🛠️ Image Implementation & Management',
+                                '🚀 Running Containers with Podman',
+                                '💾 Data Persistence & Networking',
+                                '📦 Multi-Container Applications',
+                                '🏥 Troubleshooting & Orchestration',
+                                '🗣️ Foundational Communication in everyday contexts',
+                                '🧾 Information Comprehension for basic announcements',
+                                '🌍 Intercultural Competence & Language Proficiency',
+                                '📚 Modules, Packages, and PIP ecosystems',
+                                '🧩 Object-Oriented Programming (OOP) paradigms',
+                                '⚠️ Exceptions, Strings, and Advanced List Methods',
+                                '🗂️ Generators, Closures, and File I/O operations',
+                                '🐍 Intermediate Python programming and automation',
+                                '🧠 Core problem-solving with practical coding tasks',
+                                '🔧 Better code organization and reusable logic'
+                            ],
+                            verify: 'Verify Credential'
+                        },
+                        skills: {
+                            title: 'Skills',
+                            subtitle: 'The technical toolkit I use to solve complex problems',
+                            titles: ['AI & Data Science', 'Software Development', 'Cloud & DevOps', 'Databases'],
+                            descriptions: [
+                                'Machine Learning, NLP, Data Analysis, and Predictive Modeling using Python and specialized libraries.',
+                                'Full-stack development with JavaScript, Python, PHP, and modern frameworks.',
+                                'Docker, AWS, Git, CI/CD pipelines, and Linux system administration (RHCSA).',
+                                'Relational database management with PostgreSQL and MySQL.'
+                            ]
+                        },
+                        projects: {
+                            title: 'Projects',
+                            subtitle: 'A showcase of my recent work and creative solutions',
+                            titles: [
+                                '🚛 Laourine Logistique — Plateforme Digitale',
+                                '🌿 VigorTerra',
+                                '📊 Progress Opportunities - Business Management Platform',
+                                'TUNISCO Platform',
+                                'Wizard World',
+                                'Mars Chatbot',
+                                'Hangman Game'
+                            ],
+                            descriptions: [
+                                'Digital logistics platform for shipment tracking, operations coordination, and streamlined delivery workflow management.',
+                                '🤖 VigorTerra is an end-to-end Machine Learning system for Tunisian precision agriculture. The platform combines real-time climate data with soil analytics to deliver three intelligent prediction services: 🌾 yield forecasting, 🦠 disease risk assessment, and 📊 productivity classification.',
+                                'A business management platform focused on opportunity tracking, structured workflows, user management, and operational visibility.',
+                                'Comprehensive tourism website for discovering Tunisian establishments with advanced filtering.',
+                                'Multimedia platform for films, books, and games with e-commerce integration.',
+                                'Intelligent AI conversational system with natural language processing capabilities.',
+                                'Interactive word guessing game with visual progression and score tracking.'
+                            ]
+                        },
+                        contact: {
+                            title: 'Get In Touch',
+                            subtitle: "Interested in collaboration? Let's discuss your next project.",
+                            socialTitles: ['GitHub', 'View my CV', 'LinkedIn', 'Email', 'Phone'],
+                            emailTitle: 'Email Contact',
+                            emailText: 'You can reach me at:',
+                            emailCopy: 'Copy Email',
+                            phoneTitle: 'Phone Contact',
+                            phoneText: 'You can call me at:',
+                            phoneCopy: 'Copy Number'
+                        },
+                        footer: '© 2026 Mohamed Raed BOUHALI. All rights reserved.',
+                        copied: 'Copied!'
+                    },
+                    fr: {
+                        dir: 'ltr',
+                        nav: ['Accueil', 'À propos', 'Expérience', 'Certifications', 'Compétences', 'Projets', 'Contact'],
+                        hero: {
+                            kicker: 'Ingénieur IA & Data Science',
+                            greeting: 'Bonjour, je suis',
+                            name: 'Mohamed Raed BOUHALI',
+                            typing: 'Ingénieur en Data Science et Intelligence Artificielle 💻🤖📊📈',
+                            meta: 'Machine Learning | Data Engineering | DevOps et Cloud',
+                            stats: ['Années d\'apprentissage', 'Projets', 'Certifications'],
+                            ctas: ['Explorer les projets', 'Profil LinkedIn']
+                        },
+                        about: {
+                            title: 'À propos de moi',
+                            subtitle: 'Passionné par la création de solutions innovantes et par le dépassement des limites technologiques',
+                            heading: 'Transformer les données en intelligence',
+                            paragraphs: [
+                                'Je suis ingénieur en Data Science et Intelligence Artificielle, dédié à la création de systèmes intelligents qui résolvent des problèmes concrets. Mon approche combine analyse rigoureuse des données et mise en œuvre créative de l\'IA.',
+                                'Quand je ne développe pas d\'algorithmes, je m\'implique dans le service communautaire. En tant que scout et bénévole du Croissant-Rouge et de la Protection civile, je crois à l\'impact positif de la technologie et de l\'engagement humain.',
+                                'J\'évolue dans des environnements qui stimulent mes compétences techniques tout en me permettant de contribuer au bien commun. Mon objectif est d\'utiliser l\'IA pour bâtir un monde plus efficace et plus humain.'
+                            ],
+                            buttons: ['GitHub', 'Voir mon CV']
+                        },
+                        experience: {
+                            title: 'Expérience',
+                            subtitle: 'Mon parcours professionnel à travers des stages et des environnements industriels',
+                            roles: [
+                                'Stage d\'été - VMD',
+                                'Stage d\'été - Progress Engineering',
+                                'Stage d\'observation - TIS-ALL Circuits'
+                            ],
+                            bullets: [
+                                'Accélération du déploiement : optimisation des livraisons de fonctionnalités et correctifs',
+                                'Amélioration de la qualité du code : tests automatisés pour des applications stables',
+                                'Collaboration renforcée : workflows d\'intégration développeur fluides',
+                                'Fiabilité accrue : processus de build et déploiement cohérents et reproductibles',
+                                'Automatisation des processus : suppression des tâches manuelles à risque d\'erreur',
+                                'Architecture technique : définition des structures fonctionnelles et techniques',
+                                'Développement full-stack : gestion des modules de suivi des opportunités',
+                                'Implémentation : authentification utilisateur et filtres de données avancés',
+                                'Optimisation : correction d\'anomalies et amélioration des performances',
+                                'Documentation : rédaction de guides techniques et de maintenance',
+                                'Processus de fabrication : du design de carte électronique à l\'assemblage',
+                                'Assemblage des cartes : placement manuel et automatisé des composants SMT',
+                                'Contrôle qualité : tests de vérification des cartes produites',
+                                'Normes : apprentissage des certifications industrielles ISO et IPC',
+                                'Industrialisation : observation de la logistique du cycle de vie produit'
+                            ]
+                        },
+                        certifications: {
+                            title: 'Certifications',
+                            subtitle: 'Certifications professionnelles et étapes académiques',
+                            titles: [
+                                'Red Hat Certified System Administrator | EX200',
+                                'Red Hat Certified Specialist in Containers (EX188)',
+                                'Certificat d\'allemand A2',
+                                'PCAP™ - Programmeur Python Associé',
+                                'Cisco Python Essentials 2'
+                            ],
+                            bullets: [
+                                '🐧 Maîtrise de la ligne de commande Linux et du scripting shell',
+                                '👥 Gestion des utilisateurs/groupes et du stockage (LVM/NFS)',
+                                '📦 Gestion des conteneurs et automatisation des tâches',
+                                '🌐 Gestion des services et configuration réseau',
+                                '🛠️ Implémentation et gestion des images',
+                                '🚀 Exécution des conteneurs avec Podman',
+                                '💾 Persistance des données et mise en réseau',
+                                '📦 Applications multi-conteneurs',
+                                '🏥 Dépannage et orchestration',
+                                '🗣️ Communication de base dans des situations courantes',
+                                '🧾 Compréhension d\'informations et d\'annonces simples',
+                                '🌍 Compétence interculturelle et niveau linguistique',
+                                '📚 Modules, packages et écosystème PIP',
+                                '🧩 Paradigmes de programmation orientée objet (POO)',
+                                '⚠️ Exceptions, chaînes et méthodes avancées de listes',
+                                '🗂️ Générateurs, closures et opérations de fichiers',
+                                '🐍 Programmation Python intermédiaire et automatisation',
+                                '🧠 Résolution de problèmes avec des exercices pratiques',
+                                '🔧 Organisation du code et logique réutilisable améliorées'
+                            ],
+                            verify: 'Vérifier la certification'
+                        },
+                        skills: {
+                            title: 'Compétences',
+                            subtitle: 'Les compétences techniques que j\'utilise pour résoudre des problèmes complexes',
+                            titles: ['IA & Data Science', 'Développement logiciel', 'Cloud & DevOps', 'Bases de données'],
+                            descriptions: [
+                                'Machine Learning, NLP, analyse de données et modélisation prédictive avec Python et des bibliothèques spécialisées.',
+                                'Développement full-stack avec JavaScript, Python, PHP et des frameworks modernes.',
+                                'Docker, AWS, Git, pipelines CI/CD et administration Linux (RHCSA).',
+                                'Gestion de bases de données relationnelles avec PostgreSQL et MySQL.'
+                            ]
+                        },
+                        projects: {
+                            title: 'Projets',
+                            subtitle: 'Un aperçu de mes travaux récents et de mes solutions créatives',
+                            titles: [
+                                '🚛 Laourine Logistique — Plateforme Digitale',
+                                '🌿 VigorTerra',
+                                '📊 Progress Opportunities - Plateforme de gestion métier',
+                                'Plateforme TUNISCO',
+                                'Wizard World',
+                                'Chatbot Mars',
+                                'Jeu du pendu'
+                            ],
+                            descriptions: [
+                                'Plateforme logistique digitale pour le suivi des expéditions, la coordination opérationnelle et l\'optimisation des flux de livraison.',
+                                '🤖 VigorTerra est un système de Machine Learning de bout en bout pour l\'agriculture de précision en Tunisie. La plateforme combine des données climatiques en temps réel avec l\'analyse des sols pour fournir trois services intelligents : 🌾 prévision du rendement, 🦠 évaluation du risque de maladies et 📊 classification de la productivité.',
+                                'Plateforme de gestion d\'entreprise axée sur le suivi des opportunités, les workflows structurés, la gestion des utilisateurs et la visibilité opérationnelle.',
+                                'Site touristique complet pour découvrir les établissements tunisiens avec un filtrage avancé.',
+                                'Plateforme multimédia pour films, livres et jeux avec intégration e-commerce.',
+                                'Système conversationnel IA intelligent avec capacités de traitement du langage naturel.',
+                                'Jeu interactif de devinette de mots avec progression visuelle et suivi du score.'
+                            ]
+                        },
+                        contact: {
+                            title: 'Me contacter',
+                            subtitle: 'Intéressé par une collaboration ? Discutons de votre prochain projet.',
+                            socialTitles: ['GitHub', 'Voir mon CV', 'LinkedIn', 'Email', 'Téléphone'],
+                            emailTitle: 'Contact email',
+                            emailText: 'Vous pouvez me joindre à :',
+                            emailCopy: 'Copier l\'email',
+                            phoneTitle: 'Contact téléphonique',
+                            phoneText: 'Vous pouvez m\'appeler au :',
+                            phoneCopy: 'Copier le numéro'
+                        },
+                        footer: '© 2026 Mohamed Raed BOUHALI. Tous droits réservés.',
+                        copied: 'Copié !'
+                    },
+                    es: {
+                        dir: 'ltr',
+                        nav: ['Inicio', 'Sobre mí', 'Experiencia', 'Certificados', 'Habilidades', 'Proyectos', 'Contacto'],
+                        hero: {
+                            kicker: 'Ingeniero de IA y Ciencia de Datos',
+                            greeting: 'Hola, soy',
+                            name: 'Mohamed Raed BOUHALI',
+                            typing: 'Ingeniero en Ciencia de Datos e Inteligencia Artificial 💻🤖📊📈',
+                            meta: 'Machine Learning | Ingeniería de Datos | DevOps y Cloud',
+                            stats: ['Años de aprendizaje', 'Proyectos', 'Certificaciones'],
+                            ctas: ['Explorar proyectos', 'Perfil de LinkedIn']
+                        },
+                        about: {
+                            title: 'Sobre mí',
+                            subtitle: 'Apasionado por crear soluciones innovadoras y superar los límites de la tecnología',
+                            heading: 'Transformando datos en inteligencia',
+                            paragraphs: [
+                                'Soy ingeniero de Ciencia de Datos e Inteligencia Artificial, dedicado a construir sistemas inteligentes que resuelven problemas reales. Mi enfoque combina análisis riguroso de datos con implementación creativa de IA.',
+                                'Cuando no desarrollo algoritmos, participo activamente en servicio comunitario. Como scout y voluntario de la Media Luna Roja y Protección Civil, creo en usar la tecnología y el esfuerzo humano para generar un impacto positivo.',
+                                'Me desarrollo en entornos que desafían mis habilidades técnicas y me permiten contribuir al bien común. Mi objetivo es aprovechar la IA para crear un mundo más eficiente y humano.'
+                            ],
+                            buttons: ['GitHub', 'Ver mi CV']
+                        },
+                        experience: {
+                            title: 'Experiencia',
+                            subtitle: 'Mi trayectoria profesional a través de prácticas e industrias',
+                            roles: [
+                                'Prácticas de verano - VMD',
+                                'Prácticas de verano - Progress Engineering',
+                                'Prácticas de observación - TIS-ALL Circuits'
+                            ],
+                            bullets: [
+                                'Aceleración del despliegue: optimización de lanzamientos y correcciones',
+                                'Mejora de calidad de código: pruebas automatizadas para aplicaciones estables',
+                                'Colaboración mejorada: flujos de integración de desarrolladores sin fricción',
+                                'Mayor fiabilidad: procesos consistentes y repetibles de build y despliegue',
+                                'Automatización de procesos: eliminación de tareas manuales y propensas a errores',
+                                'Arquitectura técnica: definición de estructuras funcionales y técnicas',
+                                'Desarrollo full-stack: gestión de módulos de seguimiento de oportunidades',
+                                'Implementación: autenticación de usuarios y filtros de datos avanzados',
+                                'Optimización: corrección de anomalías y mejora del rendimiento',
+                                'Documentación: creación de guías técnicas y de mantenimiento',
+                                'Proceso de fabricación: flujo completo de diseño a ensamblaje de placas',
+                                'Montaje de placas: colocación manual y automática de componentes SMT',
+                                'Control de calidad: pruebas de verificación en placas producidas',
+                                'Normativas: aprendizaje de certificaciones industriales ISO e IPC',
+                                'Industrialización: observación logística del ciclo de vida del producto'
+                            ]
+                        },
+                        certifications: {
+                            title: 'Certificaciones',
+                            subtitle: 'Credenciales profesionales y logros académicos',
+                            titles: [
+                                'Red Hat Certified System Administrator | EX200',
+                                'Red Hat Certified Specialist in Containers (EX188)',
+                                'Certificado de Alemán A2',
+                                'PCAP™ - Programador Asociado de Python',
+                                'Cisco Python Essentials 2'
+                            ],
+                            bullets: [
+                                '🐧 Dominio de la línea de comandos Linux y scripting shell',
+                                '👥 Gestión de usuarios/grupos y almacenamiento (LVM/NFS)',
+                                '📦 Gestión de contenedores y automatización de tareas',
+                                '🌐 Gestión de servicios y configuración de red',
+                                '🛠️ Implementación y gestión de imágenes',
+                                '🚀 Ejecución de contenedores con Podman',
+                                '💾 Persistencia de datos y redes',
+                                '📦 Aplicaciones multi-contenedor',
+                                '🏥 Solución de problemas y orquestación',
+                                '🗣️ Comunicación básica en contextos cotidianos',
+                                '🧾 Comprensión de información y avisos básicos',
+                                '🌍 Competencia intercultural y dominio del idioma',
+                                '📚 Módulos, paquetes y ecosistema PIP',
+                                '🧩 Paradigmas de programación orientada a objetos (POO)',
+                                '⚠️ Excepciones, cadenas y métodos avanzados de listas',
+                                '🗂️ Generadores, closures y operaciones de archivos',
+                                '🐍 Programación Python intermedia y automatización',
+                                '🧠 Resolución de problemas con ejercicios prácticos',
+                                '🔧 Mejor organización del código y lógica reutilizable'
+                            ],
+                            verify: 'Verificar credencial'
+                        },
+                        skills: {
+                            title: 'Habilidades',
+                            subtitle: 'El conjunto técnico que utilizo para resolver problemas complejos',
+                            titles: ['IA y Ciencia de Datos', 'Desarrollo de software', 'Cloud y DevOps', 'Bases de datos'],
+                            descriptions: [
+                                'Machine Learning, NLP, análisis de datos y modelado predictivo con Python y librerías especializadas.',
+                                'Desarrollo full-stack con JavaScript, Python, PHP y frameworks modernos.',
+                                'Docker, AWS, Git, pipelines CI/CD y administración Linux (RHCSA).',
+                                'Gestión de bases de datos relacionales con PostgreSQL y MySQL.'
+                            ]
+                        },
+                        projects: {
+                            title: 'Proyectos',
+                            subtitle: 'Una muestra de mi trabajo reciente y soluciones creativas',
+                            titles: [
+                                '🚛 Laourine Logistique — Plataforma Digital',
+                                '🌿 VigorTerra',
+                                '📊 Progress Opportunities - Plataforma de Gestión Empresarial',
+                                'Plataforma TUNISCO',
+                                'Wizard World',
+                                'Chatbot Mars',
+                                'Juego del Ahorcado'
+                            ],
+                            descriptions: [
+                                'Plataforma logística digital para seguimiento de envíos, coordinación operativa y optimización del flujo de entregas.',
+                                '🤖 VigorTerra es un sistema de Machine Learning de extremo a extremo para la agricultura de precisión en Túnez. La plataforma combina datos climáticos en tiempo real con análisis de suelo para ofrecer tres servicios inteligentes: 🌾 predicción de rendimiento, 🦠 evaluación de riesgo de enfermedades y 📊 clasificación de productividad.',
+                                'Plataforma de gestión empresarial enfocada en seguimiento de oportunidades, flujos estructurados, gestión de usuarios y visibilidad operativa.',
+                                'Sitio turístico integral para descubrir establecimientos tunecinos con filtrado avanzado.',
+                                'Plataforma multimedia para películas, libros y juegos con integración de comercio electrónico.',
+                                'Sistema conversacional de IA con capacidades de procesamiento de lenguaje natural.',
+                                'Juego interactivo de adivinanza de palabras con progreso visual y seguimiento de puntuación.'
+                            ]
+                        },
+                        contact: {
+                            title: 'Contacto',
+                            subtitle: '¿Interesado en colaborar? Hablemos de tu próximo proyecto.',
+                            socialTitles: ['GitHub', 'Ver mi CV', 'LinkedIn', 'Correo', 'Teléfono'],
+                            emailTitle: 'Contacto por correo',
+                            emailText: 'Puedes escribirme a:',
+                            emailCopy: 'Copiar correo',
+                            phoneTitle: 'Contacto telefónico',
+                            phoneText: 'Puedes llamarme al:',
+                            phoneCopy: 'Copiar número'
+                        },
+                        footer: '© 2026 Mohamed Raed BOUHALI. Todos los derechos reservados.',
+                        copied: '¡Copiado!'
+                    },
+                    de: {
+                        dir: 'ltr',
+                        nav: ['Start', 'Über mich', 'Erfahrung', 'Zertifikate', 'Skills', 'Projekte', 'Kontakt'],
+                        hero: {
+                            kicker: 'KI- & Data-Science-Ingenieur',
+                            greeting: 'Hallo, ich bin',
+                            name: 'Mohamed Raed BOUHALI',
+                            typing: 'Ingenieur für Data Science und Künstliche Intelligenz 💻🤖📊📈',
+                            meta: 'Machine Learning | Data Engineering | DevOps und Cloud',
+                            stats: ['Lernjahre', 'Projekte', 'Zertifikate'],
+                            ctas: ['Projekte ansehen', 'LinkedIn-Profil']
+                        },
+                        about: {
+                            title: 'Über mich',
+                            subtitle: 'Leidenschaftlich darin, innovative Lösungen zu entwickeln und technologische Grenzen zu erweitern',
+                            heading: 'Daten in Intelligenz verwandeln',
+                            paragraphs: [
+                                'Ich bin Data-Science- und KI-Ingenieur und entwickle intelligente Systeme zur Lösung realer Probleme. Mein Ansatz verbindet fundierte Datenanalyse mit kreativer KI-Umsetzung.',
+                                'Wenn ich nicht an Algorithmen arbeite, engagiere ich mich in der Gemeinschaft. Als Scout und Freiwilliger beim Roten Halbmond sowie beim Zivilschutz glaube ich an den positiven Einfluss von Technologie und menschlichem Einsatz.',
+                                'Ich arbeite gerne in Umgebungen, die meine technischen Fähigkeiten fordern und gleichzeitig einen Beitrag zum Gemeinwohl ermöglichen. Mein Ziel ist es, KI für eine effizientere und menschlichere Welt einzusetzen.'
+                            ],
+                            buttons: ['GitHub', 'Meinen CV ansehen']
+                        },
+                        experience: {
+                            title: 'Erfahrung',
+                            subtitle: 'Mein beruflicher Weg durch Praktika und industrielle Umgebungen',
+                            roles: [
+                                'Sommerpraktikum - VMD',
+                                'Sommerpraktikum - Progress Engineering',
+                                'Beobachtungspraktikum - TIS-ALL Circuits'
+                            ],
+                            bullets: [
+                                'Beschleunigte Bereitstellung: effizientere Feature-Releases und Bugfixes',
+                                'Verbesserte Codequalität: automatisierte Tests für stabile Anwendungen',
+                                'Bessere Zusammenarbeit: reibungslose Entwickler-Integrationsprozesse',
+                                'Höhere Zuverlässigkeit: konsistente und reproduzierbare Build-/Deploy-Prozesse',
+                                'Prozessautomatisierung: Reduzierung manueller, fehleranfälliger Aufgaben',
+                                'Technische Architektur: Definition funktionaler und technischer Plattformstrukturen',
+                                'Full-Stack-Entwicklung: Betreuung von Modulen zur Chancenverfolgung',
+                                'Umsetzung: Benutzerauthentifizierung und erweiterte Datenfilter',
+                                'Optimierung: Behebung von Anomalien und Performance-Verbesserung',
+                                'Dokumentation: Erstellung technischer Leitfäden und Wartungsunterlagen',
+                                'Fertigungsprozess: vollständiger Ablauf von Platinen-Design bis Montage',
+                                'Platinenmontage: manuelle und automatisierte SMT-Bestückung',
+                                'Qualitätskontrolle: Verifikationstests für produzierte Platinen',
+                                'Standards: Kennenlernen industrieller ISO- und IPC-Zertifizierungen',
+                                'Industrialisierung: Beobachtung der Logistik im Produktlebenszyklus'
+                            ]
+                        },
+                        certifications: {
+                            title: 'Zertifikate',
+                            subtitle: 'Berufliche Nachweise und akademische Meilensteine',
+                            titles: [
+                                'Red Hat Certified System Administrator | EX200',
+                                'Red Hat Certified Specialist in Containers (EX188)',
+                                'Deutsch Zertifikat A2',
+                                'PCAP™ - Associate Python Programmer',
+                                'Cisco Python Essentials 2'
+                            ],
+                            bullets: [
+                                '🐧 Linux-Kommandozeile und Shell-Scripting sicher beherrschen',
+                                '👥 Benutzer-/Gruppen- und Speicherverwaltung (LVM/NFS)',
+                                '📦 Container-Verwaltung und Aufgabenautomatisierung',
+                                '🌐 Service-Management und Netzwerkkonfiguration',
+                                '🛠️ Image-Implementierung und -Management',
+                                '🚀 Container-Ausführung mit Podman',
+                                '💾 Datenpersistenz und Networking',
+                                '📦 Multi-Container-Anwendungen',
+                                '🏥 Fehlerbehebung und Orchestrierung',
+                                '🗣️ Grundlegende Kommunikation in Alltagssituationen',
+                                '🧾 Verständnis einfacher Informationen und Hinweise',
+                                '🌍 Interkulturelle Kompetenz und Sprachfähigkeit',
+                                '📚 Module, Pakete und PIP-Ökosystem',
+                                '🧩 Objektorientierte Programmierung (OOP)',
+                                '⚠️ Exceptions, Strings und erweiterte Listenmethoden',
+                                '🗂️ Generatoren, Closures und Datei-I/O',
+                                '🐍 Python-Programmierung auf mittlerem Niveau und Automatisierung',
+                                '🧠 Problemlösung mit praktischen Coding-Aufgaben',
+                                '🔧 Bessere Code-Struktur und wiederverwendbare Logik'
+                            ],
+                            verify: 'Zertifikat prüfen'
+                        },
+                        skills: {
+                            title: 'Skills',
+                            subtitle: 'Mein technisches Werkzeugset zur Lösung komplexer Probleme',
+                            titles: ['KI & Data Science', 'Softwareentwicklung', 'Cloud & DevOps', 'Datenbanken'],
+                            descriptions: [
+                                'Machine Learning, NLP, Datenanalyse und Predictive Modeling mit Python und spezialisierten Bibliotheken.',
+                                'Full-Stack-Entwicklung mit JavaScript, Python, PHP und modernen Frameworks.',
+                                'Docker, AWS, Git, CI/CD-Pipelines und Linux-Administration (RHCSA).',
+                                'Relationale Datenbankverwaltung mit PostgreSQL und MySQL.'
+                            ]
+                        },
+                        projects: {
+                            title: 'Projekte',
+                            subtitle: 'Ein Überblick über meine aktuellen Arbeiten und kreativen Lösungen',
+                            titles: [
+                                '🚛 Laourine Logistique — Digitale Plattform',
+                                '🌿 VigorTerra',
+                                '📊 Progress Opportunities - Business-Management-Plattform',
+                                'TUNISCO Plattform',
+                                'Wizard World',
+                                'Mars Chatbot',
+                                'Galgenmännchen-Spiel'
+                            ],
+                            descriptions: [
+                                'Digitale Logistikplattform für Sendungsverfolgung, operative Koordination und optimierte Lieferabläufe.',
+                                '🤖 VigorTerra ist ein End-to-End-Machine-Learning-System für die tunesische Präzisionslandwirtschaft. Die Plattform kombiniert Klimadaten in Echtzeit mit Bodenanalysen und liefert drei intelligente Prognosedienste: 🌾 Ertragsprognose, 🦠 Krankheitsrisikobewertung und 📊 Produktivitätsklassifizierung.',
+                                'Business-Management-Plattform mit Fokus auf Opportunity-Tracking, strukturierte Workflows, Benutzerverwaltung und operative Transparenz.',
+                                'Umfassende Tourismus-Website zur Entdeckung tunesischer Einrichtungen mit erweiterten Filtern.',
+                                'Multimedia-Plattform für Filme, Bücher und Spiele mit E-Commerce-Integration.',
+                                'Intelligentes KI-Konversationssystem mit Natural-Language-Processing-Funktionen.',
+                                'Interaktives Wort-Ratespiel mit visueller Fortschrittsanzeige und Punkteverfolgung.'
+                            ]
+                        },
+                        contact: {
+                            title: 'Kontakt',
+                            subtitle: 'Interesse an einer Zusammenarbeit? Lassen Sie uns über Ihr nächstes Projekt sprechen.',
+                            socialTitles: ['GitHub', 'Meinen CV ansehen', 'LinkedIn', 'E-Mail', 'Telefon'],
+                            emailTitle: 'E-Mail-Kontakt',
+                            emailText: 'Sie erreichen mich unter:',
+                            emailCopy: 'E-Mail kopieren',
+                            phoneTitle: 'Telefonkontakt',
+                            phoneText: 'Sie können mich anrufen unter:',
+                            phoneCopy: 'Nummer kopieren'
+                        },
+                        footer: '© 2026 Mohamed Raed BOUHALI. Alle Rechte vorbehalten.',
+                        copied: 'Kopiert!'
+                    },
+                    ar: {
+                        dir: 'rtl',
+                        nav: ['الرئيسية', 'من أنا', 'الخبرات', 'الشهادات', 'المهارات', 'المشاريع', 'التواصل'],
+                        hero: {
+                            kicker: 'مهندس ذكاء اصطناعي وعلوم بيانات',
+                            greeting: 'مرحباً، أنا',
+                            name: 'محمد رائد البوهالي',
+                            typing: 'مهندس علوم البيانات والذكاء الاصطناعي 💻🤖📊📈',
+                            meta: 'تعلم الآلة | هندسة البيانات | DevOps والسحابة',
+                            stats: ['سنوات التعلّم', 'المشاريع', 'الشهادات'],
+                            ctas: ['استكشاف المشاريع', 'ملف LinkedIn']
+                        },
+                        about: {
+                            title: 'من أنا',
+                            subtitle: 'شغوف ببناء حلول مبتكرة وتوسيع حدود التكنولوجيا',
+                            heading: 'تحويل البيانات إلى ذكاء',
+                            paragraphs: [
+                                'أنا مهندس في علوم البيانات والذكاء الاصطناعي، أعمل على تطوير أنظمة ذكية لحل مشكلات واقعية. منهجي يجمع بين التحليل الدقيق للبيانات والتنفيذ الإبداعي لحلول الذكاء الاصطناعي.',
+                                'عندما لا أعمل على تطوير الخوارزميات، أشارك بعمق في العمل المجتمعي. بصفتي كشافاً ومتطوعاً في الهلال الأحمر والحماية المدنية، أؤمن بأن التكنولوجيا والجهد الإنساني يمكن أن يصنعا أثراً إيجابياً.',
+                                'أزدهر في البيئات التي تتحدّى مهاراتي التقنية وتمنحني فرصة المساهمة في الخير العام. هدفي هو توظيف الذكاء الاصطناعي لصناعة عالم أكثر كفاءة وإنسانية.'
+                            ],
+                            buttons: ['GitHub', 'عرض السيرة الذاتية']
+                        },
+                        experience: {
+                            title: 'الخبرات',
+                            subtitle: 'رحلتي المهنية عبر التدريبات والبيئات الصناعية',
+                            roles: [
+                                'تدريب صيفي - VMD',
+                                'تدريب صيفي - Progress Engineering',
+                                'تدريب ملاحظة - TIS-ALL Circuits'
+                            ],
+                            bullets: [
+                                'تسريع النشر: تحسين إطلاق الميزات وإصلاح الأعطال',
+                                'تحسين جودة الشفرة: اختبارات آلية لضمان استقرار التطبيقات',
+                                'تعزيز التعاون: تدفقات دمج سلسة بين المطورين',
+                                'رفع الاعتمادية: عمليات بناء ونشر متسقة وقابلة للتكرار',
+                                'أتمتة العمليات: تقليل المهام اليدوية المعرضة للأخطاء',
+                                'الهندسة التقنية: تحديد البنية الوظيفية والتقنية للمنصة',
+                                'تطوير Full-Stack: إدارة وحدات تتبع الفرص التجارية',
+                                'التنفيذ: مصادقة المستخدم وأنظمة تصفية بيانات متقدمة',
+                                'التحسين: معالجة المشاكل ورفع أداء المنصة',
+                                'التوثيق: إعداد أدلة تقنية وسجلات صيانة',
+                                'عملية التصنيع: من تصميم اللوحات الإلكترونية حتى التجميع',
+                                'تجميع اللوحات: تركيب مكونات SMT يدوياً وآلياً',
+                                'ضبط الجودة: اختبارات تحقق للوحات المنتجة',
+                                'المعايير: التعرف على شهادات ISO وIPC الصناعية',
+                                'التصنيع الصناعي: متابعة اللوجستيات ضمن دورة حياة المنتج'
+                            ]
+                        },
+                        certifications: {
+                            title: 'الشهادات',
+                            subtitle: 'اعتمادات مهنية ومحطات أكاديمية',
+                            titles: [
+                                'Red Hat Certified System Administrator | EX200',
+                                'Red Hat Certified Specialist in Containers (EX188)',
+                                'شهادة اللغة الألمانية A2',
+                                'PCAP™ - مبرمج بايثون مساعد',
+                                'Cisco Python Essentials 2'
+                            ],
+                            bullets: [
+                                '🐧 إتقان سطر أوامر لينكس وكتابة سكربتات الشل',
+                                '👥 إدارة المستخدمين/المجموعات والتخزين (LVM/NFS)',
+                                '📦 إدارة الحاويات وأتمتة المهام',
+                                '🌐 إدارة الخدمات وإعداد الشبكات',
+                                '🛠️ تنفيذ الصور وإدارتها',
+                                '🚀 تشغيل الحاويات باستخدام Podman',
+                                '💾 استمرارية البيانات والشبكات',
+                                '📦 تطبيقات متعددة الحاويات',
+                                '🏥 استكشاف الأعطال والأوركستراشن',
+                                '🗣️ تواصل أساسي في المواقف اليومية',
+                                '🧾 فهم المعلومات والإعلانات البسيطة',
+                                '🌍 كفاءة بين ثقافية وإتقان لغوي',
+                                '📚 الوحدات والحزم ومنظومة PIP',
+                                '🧩 مبادئ البرمجة كائنية التوجه (OOP)',
+                                '⚠️ الاستثناءات والسلاسل وطرق القوائم المتقدمة',
+                                '🗂️ المولدات والإغلاقات وعمليات الملفات',
+                                '🐍 برمجة بايثون المتوسطة والأتمتة',
+                                '🧠 حل المشكلات عبر مهام برمجية عملية',
+                                '🔧 تنظيم أفضل للشفرة ومنطق قابل لإعادة الاستخدام'
+                            ],
+                            verify: 'التحقق من الشهادة'
+                        },
+                        skills: {
+                            title: 'المهارات',
+                            subtitle: 'مجموعة الأدوات التقنية التي أستخدمها لحل المشكلات المعقدة',
+                            titles: ['الذكاء الاصطناعي وعلوم البيانات', 'تطوير البرمجيات', 'السحابة وDevOps', 'قواعد البيانات'],
+                            descriptions: [
+                                'تعلم الآلة ومعالجة اللغة الطبيعية وتحليل البيانات والنمذجة التنبؤية باستخدام Python ومكتبات متخصصة.',
+                                'تطوير Full-Stack باستخدام JavaScript وPython وPHP وأطر عمل حديثة.',
+                                'Docker وAWS وGit وخطوط CI/CD وإدارة أنظمة Linux (RHCSA).',
+                                'إدارة قواعد البيانات العلائقية باستخدام PostgreSQL وMySQL.'
+                            ]
+                        },
+                        projects: {
+                            title: 'المشاريع',
+                            subtitle: 'عرض لأحدث أعمالي وحلولي الإبداعية',
+                            titles: [
+                                '🚛 Laourine Logistique — منصة رقمية',
+                                '🌿 VigorTerra',
+                                '📊 Progress Opportunities - منصة إدارة أعمال',
+                                'منصة TUNISCO',
+                                'Wizard World',
+                                'روبوت Mars للمحادثة',
+                                'لعبة الرجل المشنوق'
+                            ],
+                            descriptions: [
+                                'منصة لوجستية رقمية لتتبع الشحنات وتنسيق العمليات وتحسين سير عمليات التسليم.',
+                                '🤖 VigorTerra نظام تعلم آلة متكامل للزراعة الدقيقة في تونس. تجمع المنصة بين بيانات المناخ اللحظية وتحليلات التربة لتقديم ثلاث خدمات تنبؤية ذكية: 🌾 توقع الإنتاج، 🦠 تقييم مخاطر الأمراض، و📊 تصنيف الإنتاجية.',
+                                'منصة لإدارة الأعمال تركّز على تتبع الفرص وسير العمل المنظّم وإدارة المستخدمين ووضوح العمليات.',
+                                'موقع سياحي متكامل لاكتشاف المؤسسات التونسية مع تصفية متقدمة.',
+                                'منصة وسائط متعددة للأفلام والكتب والألعاب مع تكامل التجارة الإلكترونية.',
+                                'نظام محادثة ذكي يعتمد على الذكاء الاصطناعي مع قدرات معالجة اللغة الطبيعية.',
+                                'لعبة تفاعلية لتخمين الكلمات مع تقدم بصري وتتبع للنقاط.'
+                            ]
+                        },
+                        contact: {
+                            title: 'تواصل معي',
+                            subtitle: 'مهتم بالتعاون؟ دعنا نناقش مشروعك القادم.',
+                            socialTitles: ['GitHub', 'عرض السيرة الذاتية', 'LinkedIn', 'البريد الإلكتروني', 'الهاتف'],
+                            emailTitle: 'التواصل عبر البريد',
+                            emailText: 'يمكنك مراسلتي على:',
+                            emailCopy: 'نسخ البريد',
+                            phoneTitle: 'التواصل الهاتفي',
+                            phoneText: 'يمكنك الاتصال بي على:',
+                            phoneCopy: 'نسخ الرقم'
+                        },
+                        footer: '© 2026 Mohamed Raed BOUHALI. جميع الحقوق محفوظة.',
+                        copied: 'تم النسخ!'
+                    }
+                };
                 
                 this.init();
             }
@@ -1123,13 +2227,13 @@
                 this.setupCanvas();
                 this.setupParticles();
                 this.setupCursor();
+                this.setupI18n();
                 this.setupScrollProgress();
                 this.setupScrollReveal();
                 this.setupCardInteractions();
                 this.setupFloatingIcons();
                 this.setupActiveNavigation();
                 this.setupMagneticButtons();
-                this.setupTypingEffect();
                 this.setupBackToTop();
                 this.animate();
 
@@ -1157,22 +2261,124 @@
             }
 
             setupCursor() {
-                window.addEventListener('mousemove', (e) => {
-                    this.mouseX = e.clientX;
-                    this.mouseY = e.clientY;
-                    
-                    this.cursorDot.style.transform = `translate3d(${this.mouseX}px, ${this.mouseY}px, 0)`;
-                    
-                    this.cursorOutline.animate({
-                        left: `${this.mouseX}px`,
-                        top: `${this.mouseY}px`
-                    }, { duration: 300, fill: "forwards" });
+                return;
+            }
+
+            setupI18n() {
+                this.langButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const lang = btn.dataset.lang;
+                        this.setLanguage(lang);
+                    });
                 });
 
-                document.querySelectorAll('a, button, .glass-card, .experience-card, .project-card, .social-link').forEach(el => {
-                    el.addEventListener('mouseenter', () => this.cursorOutline.classList.add('hover'));
-                    el.addEventListener('mouseleave', () => this.cursorOutline.classList.remove('hover'));
+                this.setLanguage(this.currentLang);
+            }
+
+            setLanguage(lang) {
+                if (!this.translations[lang]) {
+                    lang = 'en';
+                }
+
+                this.currentLang = lang;
+                localStorage.setItem('portfolioLang', lang);
+
+                this.langButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
                 });
+
+                this.applyTranslations(this.translations[lang]);
+                this.setupTypingEffect();
+            }
+
+            applyTranslations(t) {
+                const html = document.documentElement;
+                html.lang = this.currentLang;
+                html.dir = t.dir;
+
+                const navItems = document.querySelectorAll('.nav-links > li > a');
+                navItems.forEach((link, i) => {
+                    if (t.nav[i]) link.textContent = t.nav[i];
+                });
+
+                document.querySelector('.hero-kicker').textContent = t.hero.kicker;
+                document.getElementById('heroGreeting').textContent = t.hero.greeting;
+                document.getElementById('heroName').textContent = t.hero.name;
+                document.querySelector('.hero-meta').textContent = t.hero.meta;
+
+                document.querySelectorAll('.hero-stat-label').forEach((el, i) => {
+                    if (t.hero.stats[i]) el.textContent = t.hero.stats[i];
+                });
+
+                const heroButtons = document.querySelectorAll('#home .hero-buttons a');
+                if (heroButtons[0]) heroButtons[0].innerHTML = `${t.hero.ctas[0]} <i class="fas fa-arrow-right"></i>`;
+                if (heroButtons[1]) heroButtons[1].innerHTML = `${t.hero.ctas[1]} <i class="fab fa-linkedin"></i>`;
+
+                document.querySelector('#about .section-title').textContent = t.about.title;
+                document.querySelector('#about .section-subtitle').textContent = t.about.subtitle;
+                document.querySelector('#about .about-text h3').textContent = t.about.heading;
+                document.querySelectorAll('#about .about-text > p').forEach((p, i) => {
+                    if (t.about.paragraphs[i]) p.textContent = t.about.paragraphs[i];
+                });
+                const aboutBtns = document.querySelectorAll('#about .hero-buttons a');
+                if (aboutBtns[0]) aboutBtns[0].innerHTML = `<i class="fab fa-github"></i> ${t.about.buttons[0]}`;
+                if (aboutBtns[1]) aboutBtns[1].innerHTML = `<i class="fas fa-file-pdf"></i> ${t.about.buttons[1]}`;
+
+                document.querySelector('#experience .section-title').textContent = t.experience.title;
+                document.querySelector('#experience .section-subtitle').textContent = t.experience.subtitle;
+                document.querySelectorAll('#experience .experience-header h3').forEach((h3, i) => {
+                    if (t.experience.roles[i]) h3.textContent = t.experience.roles[i];
+                });
+                document.querySelectorAll('#experience .experience-content li').forEach((li, i) => {
+                    if (t.experience.bullets[i]) li.textContent = t.experience.bullets[i];
+                });
+
+                document.querySelector('#certificates .section-title').textContent = t.certifications.title;
+                document.querySelector('#certificates .section-subtitle').textContent = t.certifications.subtitle;
+                document.querySelectorAll('#certificates .experience-header h3').forEach((h3, i) => {
+                    if (t.certifications.titles[i]) h3.textContent = t.certifications.titles[i];
+                });
+                document.querySelectorAll('#certificates .experience-content li').forEach((li, i) => {
+                    if (t.certifications.bullets[i]) li.textContent = t.certifications.bullets[i];
+                });
+                document.querySelectorAll('#certificates .cert-link').forEach(link => {
+                    link.innerHTML = `${t.certifications.verify} <i class="fas fa-up-right-from-square"></i>`;
+                });
+
+                document.querySelector('#skills .section-title').textContent = t.skills.title;
+                document.querySelector('#skills .section-subtitle').textContent = t.skills.subtitle;
+                document.querySelectorAll('#skills .skill-title').forEach((h3, i) => {
+                    if (t.skills.titles[i]) h3.textContent = t.skills.titles[i];
+                });
+                document.querySelectorAll('#skills .skill-description').forEach((p, i) => {
+                    if (t.skills.descriptions[i]) p.textContent = t.skills.descriptions[i];
+                });
+
+                document.querySelector('#projects .section-title').textContent = t.projects.title;
+                document.querySelector('#projects .section-subtitle').textContent = t.projects.subtitle;
+                document.querySelectorAll('#projects .project-title').forEach((h3, i) => {
+                    if (t.projects.titles[i]) h3.textContent = t.projects.titles[i];
+                });
+                document.querySelectorAll('#projects .project-description').forEach((p, i) => {
+                    if (t.projects.descriptions[i]) p.textContent = t.projects.descriptions[i];
+                });
+
+                document.querySelector('#contact .section-title').textContent = t.contact.title;
+                document.querySelector('#contact .section-subtitle').textContent = t.contact.subtitle;
+                const socialLinks = document.querySelectorAll('#contact .social-link');
+                socialLinks.forEach((link, i) => {
+                    if (t.contact.socialTitles[i]) link.title = t.contact.socialTitles[i];
+                });
+
+                document.querySelector('#emailPopup .popup-title').textContent = t.contact.emailTitle;
+                document.querySelector('#emailPopup .popup-content p').textContent = t.contact.emailText;
+                document.querySelector('#emailPopup .copy-btn').textContent = t.contact.emailCopy;
+
+                document.querySelector('#phonePopup .popup-title').textContent = t.contact.phoneTitle;
+                document.querySelector('#phonePopup .popup-content p').textContent = t.contact.phoneText;
+                document.querySelector('#phonePopup .copy-btn').textContent = t.contact.phoneCopy;
+
+                document.querySelector('footer p').textContent = t.footer;
             }
 
             setupScrollProgress() {
@@ -1282,21 +2488,25 @@
             }
 
             setupTypingEffect() {
-                const text = "Data Sciences and Artificial Intelligence Engineer 💻🤖📊📈";
+                const text = this.translations[this.currentLang].hero.typing;
                 const element = document.getElementById('typingHero');
                 let i = 0;
+
+                if (this.typingTimer) {
+                    clearTimeout(this.typingTimer);
+                }
                 
-                function type() {
+                const type = () => {
                     if (i < text.length) {
                         element.innerHTML = text.substring(0, i + 1) + '<span class="typing-cursor"></span>';
                         i++;
-                        setTimeout(type, 50 + Math.random() * 100);
+                        this.typingTimer = setTimeout(type, 38 + Math.random() * 65);
                     } else {
                         element.innerHTML = text + '<span class="typing-cursor"></span>';
                     }
-                }
+                };
                 
-                setTimeout(type, 1000);
+                this.typingTimer = setTimeout(type, 250);
             }
 
             setupBackToTop() {
@@ -1320,14 +2530,14 @@
 
                     this.ctx.beginPath();
                     this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    this.ctx.fillStyle = `rgba(99, 102, 241, ${p.opacity})`;
+                    this.ctx.fillStyle = `rgba(${this.primaryRGB}, ${p.opacity})`;
                     this.ctx.fill();
 
                     this.particles.forEach(p2 => {
                         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
                         if (dist < 100) {
                             this.ctx.beginPath();
-                            this.ctx.strokeStyle = `rgba(99, 102, 241, ${0.1 * (1 - dist/100)})`;
+                            this.ctx.strokeStyle = `rgba(${this.primaryRGB}, ${0.1 * (1 - dist/100)})`;
                             this.ctx.lineWidth = 0.5;
                             this.ctx.moveTo(p.x, p.y);
                             this.ctx.lineTo(p2.x, p2.y);
@@ -1340,7 +2550,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            new Portfolio();
+            window.portfolioApp = new Portfolio();
         });
 
         function showEmailPopup(e) {
@@ -1364,7 +2574,10 @@
             navigator.clipboard.writeText(text).then(() => {
                 const btn = event.target;
                 const originalText = btn.textContent;
-                btn.textContent = 'Copied!';
+                const copiedText = (window.portfolioApp && window.portfolioApp.translations[window.portfolioApp.currentLang])
+                    ? window.portfolioApp.translations[window.portfolioApp.currentLang].copied
+                    : 'Copied!';
+                btn.textContent = copiedText;
                 btn.style.background = 'var(--secondary-gradient)';
                 setTimeout(() => {
                     btn.textContent = originalText;
