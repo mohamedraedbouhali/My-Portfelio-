@@ -4,7 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mohamed Raed BOUHALI | AI & Data Science Engineer</title>
+    <meta name="description" content="Portfolio of Mohamed Raed Bouhali — AI & Data Science Engineer specializing in Machine Learning, Data Engineering, DevOps and Cloud.">
+    <meta name="author" content="Mohamed Raed Bouhali">
+    <meta name="theme-color" content="#060917">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mohamed Raed BOUHALI | AI & Data Science Engineer">
+    <meta property="og:description" content="Machine Learning, Data Engineering, DevOps and Cloud — explore my projects, certifications and experience.">
+    <meta property="og:image" content="profile.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="fa.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -12,6 +23,11 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
         }
 
         :root {
@@ -76,42 +92,60 @@
             background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
-        /* Custom Cursor */
-        .cursor-dot {
-            width: 6px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.9);
-            position: fixed;
-            top: 0;
-            left: 0;
-            border-radius: 50%;
-            z-index: 10001;
-            pointer-events: none;
-            mix-blend-mode: difference;
-            will-change: transform;
-            display: none;
+        ::selection {
+            background: rgba(16, 185, 129, 0.35);
+            color: #fff;
         }
 
-        .cursor-outline {
-            width: 26px;
-            height: 26px;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
+        /* Page Loader */
+        .page-loader {
             position: fixed;
-            top: 0;
-            left: 0;
-            border-radius: 50%;
-            z-index: 10000;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            background: var(--bg-deep);
             pointer-events: none;
-            transition: transform 0.12s ease-out, border-color 0.12s ease-out, background 0.12s ease-out;
-            will-change: transform;
-            display: none;
+            animation: loaderOut 0.5s ease 0.6s forwards;
         }
 
-        .cursor-outline.hover {
-            transform: scale(1.35);
-            background: rgba(255, 255, 255, 0.06);
-            border-color: #fff;
+        .page-loader-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: loaderPulse 0.9s ease-in-out infinite alternate;
         }
+
+        .page-loader-bar {
+            position: relative;
+            width: 160px;
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .page-loader-bar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: var(--primary-gradient);
+            transform-origin: left;
+            animation: loaderFill 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes loaderFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes loaderPulse { from { opacity: 0.6; } to { opacity: 1; } }
+        @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
 
         /* Scroll Progress */
         .scroll-indicator {
@@ -327,6 +361,7 @@
             top: 8%;
             left: -120px;
             background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
+            animation: auroraDrift 16s ease-in-out infinite alternate;
         }
 
         .hero::after {
@@ -335,6 +370,12 @@
             right: -180px;
             bottom: -120px;
             background: radial-gradient(circle, rgba(34, 211, 238, 0.12), transparent 68%);
+            animation: auroraDrift 20s ease-in-out -8s infinite alternate-reverse;
+        }
+
+        @keyframes auroraDrift {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(70px, 45px, 0) scale(1.18); }
         }
 
         .hero-content {
@@ -353,6 +394,24 @@
 
         .hero-text {
             text-align: left;
+        }
+
+        /* Staged hero entrance */
+        .hero-text > * {
+            animation: heroRise 0.9s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+        }
+
+        .hero-text > *:nth-child(1) { animation-delay: 0.45s; }
+        .hero-text > *:nth-child(2) { animation-delay: 0.55s; }
+        .hero-text > *:nth-child(3) { animation-delay: 0.65s; }
+        .hero-text > *:nth-child(4) { animation-delay: 0.75s; }
+        .hero-text > *:nth-child(5) { animation-delay: 0.85s; }
+        .hero-text > *:nth-child(6) { animation-delay: 0.95s; }
+        .hero-text > *:nth-child(7) { animation-delay: 1.05s; }
+
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-kicker {
@@ -389,11 +448,16 @@
             margin-left: auto;
             border-radius: 44px;
             padding: 18px;
-            background: linear-gradient(145deg, rgba(248, 252, 255, 0.72), rgba(228, 244, 255, 0.42));
-            border: 1px solid rgba(148, 230, 255, 0.25);
-            box-shadow: 0 30px 70px rgba(1, 12, 18, 0.28);
+            background: linear-gradient(145deg, rgba(30, 38, 80, 0.55), rgba(11, 17, 40, 0.65));
+            border: 1px solid rgba(129, 140, 248, 0.28);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
             overflow: hidden;
-            animation: heroFloat 6.5s ease-in-out infinite;
+            animation: profileIn 1s cubic-bezier(0.23, 1, 0.32, 1) 0.55s backwards, heroFloat 6.5s ease-in-out 1.6s infinite;
+        }
+
+        @keyframes profileIn {
+            from { opacity: 0; transform: translateY(34px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .hero-profile-container::before {
@@ -401,8 +465,8 @@
             position: absolute;
             inset: 18px;
             border-radius: 30px;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.15));
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
             pointer-events: none;
             z-index: 1;
         }
@@ -412,7 +476,7 @@
             position: absolute;
             inset: 0;
             border-radius: 44px;
-            background: radial-gradient(circle at 22% 20%, rgba(16, 185, 129, 0.14), transparent 32%), radial-gradient(circle at 78% 76%, rgba(249, 115, 22, 0.12), transparent 28%);
+            background: radial-gradient(circle at 22% 20%, rgba(16, 185, 129, 0.14), transparent 32%), radial-gradient(circle at 78% 76%, rgba(129, 140, 248, 0.14), transparent 28%);
             animation: heroShine 7.5s ease-in-out infinite;
             z-index: 1;
             pointer-events: none;
@@ -422,8 +486,8 @@
             position: absolute;
             inset: 18px;
             border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            background: linear-gradient(155deg, rgba(203, 251, 235, 0.3), rgba(207, 232, 255, 0.18) 45%, rgba(229, 220, 255, 0.24));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(155deg, rgba(16, 185, 129, 0.09), rgba(56, 189, 248, 0.05) 45%, rgba(129, 140, 248, 0.1));
             z-index: 2;
         }
 
@@ -432,8 +496,8 @@
             width: 100%;
             height: 100%;
             border-radius: 30px;
-            background: linear-gradient(145deg, rgba(11, 39, 51, 0.28), rgba(11, 39, 51, 0.16));
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: linear-gradient(145deg, rgba(11, 17, 40, 0.4), rgba(11, 17, 40, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(16px);
             overflow: hidden;
             z-index: 3;
@@ -462,7 +526,7 @@
             left: -100px;
             right: -100px;
             bottom: -100px;
-            background: radial-gradient(circle at 35% 35%, rgba(34, 211, 238, 0.2), transparent 58%), radial-gradient(circle at 75% 70%, rgba(249, 115, 22, 0.15), transparent 60%);
+            background: radial-gradient(circle at 35% 35%, rgba(34, 211, 238, 0.2), transparent 58%), radial-gradient(circle at 75% 70%, rgba(129, 140, 248, 0.18), transparent 60%);
             border-radius: 60px;
             filter: blur(38px);
             opacity: 0.7;
@@ -476,32 +540,43 @@
             gap: 0.45rem;
             padding: 0.58rem 0.85rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(191, 220, 238, 0.65);
-            color: #d8f6ff;
+            background: linear-gradient(180deg, rgba(24, 30, 66, 0.92), rgba(10, 14, 35, 0.95));
+            border: 1px solid rgba(129, 140, 248, 0.35);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
-            color: #304356;
+            color: #dbe6ff;
             letter-spacing: 0.02em;
             z-index: 5;
-            box-shadow: 0 14px 34px rgba(7, 17, 27, 0.12);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 14px 34px rgba(0, 0, 0, 0.45);
             backdrop-filter: blur(8px);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+            animation: badgeFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
         }
 
         .hero-profile-container:hover .hero-badge {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 34px rgba(7, 17, 27, 0.26);
+            border-color: rgba(129, 140, 248, 0.6);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 16px 34px rgba(0, 0, 0, 0.55),
+                0 0 18px rgba(129, 140, 248, 0.2);
         }
 
         .hero-badge-top {
-            top: 62px;
-            right: -18px;
+            top: 26px;
+            right: 20px;
         }
 
         .hero-badge-bottom {
-            bottom: 52px;
-            left: -16px;
+            bottom: 30px;
+            left: 20px;
+            animation-delay: -2.5s;
         }
 
         .hero-badge i {
@@ -534,7 +609,7 @@
         }
 
         .hero-meta {
-            color: #b9d0dc;
+            color: var(--text-dim);
             font-size: 1rem;
             margin-top: 0.85rem;
             margin-bottom: 2rem;
@@ -570,7 +645,7 @@
 
         .hero-stat-label {
             font-size: 0.72rem;
-            color: #bdd4df;
+            color: var(--text-dim);
             letter-spacing: 0.07em;
             text-transform: uppercase;
             font-weight: 700;
@@ -586,6 +661,20 @@
             line-height: 0.96;
             letter-spacing: -0.05em;
             text-shadow: 0 10px 26px rgba(1, 12, 18, 0.2);
+        }
+
+        #heroName {
+            display: inline-block;
+            background: linear-gradient(120deg, #34d399 0%, #38bdf8 35%, #a5b4fc 65%, #34d399 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: nameShimmer 8s linear infinite;
+        }
+
+        @keyframes nameShimmer {
+            to { background-position: 200% center; }
         }
 
         .hero-description {
@@ -643,6 +732,24 @@
         .btn-primary:hover {
             transform: translateY(-4px);
             box-shadow: 0 18px 38px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .btn-primary:hover::after {
+            left: 135%;
         }
 
         .btn-secondary {
@@ -810,6 +917,31 @@
             font-weight: bold;
         }
 
+        .experience-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-bottom: 0.9rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .experience-desc {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.75;
+        }
+
+        .experience-desc strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
         html[dir="rtl"] .hero-text,
         html[dir="rtl"] .about-text,
         html[dir="rtl"] .experience-header,
@@ -906,6 +1038,7 @@
             transform: scale(1.1) rotate(5deg);
         }
 
+        .ey-bg::after { background-image: url('ey.png'); }
         .vmd-bg::after { background-image: url('vmd.png'); }
         .progress-engineering-bg::after { background-image: url('prog.png'); }
         .tis-bg::after { background-image: url('tis.png'); }
@@ -1129,6 +1262,30 @@
         .back-to-top.show { opacity: 1; visibility: visible; }
         .back-to-top:hover { transform: translateY(-5px) scale(1.1); }
 
+        .back-to-top .btt-ring {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            transform: rotate(-90deg);
+            pointer-events: none;
+        }
+
+        .back-to-top .btt-ring circle {
+            fill: none;
+            stroke-width: 3;
+        }
+
+        .back-to-top .btt-track { stroke: rgba(255, 255, 255, 0.22); }
+
+        .back-to-top .btt-fill {
+            stroke: #ffffff;
+            stroke-linecap: round;
+            stroke-dasharray: 163.36;
+            stroke-dashoffset: 163.36;
+        }
+
         /* Footer */
         footer {
             padding: 4rem 0;
@@ -1201,22 +1358,11 @@
             .hero-profile-img { border-radius: 20px; }
             .hero-badge { font-size: 0.61rem; padding: 0.45rem 0.6rem; }
             .hero-badge i { width: 22px; height: 22px; font-size: 0.63rem; }
-            .hero-badge-top { top: 26px; right: 4px; }
-            .hero-badge-bottom { bottom: 26px; left: 4px; }
+            .hero-badge-top { top: 16px; right: 12px; }
+            .hero-badge-bottom { bottom: 16px; left: 12px; }
             .hero-stat-number { font-size: 1.7rem; }
             .hero-buttons { justify-content: center !important; }
             .hero-stat { min-width: 110px; padding: 0.9rem 1rem; }
-        }
-
-        @media (pointer: coarse) {
-            * {
-                cursor: auto !important;
-            }
-
-            .cursor-dot,
-            .cursor-outline {
-                display: none !important;
-            }
         }
 
         /* ===== ENHANCED DESIGN ===== */
@@ -1297,7 +1443,7 @@
         .marquee-section {
             overflow: hidden;
             padding: 2rem 0;
-            background: rgba(11, 39, 51, 0.35);
+            background: rgba(11, 17, 40, 0.5);
             border-top: 1px solid var(--glass-border);
             border-bottom: 1px solid var(--glass-border);
             position: relative;
@@ -1333,6 +1479,9 @@
         }
         .marquee-track:nth-child(2) {
             animation-delay: 0s;
+        }
+        .marquee-section:hover .marquee-track {
+            animation-play-state: paused;
         }
         .marquee-item {
             display: flex;
@@ -1373,7 +1522,7 @@
             top: 22px;
             bottom: 22px;
             width: 2px;
-            background: linear-gradient(to bottom, var(--primary) 0%, var(--secondary) 50%, rgba(249,115,22,0.4) 100%);
+            background: linear-gradient(to bottom, var(--primary) 0%, var(--secondary) 50%, rgba(56,189,248,0.45) 100%);
             border-radius: 2px;
         }
         .experience-timeline .experience-card {
@@ -1486,6 +1635,39 @@
             color: var(--accent);
         }
 
+        /* Project "View Details" link */
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.35rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+        }
+        .project-link i {
+            font-size: 0.72rem;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .project-link:hover {
+            color: #ffffff;
+            border-color: rgba(var(--primary-rgb), 0.55);
+            background: rgba(var(--primary-rgb), 0.12);
+            box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.18);
+            transform: translateY(-2px);
+        }
+        .project-link:hover i { transform: translateX(4px); }
+        html[dir="rtl"] .project-link i { transform: scaleX(-1); }
+        html[dir="rtl"] .project-link:hover i { transform: scaleX(-1) translateX(4px); }
+
         /* Project Hover Overlay */
         .project-image {
             position: relative;
@@ -1493,7 +1675,7 @@
         .project-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(3, 21, 29, 0.92) 0%, rgba(3, 21, 29, 0.4) 50%, transparent 100%);
+            background: linear-gradient(to top, rgba(6, 9, 23, 0.94) 0%, rgba(6, 9, 23, 0.45) 50%, transparent 100%);
             opacity: 0;
             transition: opacity 0.4s ease;
             display: flex;
@@ -1505,6 +1687,25 @@
         .project-card:hover .project-overlay {
             opacity: 1;
         }
+        .overlay-chip {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fff;
+            padding: 0.42rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            transform: translateY(12px);
+            transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .overlay-chip:empty { display: none; }
+        .project-card:hover .overlay-chip { transform: translateY(0); }
         .featured-badge {
             position: absolute;
             top: 0.75rem;
@@ -1519,80 +1720,6 @@
             padding: 0.2rem 0.6rem;
             border-radius: 999px;
             box-shadow: 0 4px 12px var(--primary-glow);
-        }
-
-        /* Contact Cards */
-        .contact-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 1.2rem;
-            max-width: 860px;
-            margin: 0 auto 3rem;
-        }
-        .contact-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 1.75rem 1rem;
-            border-radius: 22px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            text-decoration: none;
-            color: var(--text-dim);
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 23px;
-            background: var(--primary-gradient);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: 0;
-        }
-        .contact-card > * { position: relative; z-index: 1; }
-        .contact-card:hover {
-            color: #fff;
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-        .contact-card:hover::before { opacity: 0.15; }
-        .contact-card:hover .contact-card-icon {
-            background: var(--primary-gradient);
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 8px 20px var(--primary-glow);
-        }
-        .contact-card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: rgba(var(--primary-rgb), 0.1);
-            border: 1px solid rgba(var(--primary-rgb), 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: var(--primary);
-            transition: var(--transition);
-        }
-        .contact-card-label {
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--text-main);
-            text-align: center;
-        }
-        .contact-card-value {
-            font-size: 0.7rem;
-            color: var(--text-dim);
-            font-family: 'JetBrains Mono', monospace;
-            text-align: center;
-            word-break: break-all;
         }
 
         /* Availability Badge */
@@ -1899,39 +2026,6 @@
                 0 0 30px var(--primary-glow);
         }
 
-        /* Contact cards — 3D perspective tilt */
-        .contact-card {
-            transform-style: preserve-3d;
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,0.07),
-                0 4px 0 rgba(0,0,0,0.3),
-                0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        .contact-card:hover {
-            transform: perspective(500px) rotateX(-8deg) translateY(-10px);
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,0.12),
-                0 0 0 1px rgba(var(--primary-rgb),0.25),
-                0 14px 0 rgba(0,0,0,0.35),
-                0 24px 40px rgba(0,0,0,0.35),
-                0 0 30px rgba(var(--primary-rgb),0.15);
-        }
-
-        .contact-card-icon {
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,0.1),
-                0 2px 8px rgba(0,0,0,0.2);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
-        }
-
-        .contact-card:hover .contact-card-icon {
-            transform: perspective(200px) translateZ(16px) rotateX(-5deg);
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,0.2),
-                0 6px 16px rgba(var(--primary-rgb),0.4);
-        }
-
         /* Glow line — 3D depth */
         .glow-line {
             box-shadow: 0 2px 12px var(--primary-glow), 0 0 4px rgba(255,255,255,0.2);
@@ -2017,9 +2111,9 @@
         /* Profile container — stronger 3D float */
         .hero-profile-container {
             box-shadow:
-                0 30px 70px rgba(1, 12, 18, 0.28),
-                0 60px 100px rgba(0,0,0,0.2),
-                inset 0 2px 0 rgba(255,255,255,0.15);
+                0 30px 70px rgba(0, 0, 0, 0.42),
+                0 60px 100px rgba(0,0,0,0.25),
+                inset 0 2px 0 rgba(255,255,255,0.1);
         }
 
         /* Availability badge — 3D pill */
@@ -2068,7 +2162,6 @@
         @media (max-width: 768px) {
             .hero-stat:hover { transform: none; }
             .social-link:hover { transform: translateY(-8px); }
-            .contact-card:hover { transform: translateY(-6px); }
         }
 
         @media (max-width: 768px) {
@@ -2076,20 +2169,120 @@
             .experience-timeline::before { left: 8px; }
             .experience-timeline .experience-card::before { left: -2.8rem; }
             .experience-timeline .experience-card .timeline-dot-ring { left: -2.97rem; }
-            .contact-cards { grid-template-columns: repeat(2, 1fr); }
             .about-mini-stats { grid-template-columns: repeat(3, 1fr); }
             .marquee-section::before, .marquee-section::after { width: 60px; }
             .scroll-hint { display: none; }
             html[dir="rtl"] .lang-floating { right: auto; left: 0.6rem; }
         }
+
+        /* ===== DYNAMIC ENHANCEMENTS ===== */
+
+        /* Floating icons container — parallax via transform (no layout thrash) */
+        .floating-elements {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            transition: transform 0.3s ease-out;
+            will-change: transform;
+        }
+
+        /* Hero profile — 3D tilt follows the cursor */
+        .hero-profile-shell {
+            transition: transform 0.25s ease-out;
+            will-change: transform;
+        }
+
+        /* Project Filters */
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: -3.5rem auto 3.5rem;
+        }
+
+        .filter-btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 0.55rem 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.08),
+                0 2px 0 rgba(0,0,0,0.3),
+                0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn:active {
+            transform: translateY(1px);
+            box-shadow:
+                inset 0 2px 3px rgba(0,0,0,0.3),
+                0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .filter-btn.active {
+            color: #fff;
+            background: linear-gradient(135deg, #10b981 0%, #6366f1 100%);
+            border-color: transparent;
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.25),
+                0 3px 0 rgba(60,40,160,0.5),
+                0 6px 16px rgba(99,102,241,0.4);
+        }
+
+        .project-card.filter-hide { display: none; }
+
+        @keyframes cardPop {
+            from { opacity: 0; transform: translateY(26px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .project-card.filter-show {
+            animation: cardPop 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        /* Keyboard focus */
+        a:focus-visible,
+        button:focus-visible,
+        .back-to-top:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.15s !important;
+            }
+            #bgCanvas { display: none; }
+        }
     </style>
 </head>
 <body>
+    <div class="page-loader" aria-hidden="true">
+        <div class="page-loader-logo">MRB.</div>
+        <div class="page-loader-bar"></div>
+    </div>
     <canvas id="bgCanvas"></canvas>
     <div class="noise-overlay"></div>
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-outline" id="cursorOutline"></div>
-    
     <div class="scroll-indicator">
         <div class="scroll-progress" id="scrollProgress"></div>
     </div>
@@ -2160,7 +2353,7 @@
 
                     <div class="hero-buttons" style="justify-content: flex-start;">
                         <a href="#projects" class="btn btn-primary magnetic-btn">Explore Projects <i class="fas fa-arrow-right"></i></a>
-                        <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="btn btn-secondary magnetic-btn">LinkedIn Profile <i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="btn btn-secondary magnetic-btn" target="_blank" rel="noopener noreferrer">LinkedIn Profile <i class="fab fa-linkedin"></i></a>
                     </div>
                     <div class="availability-badge">
                         <span class="avail-dot"></span>
@@ -2172,8 +2365,10 @@
                     <div class="profile-glow"></div>
                     <div class="hero-profile-ring"></div>
                     <div class="hero-profile-shell">
-                        <img src="profile.png" alt="Mohamed Raed BOUHALI" class="hero-profile-img">
+                        <img src="profile.png" alt="Mohamed Raed BOUHALI" class="hero-profile-img" fetchpriority="high" decoding="async">
                     </div>
+                    <div class="hero-badge hero-badge-top"><i class="fas fa-brain"></i> AI &amp; Machine Learning</div>
+                    <div class="hero-badge hero-badge-bottom"><i class="fab fa-redhat"></i> Red Hat Certified</div>
                 </div>
             </div>
         </div>
@@ -2204,7 +2399,7 @@
                 <span class="marquee-item"><i class="fab fa-node-js"></i> Node.js</span>
                 <span class="marquee-item"><i class="fas fa-server"></i> DevOps</span>
             </div>
-            <div class="marquee-track">
+            <div class="marquee-track" aria-hidden="true">
                 <span class="marquee-item"><i class="fab fa-python"></i> Python</span>
                 <span class="marquee-item"><i class="fas fa-brain"></i> Machine Learning</span>
                 <span class="marquee-item"><i class="fab fa-docker"></i> Docker</span>
@@ -2238,8 +2433,22 @@
                     <p>I'm a Data Science and Artificial Intelligence Engineer, dedicated to building intelligent systems that solve real-world problems. My approach combines rigorous data analysis with creative AI implementation.</p>
                     <p>When I'm not developing algorithms, I'm deeply involved in community service. As a Scout member and volunteer for the Red Crescent and Civil Protection, I believe in using technology and human effort to make a positive impact.</p>
                     <p>I thrive in environments that challenge my technical skills while allowing me to contribute to the greater good. My goal is to leverage AI to create a more efficient and compassionate world.</p>
+                    <div class="about-mini-stats">
+                        <div class="about-mini-stat">
+                            <div class="about-mini-stat-num">4</div>
+                            <div class="about-mini-stat-label">Internships</div>
+                        </div>
+                        <div class="about-mini-stat">
+                            <div class="about-mini-stat-num">6</div>
+                            <div class="about-mini-stat-label">Certifications</div>
+                        </div>
+                        <div class="about-mini-stat">
+                            <div class="about-mini-stat-num">12+</div>
+                            <div class="about-mini-stat-label">Projects</div>
+                        </div>
+                    </div>
                     <div class="hero-buttons" style="justify-content: flex-start; margin-top: 2rem;">
-                        <a href="https://github.com/MohamedRaedBouhali" class="btn btn-secondary magnetic-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://github.com/MohamedRaedBouhali" class="btn btn-secondary magnetic-btn" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                         <a href="MohamedRaedBouhali.pdf" class="btn btn-secondary magnetic-btn" target="_blank"><i class="fas fa-file-pdf"></i> View my CV</a>
                     </div>
                 </div>
@@ -2255,6 +2464,21 @@
             <div class="glow-line"></div>
             <p class="section-subtitle">My professional journey through internships and industrial environments</p>
             <div class="experience-grid experience-timeline">
+                <div class="experience-card ey-bg">
+                    <div class="timeline-dot-ring"></div>
+                    <div class="experience-header">
+                        <h3>Intern - EY</h3>
+                        <span class="experience-date"><i class="fas fa-calendar-alt" style="margin-right:0.3rem;opacity:0.7;"></i>Jun 2026 - Present</span>
+                    </div>
+                    <div class="experience-content">
+                        <p class="experience-meta" id="eyMeta">Full-time · Tunisia, Centre Urbain Nord · On-site</p>
+                        <p class="experience-desc" id="eyDesc">Traditional OCR struggles with low-quality, noisy, or structurally complex documents. This project combines <strong>advanced image preprocessing</strong>, a <strong>vision-capable generative model</strong> (Llama 4 on Groq), and <strong>GenAI post-correction</strong> to deliver robust, high-accuracy text extraction across French, English, and Arabic — including mixed-language and right-to-left content.</p>
+                    </div>
+                    <div class="tech-tags" style="margin-top:1rem;">
+                        <span class="tech-tag">GenAI</span><span class="tech-tag cyan">Llama 4</span><span class="tech-tag orange">Groq</span><span class="tech-tag">OCR</span><span class="tech-tag cyan">Python</span>
+                    </div>
+                </div>
+
                 <div class="experience-card vmd-bg">
                     <div class="timeline-dot-ring"></div>
                     <div class="experience-header">
@@ -2553,95 +2777,122 @@
             <h2 class="section-title">Projects</h2>
             <div class="glow-line"></div>
             <p class="section-subtitle">A showcase of my recent work and creative solutions</p>
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all" type="button">All</button>
+                <button class="filter-btn" data-filter="ai" type="button">AI & ML</button>
+                <button class="filter-btn" data-filter="web" type="button">Web</button>
+                <button class="filter-btn" data-filter="game" type="button">Games</button>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card" data-category="ai" data-id="csis">
                     <div class="project-image">
                         <span class="featured-badge">Featured</span>
-                        <img src="lao.png" alt="Laourine Logistique Plateforme Digitale">
-                        <div class="project-overlay"></div>
+                        <img src="CSIS.jpg" alt="CSIS — Criminal Study Intelligent System" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">🕵️ CSIS — Criminal Study Intelligent System</h3>
+                        <p class="project-description">AI-powered risk assessment and legal-intelligence platform for Tunisian law enforcement and legal researchers.</p>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">XGBoost</span><span class="tech-tag orange">FastAPI</span><span class="tech-tag">React</span><span class="tech-tag cyan">RAG</span><span class="tech-tag orange">Groq LLaMA 3.3</span></div>
+                        <a class="project-link" href="project.html?id=csis"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card" data-category="web" data-id="laourine">
+                    <div class="project-image">
+                        <span class="featured-badge">Featured</span>
+                        <img src="lao.png" alt="Laourine Logistique Plateforme Digitale" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">🚛 Laourine Logistique — Plateforme Digitale</h3>
-                        <p class="project-description">Digital logistics platform for shipment tracking, operations coordination, and streamlined delivery workflow management.</p>
+                        <p class="project-description">Digital logistics platform for shipment tracking and delivery operations.</p>
                         <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Django</span><span class="tech-tag orange">PostgreSQL</span><span class="tech-tag">React</span></div>
+                        <a class="project-link" href="project.html?id=laourine"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="ai" data-id="vigorterra">
                     <div class="project-image">
                         <span class="featured-badge">Featured</span>
-                        <img src="vigor.png" alt="VigorTerra">
-                        <div class="project-overlay"></div>
+                        <img src="vigor.png" alt="VigorTerra" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">🌿 VigorTerra</h3>
-                        <p class="project-description">🤖 VigorTerra is an end-to-end Machine Learning system for Tunisian precision agriculture. The platform combines real-time climate data with soil analytics to deliver three intelligent prediction services: 🌾 yield forecasting, 🦠 disease risk assessment, and 📊 productivity classification.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Scikit-learn</span><span class="tech-tag orange">ML</span><span class="tech-tag">Streamlit</span><span class="tech-tag cyan">Pandas</span></div>
+                        <p class="project-description">ML platform predicting crop yield, disease risk and land productivity for Tunisian farmers.</p>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Scikit-learn</span><span class="tech-tag orange">XGBoost</span><span class="tech-tag">FastAPI</span><span class="tech-tag cyan">MLflow</span><span class="tech-tag orange">Docker</span></div>
+                        <a class="project-link" href="project.html?id=vigorterra"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="web" data-id="progress">
                     <div class="project-image">
-                        <img src="progress_engineering_logo.jpg" alt="Progress Opportunities Business Management Platform">
-                        <div class="project-overlay"></div>
+                        <img src="progress_engineering_logo.jpg" alt="Progress Opportunities Business Management Platform" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">📊 Progress Opportunities - Business Management Platform</h3>
-                        <p class="project-description">A business management platform focused on opportunity tracking, structured workflows, user management, and operational visibility.</p>
+                        <p class="project-description">Business management platform for opportunity tracking, structured workflows and operational visibility.</p>
                         <div class="tech-tags"><span class="tech-tag">PHP</span><span class="tech-tag cyan">Laravel</span><span class="tech-tag orange">MySQL</span><span class="tech-tag">JavaScript</span></div>
+                        <a class="project-link" href="project.html?id=progress"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="web" data-id="tunisco">
                     <div class="project-image">
-                        <img src="pic.png" alt="TUNISCO">
-                        <div class="project-overlay"></div>
+                        <img src="pic.png" alt="TUNISCO" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">TUNISCO Platform</h3>
-                        <p class="project-description">Comprehensive tourism website for discovering Tunisian establishments with advanced filtering.</p>
+                        <p class="project-description">Tourism platform to discover Tunisian establishments with advanced filtering.</p>
                         <div class="tech-tags"><span class="tech-tag">HTML</span><span class="tech-tag cyan">CSS</span><span class="tech-tag orange">JavaScript</span><span class="tech-tag">PHP</span></div>
+                        <a class="project-link" href="project.html?id=tunisco"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="web" data-id="wizard">
                     <div class="project-image">
-                        <img src="wizard.png" alt="Wizard World">
-                        <div class="project-overlay"></div>
+                        <img src="wizard.png" alt="Wizard World" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Wizard World</h3>
-                        <p class="project-description">Multimedia platform for films, books, and games with e-commerce integration.</p>
-                        <div class="tech-tags"><span class="tech-tag">JavaScript</span><span class="tech-tag cyan">Node.js</span><span class="tech-tag orange">MySQL</span></div>
+                        <p class="project-description">Full-stack Harry Potter companion and shop with an AI wizard agent.</p>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Django REST</span><span class="tech-tag orange">React.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag cyan">Grok API</span></div>
+                        <a class="project-link" href="project.html?id=wizard"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="ai" data-id="mars">
                     <div class="project-image">
-                        <img src="mars.png" alt="Mars Chatbot">
-                        <div class="project-overlay"></div>
+                        <img src="mars.png" alt="Mars Chatbot" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Mars Chatbot</h3>
-                        <p class="project-description">Intelligent AI conversational system with natural language processing capabilities.</p>
+                        <p class="project-description">Conversational AI assistant with natural language understanding.</p>
                         <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">NLP</span><span class="tech-tag orange">AI</span></div>
+                        <a class="project-link" href="project.html?id=mars"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="game" data-id="hangman">
                     <div class="project-image">
-                        <img src="hangman.png" alt="Hangman Game">
-                        <div class="project-overlay"></div>
+                        <img src="hangman.png" alt="Hangman Game" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Hangman Game</h3>
-                        <p class="project-description">Interactive word guessing game with visual progression and score tracking.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Tkinter</span></div>
+                        <p class="project-description">Console-based Hangman game built in object-oriented Java.</p>
+                        <div class="tech-tags"><span class="tech-tag">Java</span><span class="tech-tag cyan">OOP</span><span class="tech-tag orange">CLI</span></div>
+                        <a class="project-link" href="project.html?id=hangman"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-category="game" data-id="escape">
                     <div class="project-image">
-                        <img src="escape.png" alt="The Room Escape Games">
-                        <div class="project-overlay"></div>
+                        <img src="escape.png" alt="The Room Escape Games" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">The Room Escape Games</h3>
-                        <p class="project-description">A modern multi-page style website for an escape game business in Tunis, including a player-facing booking experience and an admin dashboard.</p>
+                        <p class="project-description">Website and booking system for an escape-game business in Tunis.</p>
                         <div class="tech-tags"><span class="tech-tag">HTML</span><span class="tech-tag cyan">CSS</span><span class="tech-tag orange">JavaScript</span><span class="tech-tag">PHP</span></div>
+                        <a class="project-link" href="project.html?id=escape"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -2656,41 +2907,14 @@
             <div class="glow-line"></div>
             <p class="section-subtitle">Interested in collaboration? Let's discuss your next project.</p>
             <div class="contact-content">
-                <div class="contact-cards">
-                    <a href="https://github.com/MohamedRaedBouhali" class="contact-card magnetic-btn" target="_blank">
-                        <div class="contact-card-icon"><i class="fab fa-github"></i></div>
-                        <div class="contact-card-label">GitHub</div>
-                        <div class="contact-card-value">MohamedRaedBouhali</div>
-                    </a>
-                    <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="contact-card magnetic-btn" target="_blank">
-                        <div class="contact-card-icon"><i class="fab fa-linkedin-in"></i></div>
-                        <div class="contact-card-label">LinkedIn</div>
-                        <div class="contact-card-value">bouhali-mohamed-raed</div>
-                    </a>
-                    <a href="#" class="contact-card magnetic-btn" onclick="showEmailPopup(event)">
-                        <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
-                        <div class="contact-card-label">Email</div>
-                        <div class="contact-card-value">raedbouhali@gmail.com</div>
-                    </a>
-                    <a href="#" class="contact-card magnetic-btn" onclick="showPhonePopup(event)">
-                        <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
-                        <div class="contact-card-label">Phone</div>
-                        <div class="contact-card-value">+216 26711810</div>
-                    </a>
-                    <a href="MohamedRaedBouhali.pdf" class="contact-card magnetic-btn" target="_blank">
-                        <div class="contact-card-icon"><i class="fas fa-file-pdf"></i></div>
-                        <div class="contact-card-label">Resume / CV</div>
-                        <div class="contact-card-value">Download PDF</div>
-                    </a>
-                </div>
                 <div class="social-links" style="margin-top:1rem;">
-                    <a href="https://github.com/MohamedRaedBouhali" class="social-link magnetic-btn" title="GitHub" target="_blank">
+                    <a href="https://github.com/MohamedRaedBouhali" class="social-link magnetic-btn" title="GitHub" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-github"></i>
                     </a>
                     <a href="MohamedRaedBouhali.pdf" class="social-link magnetic-btn" title="View my CV" target="_blank">
                         <i class="fas fa-file-pdf"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="social-link magnetic-btn" title="LinkedIn">
+                    <a href="https://www.linkedin.com/in/bouhali-mohamed-raed/" class="social-link magnetic-btn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
                     <a href="#" class="social-link magnetic-btn" title="Email" onclick="showEmailPopup(event)">
@@ -2705,7 +2929,12 @@
     </section>
 
     <!-- Back to Top -->
-    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()" role="button" tabindex="0" aria-label="Back to top"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToTop();}">
+        <svg class="btt-ring" viewBox="0 0 58 58" aria-hidden="true">
+            <circle class="btt-track" cx="29" cy="29" r="26"></circle>
+            <circle class="btt-fill" id="bttRing" cx="29" cy="29" r="26"></circle>
+        </svg>
         <i class="fas fa-arrow-up"></i>
     </div>
 
@@ -2720,7 +2949,7 @@
         <div class="popup-content">
             <p>You can reach me at:</p>
             <div class="contact-info" id="emailInfo">raedbouhali@gmail.com</div>
-            <button class="copy-btn" onclick="copyToClipboard('raedbouhali@gmail.com', 'email')">Copy Email</button>
+            <button class="copy-btn" onclick="copyToClipboard(event, 'raedbouhali@gmail.com')">Copy Email</button>
         </div>
     </div>
     
@@ -2732,7 +2961,7 @@
         <div class="popup-content">
             <p>You can call me at:</p>
             <div class="contact-info" id="phoneInfo">+216 26711810</div>
-            <button class="copy-btn" onclick="copyToClipboard('+216 26711810', 'phone')">Copy Number</button>
+            <button class="copy-btn" onclick="copyToClipboard(event, '+216 26711810')">Copy Number</button>
         </div>
     </div>
 
@@ -2762,14 +2991,14 @@
                 this.ctx = this.canvas.getContext('2d');
                 this.particles = [];
                 this.primaryRGB = getComputedStyle(document.documentElement).getPropertyValue('--primary-rgb').trim() || '16, 185, 129';
-                this.cursorDot = document.getElementById('cursorDot');
-                this.cursorOutline = document.getElementById('cursorOutline');
                 this.navLinks = document.querySelectorAll('.nav-links a');
                 this.langButtons = document.querySelectorAll('.lang-btn');
                 this.sections = document.querySelectorAll('section');
                 this.backToTop = document.getElementById('backToTop');
-                this.mouseX = 0;
-                this.mouseY = 0;
+                this.mouseX = -1e4;
+                this.mouseY = -1e4;
+                this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                this.isFinePointer = window.matchMedia('(pointer: fine)').matches;
                 this.currentLang = localStorage.getItem('portfolioLang') || 'en';
                 this.typingTimer = null;
                 this.translations = {
@@ -2794,16 +3023,20 @@
                                 "When I'm not developing algorithms, I'm deeply involved in community service. As a Scout member and volunteer for the Red Crescent and Civil Protection, I believe in using technology and human effort to make a positive impact.",
                                 'I thrive in environments that challenge my technical skills while allowing me to contribute to the greater good. My goal is to leverage AI to create a more efficient and compassionate world.'
                             ],
-                            buttons: ['GitHub', 'View my CV']
+                            buttons: ['GitHub', 'View my CV'],
+                            miniStats: ['Internships', 'Certifications', 'Projects']
                         },
                         experience: {
                             title: 'Experience',
                             subtitle: 'My professional journey through internships and industrial environments',
                             roles: [
+                                'Intern - EY',
                                 'Summer Internship - VMD',
                                 'Summer Internship - Progress Engineering',
                                 'Observation Internship - TIS-ALL Circuits'
                             ],
+                            eyMeta: 'Full-time · Tunisia, Centre Urbain Nord · On-site',
+                            eyDesc: 'Traditional OCR struggles with low-quality, noisy, or structurally complex documents. This project combines <strong>advanced image preprocessing</strong>, a <strong>vision-capable generative model</strong> (Llama 4 on Groq), and <strong>GenAI post-correction</strong> to deliver robust, high-accuracy text extraction across French, English, and Arabic — including mixed-language and right-to-left content.',
                             bullets: [
                                 'Accelerate Deployment: Streamlining feature releases and bug fixes',
                                 'Improve Code Quality: Automated testing to ensure stable applications',
@@ -2874,7 +3107,9 @@
                         projects: {
                             title: 'Projects',
                             subtitle: 'A showcase of my recent work and creative solutions',
+                            filters: ['All', 'AI & ML', 'Web', 'Games'],
                             titles: [
+                                '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Plateforme Digitale',
                                 '🌿 VigorTerra',
                                 '📊 Progress Opportunities - Business Management Platform',
@@ -2885,15 +3120,17 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
-                                'Digital logistics platform for shipment tracking, operations coordination, and streamlined delivery workflow management.',
-                                '🤖 VigorTerra is an end-to-end Machine Learning system for Tunisian precision agriculture. The platform combines real-time climate data with soil analytics to deliver three intelligent prediction services: 🌾 yield forecasting, 🦠 disease risk assessment, and 📊 productivity classification.',
-                                'A business management platform focused on opportunity tracking, structured workflows, user management, and operational visibility.',
-                                'Comprehensive tourism website for discovering Tunisian establishments with advanced filtering.',
-                                'Multimedia platform for films, books, and games with e-commerce integration.',
-                                'Intelligent AI conversational system with natural language processing capabilities.',
-                                'Interactive word guessing game with visual progression and score tracking.',
-                                'A modern multi-page style website for an escape game business in Tunis, including a player-facing booking experience and an admin dashboard.'
-                            ]
+                                'AI-powered risk assessment and legal-intelligence platform for Tunisian law enforcement and legal researchers.',
+                                'Digital logistics platform for shipment tracking and delivery operations.',
+                                'ML platform predicting crop yield, disease risk and land productivity for Tunisian farmers.',
+                                'Business management platform for opportunity tracking, structured workflows and operational visibility.',
+                                'Tourism platform to discover Tunisian establishments with advanced filtering.',
+                                'Full-stack Harry Potter companion and shop with an AI wizard agent.',
+                                'Conversational AI assistant with natural language understanding.',
+                                'Console-based Hangman game built in object-oriented Java.',
+                                'Website and booking system for an escape-game business in Tunis.'
+                            ],
+                            viewMore: 'View Details'
                         },
                         contact: {
                             title: 'Get In Touch',
@@ -2930,16 +3167,20 @@
                                 'Quand je ne développe pas d\'algorithmes, je m\'implique dans le service communautaire. En tant que scout et bénévole du Croissant-Rouge et de la Protection civile, je crois à l\'impact positif de la technologie et de l\'engagement humain.',
                                 'J\'évolue dans des environnements qui stimulent mes compétences techniques tout en me permettant de contribuer au bien commun. Mon objectif est d\'utiliser l\'IA pour bâtir un monde plus efficace et plus humain.'
                             ],
-                            buttons: ['GitHub', 'Voir mon CV']
+                            buttons: ['GitHub', 'Voir mon CV'],
+                            miniStats: ['Stages', 'Certifications', 'Projets']
                         },
                         experience: {
                             title: 'Expérience',
                             subtitle: 'Mon parcours professionnel à travers des stages et des environnements industriels',
                             roles: [
+                                'Stagiaire - EY',
                                 'Stage d\'été - VMD',
                                 'Stage d\'été - Progress Engineering',
                                 'Stage d\'observation - TIS-ALL Circuits'
                             ],
+                            eyMeta: 'Temps plein · Tunisie, Centre Urbain Nord · Sur site',
+                            eyDesc: 'L\'OCR traditionnel peine face aux documents de faible qualité, bruités ou structurellement complexes. Ce projet combine un <strong>prétraitement d\'image avancé</strong>, un <strong>modèle génératif à capacités visuelles</strong> (Llama 4 sur Groq) et une <strong>post-correction GenAI</strong> pour offrir une extraction de texte robuste et de haute précision en français, anglais et arabe — y compris les contenus multilingues et de droite à gauche.',
                             bullets: [
                                 'Accélération du déploiement : optimisation des livraisons de fonctionnalités et correctifs',
                                 'Amélioration de la qualité du code : tests automatisés pour des applications stables',
@@ -3010,7 +3251,9 @@
                         projects: {
                             title: 'Projets',
                             subtitle: 'Un aperçu de mes travaux récents et de mes solutions créatives',
+                            filters: ['Tous', 'IA & ML', 'Web', 'Jeux'],
                             titles: [
+                                '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Plateforme Digitale',
                                 '🌿 VigorTerra',
                                 '📊 Progress Opportunities - Plateforme de gestion métier',
@@ -3021,15 +3264,17 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
-                                'Plateforme logistique digitale pour le suivi des expéditions, la coordination opérationnelle et l\'optimisation des flux de livraison.',
-                                '🤖 VigorTerra est un système de Machine Learning de bout en bout pour l\'agriculture de précision en Tunisie. La plateforme combine des données climatiques en temps réel avec l\'analyse des sols pour fournir trois services intelligents : 🌾 prévision du rendement, 🦠 évaluation du risque de maladies et 📊 classification de la productivité.',
-                                'Plateforme de gestion d\'entreprise axée sur le suivi des opportunités, les workflows structurés, la gestion des utilisateurs et la visibilité opérationnelle.',
-                                'Site touristique complet pour découvrir les établissements tunisiens avec un filtrage avancé.',
-                                'Plateforme multimédia pour films, livres et jeux avec intégration e-commerce.',
-                                'Système conversationnel IA intelligent avec capacités de traitement du langage naturel.',
-                                'Jeu interactif de devinette de mots avec progression visuelle et suivi du score.',
-                                'Un site web moderne de style multi-pages pour une entreprise d\'escape game à Tunis, incluant une expérience de réservation côté joueur et un tableau de bord administrateur.'
-                            ]
+                                'Plateforme d\'évaluation des risques et d\'intelligence juridique par IA pour les forces de l\'ordre et chercheurs juridiques tunisiens.',
+                                'Plateforme logistique digitale pour le suivi des expéditions et les opérations de livraison.',
+                                'Plateforme ML prédisant le rendement des cultures, le risque de maladies et la productivité des terres.',
+                                'Plateforme de gestion d\'entreprise pour le suivi des opportunités, les workflows structurés et la visibilité opérationnelle.',
+                                'Plateforme touristique pour découvrir les établissements tunisiens avec un filtrage avancé.',
+                                'Compagnon et boutique Harry Potter full-stack avec un agent IA sorcier.',
+                                'Assistant IA conversationnel avec compréhension du langage naturel.',
+                                'Jeu du pendu en console conçu en Java orienté objet.',
+                                'Site web et système de réservation pour un escape game à Tunis.'
+                            ],
+                            viewMore: 'Voir les détails'
                         },
                         contact: {
                             title: 'Me contacter',
@@ -3066,16 +3311,20 @@
                                 'Cuando no desarrollo algoritmos, participo activamente en servicio comunitario. Como scout y voluntario de la Media Luna Roja y Protección Civil, creo en usar la tecnología y el esfuerzo humano para generar un impacto positivo.',
                                 'Me desarrollo en entornos que desafían mis habilidades técnicas y me permiten contribuir al bien común. Mi objetivo es aprovechar la IA para crear un mundo más eficiente y humano.'
                             ],
-                            buttons: ['GitHub', 'Ver mi CV']
+                            buttons: ['GitHub', 'Ver mi CV'],
+                            miniStats: ['Prácticas', 'Certificaciones', 'Proyectos']
                         },
                         experience: {
                             title: 'Experiencia',
                             subtitle: 'Mi trayectoria profesional a través de prácticas e industrias',
                             roles: [
+                                'Prácticas - EY',
                                 'Prácticas de verano - VMD',
                                 'Prácticas de verano - Progress Engineering',
                                 'Prácticas de observación - TIS-ALL Circuits'
                             ],
+                            eyMeta: 'Tiempo completo · Túnez, Centre Urbain Nord · Presencial',
+                            eyDesc: 'El OCR tradicional tiene dificultades con documentos de baja calidad, ruidosos o estructuralmente complejos. Este proyecto combina un <strong>preprocesamiento de imagen avanzado</strong>, un <strong>modelo generativo con visión</strong> (Llama 4 en Groq) y una <strong>poscorrección GenAI</strong> para lograr una extracción de texto robusta y de alta precisión en francés, inglés y árabe, incluido contenido multilingüe y de derecha a izquierda.',
                             bullets: [
                                 'Aceleración del despliegue: optimización de lanzamientos y correcciones',
                                 'Mejora de calidad de código: pruebas automatizadas para aplicaciones estables',
@@ -3146,7 +3395,9 @@
                         projects: {
                             title: 'Proyectos',
                             subtitle: 'Una muestra de mi trabajo reciente y soluciones creativas',
+                            filters: ['Todos', 'IA & ML', 'Web', 'Juegos'],
                             titles: [
+                                '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Plataforma Digital',
                                 '🌿 VigorTerra',
                                 '📊 Progress Opportunities - Plataforma de Gestión Empresarial',
@@ -3157,15 +3408,17 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
-                                'Plataforma logística digital para seguimiento de envíos, coordinación operativa y optimización del flujo de entregas.',
-                                '🤖 VigorTerra es un sistema de Machine Learning de extremo a extremo para la agricultura de precisión en Túnez. La plataforma combina datos climáticos en tiempo real con análisis de suelo para ofrecer tres servicios inteligentes: 🌾 predicción de rendimiento, 🦠 evaluación de riesgo de enfermedades y 📊 clasificación de productividad.',
-                                'Plataforma de gestión empresarial enfocada en seguimiento de oportunidades, flujos estructurados, gestión de usuarios y visibilidad operativa.',
-                                'Sitio turístico integral para descubrir establecimientos tunecinos con filtrado avanzado.',
-                                'Plataforma multimedia para películas, libros y juegos con integración de comercio electrónico.',
-                                'Sistema conversacional de IA con capacidades de procesamiento de lenguaje natural.',
-                                'Juego interactivo de adivinanza de palabras con progreso visual y seguimiento de puntuación.',
-                                'Un sitio web moderno de estilo multipágina para un negocio de escape game en Túnez, que incluye una experiencia de reserva para jugadores y un panel de administración.'
-                            ]
+                                'Plataforma de evaluación de riesgos e inteligencia legal con IA para las fuerzas del orden e investigadores jurídicos de Túnez.',
+                                'Plataforma logística digital para seguimiento de envíos y operaciones de entrega.',
+                                'Plataforma de ML que predice el rendimiento de cultivos, el riesgo de enfermedades y la productividad de la tierra.',
+                                'Plataforma de gestión empresarial para seguimiento de oportunidades, flujos estructurados y visibilidad operativa.',
+                                'Plataforma turística para descubrir establecimientos tunecinos con filtrado avanzado.',
+                                'Compañero y tienda de Harry Potter full-stack con un agente de IA mago.',
+                                'Asistente de IA conversacional con comprensión del lenguaje natural.',
+                                'Juego del ahorcado en consola construido en Java orientado a objetos.',
+                                'Sitio web y sistema de reservas para un escape game en Túnez.'
+                            ],
+                            viewMore: 'Ver detalles'
                         },
                         contact: {
                             title: 'Contacto',
@@ -3202,16 +3455,20 @@
                                 'Wenn ich nicht an Algorithmen arbeite, engagiere ich mich in der Gemeinschaft. Als Scout und Freiwilliger beim Roten Halbmond sowie beim Zivilschutz glaube ich an den positiven Einfluss von Technologie und menschlichem Einsatz.',
                                 'Ich arbeite gerne in Umgebungen, die meine technischen Fähigkeiten fordern und gleichzeitig einen Beitrag zum Gemeinwohl ermöglichen. Mein Ziel ist es, KI für eine effizientere und menschlichere Welt einzusetzen.'
                             ],
-                            buttons: ['GitHub', 'Meinen CV ansehen']
+                            buttons: ['GitHub', 'Meinen CV ansehen'],
+                            miniStats: ['Praktika', 'Zertifikate', 'Projekte']
                         },
                         experience: {
                             title: 'Erfahrung',
                             subtitle: 'Mein beruflicher Weg durch Praktika und industrielle Umgebungen',
                             roles: [
+                                'Praktikant - EY',
                                 'Sommerpraktikum - VMD',
                                 'Sommerpraktikum - Progress Engineering',
                                 'Beobachtungspraktikum - TIS-ALL Circuits'
                             ],
+                            eyMeta: 'Vollzeit · Tunesien, Centre Urbain Nord · Vor Ort',
+                            eyDesc: 'Traditionelle OCR scheitert oft an verrauschten, qualitativ schwachen oder komplex strukturierten Dokumenten. Dieses Projekt kombiniert <strong>fortgeschrittene Bildvorverarbeitung</strong>, ein <strong>visionsfähiges generatives Modell</strong> (Llama 4 auf Groq) und <strong>GenAI-Nachkorrektur</strong> für robuste, hochpräzise Textextraktion in Französisch, Englisch und Arabisch — einschließlich gemischtsprachiger und Rechts-nach-links-Inhalte.',
                             bullets: [
                                 'Beschleunigte Bereitstellung: effizientere Feature-Releases und Bugfixes',
                                 'Verbesserte Codequalität: automatisierte Tests für stabile Anwendungen',
@@ -3282,7 +3539,9 @@
                         projects: {
                             title: 'Projekte',
                             subtitle: 'Ein Überblick über meine aktuellen Arbeiten und kreativen Lösungen',
+                            filters: ['Alle', 'KI & ML', 'Web', 'Spiele'],
                             titles: [
+                                '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Digitale Plattform',
                                 '🌿 VigorTerra',
                                 '📊 Progress Opportunities - Business-Management-Plattform',
@@ -3293,15 +3552,17 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
-                                'Digitale Logistikplattform für Sendungsverfolgung, operative Koordination und optimierte Lieferabläufe.',
-                                '🤖 VigorTerra ist ein End-to-End-Machine-Learning-System für die tunesische Präzisionslandwirtschaft. Die Plattform kombiniert Klimadaten in Echtzeit mit Bodenanalysen und liefert drei intelligente Prognosedienste: 🌾 Ertragsprognose, 🦠 Krankheitsrisikobewertung und 📊 Produktivitätsklassifizierung.',
-                                'Business-Management-Plattform mit Fokus auf Opportunity-Tracking, strukturierte Workflows, Benutzerverwaltung und operative Transparenz.',
-                                'Umfassende Tourismus-Website zur Entdeckung tunesischer Einrichtungen mit erweiterten Filtern.',
-                                'Multimedia-Plattform für Filme, Bücher und Spiele mit E-Commerce-Integration.',
-                                'Intelligentes KI-Konversationssystem mit Natural-Language-Processing-Funktionen.',
-                                'Interaktives Wort-Ratespiel mit visueller Fortschrittsanzeige und Punkteverfolgung.',
-                                'Eine moderne Website im Multi-Page-Stil für ein Escape-Game-Unternehmen in Tunis, inklusive Buchungserlebnis für Spieler und einem Admin-Dashboard.'
-                            ]
+                                'KI-gestützte Plattform für Risikobewertung und juristische Intelligenz für tunesische Strafverfolgung und Rechtsforscher.',
+                                'Digitale Logistikplattform für Sendungsverfolgung und Lieferabläufe.',
+                                'ML-Plattform zur Vorhersage von Ernteertrag, Krankheitsrisiko und Bodenproduktivität.',
+                                'Business-Management-Plattform für Opportunity-Tracking, strukturierte Workflows und operative Transparenz.',
+                                'Tourismusplattform zur Entdeckung tunesischer Einrichtungen mit erweiterten Filtern.',
+                                'Full-Stack-Harry-Potter-Begleiter und Shop mit KI-Zaubereragent.',
+                                'KI-Chat-Assistent mit Verständnis natürlicher Sprache.',
+                                'Konsolenbasiertes Galgenmännchen-Spiel in objektorientiertem Java.',
+                                'Website und Buchungssystem für ein Escape-Game-Unternehmen in Tunis.'
+                            ],
+                            viewMore: 'Details ansehen'
                         },
                         contact: {
                             title: 'Kontakt',
@@ -3338,16 +3599,20 @@
                                 'عندما لا أعمل على تطوير الخوارزميات، أشارك بعمق في العمل المجتمعي. بصفتي كشافاً ومتطوعاً في الهلال الأحمر والحماية المدنية، أؤمن بأن التكنولوجيا والجهد الإنساني يمكن أن يصنعا أثراً إيجابياً.',
                                 'أزدهر في البيئات التي تتحدّى مهاراتي التقنية وتمنحني فرصة المساهمة في الخير العام. هدفي هو توظيف الذكاء الاصطناعي لصناعة عالم أكثر كفاءة وإنسانية.'
                             ],
-                            buttons: ['GitHub', 'عرض السيرة الذاتية']
+                            buttons: ['GitHub', 'عرض السيرة الذاتية'],
+                            miniStats: ['تدريبات', 'شهادات', 'مشاريع']
                         },
                         experience: {
                             title: 'الخبرات',
                             subtitle: 'رحلتي المهنية عبر التدريبات والبيئات الصناعية',
                             roles: [
+                                'متدرب - EY',
                                 'تدريب صيفي - VMD',
                                 'تدريب صيفي - Progress Engineering',
                                 'تدريب ملاحظة - TIS-ALL Circuits'
                             ],
+                            eyMeta: 'دوام كامل · تونس، المركز العمراني الشمالي · حضوري',
+                            eyDesc: 'يواجه OCR التقليدي صعوبة مع المستندات منخفضة الجودة أو المشوشة أو المعقدة البنية. يجمع هذا المشروع بين <strong>معالجة مسبقة متقدمة للصور</strong> و<strong>نموذج توليدي بقدرات بصرية</strong> (Llama 4 على Groq) و<strong>تصحيح لاحق بالذكاء التوليدي</strong> لتقديم استخراج نصوص قوي وعالي الدقة بالفرنسية والإنجليزية والعربية — بما يشمل المحتوى متعدد اللغات ومن اليمين إلى اليسار.',
                             bullets: [
                                 'تسريع النشر: تحسين إطلاق الميزات وإصلاح الأعطال',
                                 'تحسين جودة الشفرة: اختبارات آلية لضمان استقرار التطبيقات',
@@ -3418,7 +3683,9 @@
                         projects: {
                             title: 'المشاريع',
                             subtitle: 'عرض لأحدث أعمالي وحلولي الإبداعية',
+                            filters: ['الكل', 'ذكاء اصطناعي', 'ويب', 'ألعاب'],
                             titles: [
+                                '🕵️ CSIS — النظام الذكي لدراسة الجريمة',
                                 '🚛 Laourine Logistique — منصة رقمية',
                                 '🌿 VigorTerra',
                                 '📊 Progress Opportunities - منصة إدارة أعمال',
@@ -3429,15 +3696,17 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
-                                'منصة لوجستية رقمية لتتبع الشحنات وتنسيق العمليات وتحسين سير عمليات التسليم.',
-                                '🤖 VigorTerra نظام تعلم آلة متكامل للزراعة الدقيقة في تونس. تجمع المنصة بين بيانات المناخ اللحظية وتحليلات التربة لتقديم ثلاث خدمات تنبؤية ذكية: 🌾 توقع الإنتاج، 🦠 تقييم مخاطر الأمراض، و📊 تصنيف الإنتاجية.',
-                                'منصة لإدارة الأعمال تركّز على تتبع الفرص وسير العمل المنظّم وإدارة المستخدمين ووضوح العمليات.',
-                                'موقع سياحي متكامل لاكتشاف المؤسسات التونسية مع تصفية متقدمة.',
-                                'منصة وسائط متعددة للأفلام والكتب والألعاب مع تكامل التجارة الإلكترونية.',
-                                'نظام محادثة ذكي يعتمد على الذكاء الاصطناعي مع قدرات معالجة اللغة الطبيعية.',
-                                'لعبة تفاعلية لتخمين الكلمات مع تقدم بصري وتتبع للنقاط.',
-                                'موقع ويب حديث بأسلوب متعدد الصفحات لنشاط ألعاب الهروب في تونس، ويتضمن تجربة حجز للمستخدمين ولوحة تحكم إدارية.'
-                            ]
+                                'منصة تقييم مخاطر وذكاء قانوني مدعومة بالذكاء الاصطناعي لأجهزة إنفاذ القانون والباحثين القانونيين في تونس.',
+                                'منصة لوجستية رقمية لتتبع الشحنات وعمليات التسليم.',
+                                'منصة تعلّم آلي تتنبأ بإنتاجية المحاصيل ومخاطر الأمراض وإنتاجية الأرض.',
+                                'منصة لإدارة الأعمال لتتبع الفرص وسير العمل المنظّم ووضوح العمليات.',
+                                'منصة سياحية لاكتشاف المؤسسات التونسية مع تصفية متقدمة.',
+                                'رفيق ومتجر متكامل لعالم هاري بوتر مع وكيل ذكاء اصطناعي ساحر.',
+                                'مساعد محادثة ذكي بفهم للّغة الطبيعية.',
+                                'لعبة الرجل المشنوق عبر الطرفية بلغة Java كائنية التوجّه.',
+                                'موقع ونظام حجز لنشاط ألعاب الهروب في تونس.'
+                            ],
+                            viewMore: 'عرض التفاصيل'
                         },
                         contact: {
                             title: 'تواصل معي',
@@ -3461,18 +3730,25 @@
             init() {
                 this.setupCanvas();
                 this.setupParticles();
-                this.setupCursor();
                 this.setupI18n();
-                this.setupScrollProgress();
+                this.setupUnifiedScroll();
                 this.setupScrollReveal();
                 this.setupCardInteractions();
                 this.setupFloatingIcons();
-                this.setupActiveNavigation();
+                this.setupPointerTracking();
+                this.setupProfileTilt();
+                this.setupProjectFilters();
                 this.setupMagneticButtons();
-                this.setupBackToTop();
-                this.animate();
+                if (!this.reduceMotion) this.animate();
 
-                window.addEventListener('resize', () => this.setupCanvas());
+                let resizeTimer;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        this.setupCanvas();
+                        this.setupParticles();
+                    }, 200);
+                });
             }
 
             setupCanvas() {
@@ -3493,10 +3769,6 @@
                         opacity: Math.random() * 0.5 + 0.1
                     });
                 }
-            }
-
-            setupCursor() {
-                return;
             }
 
             setupI18n() {
@@ -3558,6 +3830,9 @@
                 const aboutBtns = document.querySelectorAll('#about .hero-buttons a');
                 if (aboutBtns[0]) aboutBtns[0].innerHTML = `<i class="fab fa-github"></i> ${t.about.buttons[0]}`;
                 if (aboutBtns[1]) aboutBtns[1].innerHTML = `<i class="fas fa-file-pdf"></i> ${t.about.buttons[1]}`;
+                document.querySelectorAll('#about .about-mini-stat-label').forEach((el, i) => {
+                    if (t.about.miniStats && t.about.miniStats[i]) el.textContent = t.about.miniStats[i];
+                });
 
                 document.querySelector('#experience .section-title').textContent = t.experience.title;
                 document.querySelector('#experience .section-subtitle').textContent = t.experience.subtitle;
@@ -3567,6 +3842,10 @@
                 document.querySelectorAll('#experience .experience-content li').forEach((li, i) => {
                     if (t.experience.bullets[i]) li.textContent = t.experience.bullets[i];
                 });
+                const eyMeta = document.getElementById('eyMeta');
+                if (eyMeta && t.experience.eyMeta) eyMeta.textContent = t.experience.eyMeta;
+                const eyDesc = document.getElementById('eyDesc');
+                if (eyDesc && t.experience.eyDesc) eyDesc.innerHTML = t.experience.eyDesc;
 
                 document.querySelector('#certificates .section-title').textContent = t.certifications.title;
                 document.querySelector('#certificates .section-subtitle').textContent = t.certifications.subtitle;
@@ -3591,11 +3870,25 @@
 
                 document.querySelector('#projects .section-title').textContent = t.projects.title;
                 document.querySelector('#projects .section-subtitle').textContent = t.projects.subtitle;
+                document.querySelectorAll('#projects .filter-btn').forEach((btn, i) => {
+                    if (t.projects.filters && t.projects.filters[i]) btn.textContent = t.projects.filters[i];
+                });
                 document.querySelectorAll('#projects .project-title').forEach((h3, i) => {
                     if (t.projects.titles[i]) h3.textContent = t.projects.titles[i];
                 });
                 document.querySelectorAll('#projects .project-description').forEach((p, i) => {
                     if (t.projects.descriptions[i]) p.textContent = t.projects.descriptions[i];
+                });
+                if (t.projects.viewMore) {
+                    document.querySelectorAll('#projects .project-link .project-link-text').forEach(el => {
+                        el.textContent = t.projects.viewMore;
+                    });
+                }
+                const overlayCategoryIndex = { ai: 1, web: 2, game: 3 };
+                document.querySelectorAll('#projects .project-card').forEach(card => {
+                    const chip = card.querySelector('.overlay-chip');
+                    const idx = overlayCategoryIndex[card.dataset.category];
+                    if (chip && idx && t.projects.filters && t.projects.filters[idx]) chip.textContent = t.projects.filters[idx];
                 });
 
                 document.querySelector('#contact .section-title').textContent = t.contact.title;
@@ -3613,17 +3906,43 @@
                 document.querySelector('#phonePopup .popup-content p').textContent = t.contact.phoneText;
                 document.querySelector('#phonePopup .copy-btn').textContent = t.contact.phoneCopy;
 
-                document.querySelector('footer p').textContent = t.footer;
+                document.querySelector('footer p').textContent = t.footer.replace(/\d{4}/, new Date().getFullYear());
             }
 
-            setupScrollProgress() {
+            // One rAF-throttled scroll handler: progress bar + active nav + back-to-top
+            setupUnifiedScroll() {
                 const bar = document.getElementById('scrollProgress');
-                window.addEventListener('scroll', () => {
-                    const winScroll = document.documentElement.scrollTop;
+                const ring = document.getElementById('bttRing');
+                let ticking = false;
+
+                const update = () => {
+                    ticking = false;
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
                     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                    const scrolled = (winScroll / height) * 100;
-                    if (bar) bar.style.width = scrolled + "%";
-                });
+                    const progress = height > 0 ? scrollTop / height : 0;
+                    if (bar) bar.style.width = (progress * 100) + '%';
+                    if (ring) ring.style.strokeDashoffset = (163.36 * (1 - progress)).toFixed(2);
+
+                    this.backToTop.classList.toggle('show', scrollTop > 500);
+
+                    let current = '';
+                    this.sections.forEach(section => {
+                        if (scrollTop >= section.offsetTop - section.clientHeight / 3) {
+                            current = section.id;
+                        }
+                    });
+                    this.navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href').slice(1) === current);
+                    });
+                };
+
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        ticking = true;
+                        requestAnimationFrame(update);
+                    }
+                }, { passive: true });
+                update();
             }
 
             setupScrollReveal() {
@@ -3635,13 +3954,14 @@
                     });
                 }, { threshold: 0.08 });
 
-                document.querySelectorAll('section, .glass-card, .experience-card, .project-card, .contact-card, .hero-content > *, .about-image, .about-text').forEach(el => {
+                document.querySelectorAll('section, .glass-card, .experience-card, .project-card, .hero-content > *, .about-image, .about-text').forEach(el => {
                     el.classList.add('reveal-element');
                     observer.observe(el);
                 });
             }
 
             setupCardInteractions() {
+                if (!this.isFinePointer) return;
                 document.querySelectorAll('.glass-card, .experience-card, .project-card').forEach(card => {
                     const glow = document.createElement('div');
                     glow.className = 'card-glow';
@@ -3669,8 +3989,7 @@
 
             setupFloatingIcons() {
                 document.querySelectorAll('.floating-elements').forEach(container => {
-                    const icons = container.querySelectorAll('.floating-icon');
-                    icons.forEach(icon => {
+                    container.querySelectorAll('.floating-icon').forEach(icon => {
                         icon.style.top = Math.random() * 90 + '%';
                         icon.style.left = Math.random() * 90 + '%';
                         const duration = 20 + Math.random() * 20;
@@ -3678,37 +3997,80 @@
                         icon.style.animation = `floatIcon ${duration}s ease-in-out ${delay}s infinite alternate`;
                     });
                 });
+            }
+
+            // Single mousemove listener: feeds the particle canvas and drives
+            // the floating-icon parallax (transform on the container, one rAF per frame)
+            setupPointerTracking() {
+                const containers = document.querySelectorAll('.floating-elements');
+                let raf = null;
 
                 window.addEventListener('mousemove', (e) => {
-                    const moveX = (window.innerWidth / 2 - e.clientX) / 50;
-                    const moveY = (window.innerHeight / 2 - e.clientY) / 50;
-                    document.querySelectorAll('.floating-icon').forEach(icon => {
-                        icon.style.margin = `${moveY}px 0 0 ${moveX}px`;
+                    this.mouseX = e.clientX;
+                    this.mouseY = e.clientY;
+
+                    if (!this.isFinePointer || this.reduceMotion || raf) return;
+                    raf = requestAnimationFrame(() => {
+                        raf = null;
+                        const moveX = (window.innerWidth / 2 - this.mouseX) / 50;
+                        const moveY = (window.innerHeight / 2 - this.mouseY) / 50;
+                        containers.forEach(c => {
+                            c.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                        });
                     });
+                }, { passive: true });
+            }
+
+            setupProfileTilt() {
+                if (!this.isFinePointer || this.reduceMotion) return;
+                const container = document.querySelector('.hero-profile-container');
+                const shell = document.querySelector('.hero-profile-shell');
+                if (!container || !shell) return;
+
+                container.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    shell.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    shell.style.transform = '';
                 });
             }
 
-            setupActiveNavigation() {
-                window.addEventListener('scroll', () => {
-                    let current = '';
-                    this.sections.forEach(section => {
-                        const sectionTop = section.offsetTop;
-                        const sectionHeight = section.clientHeight;
-                        if (window.pageYOffset >= (sectionTop - sectionHeight / 3)) {
-                            current = section.getAttribute('id');
-                        }
-                    });
+            setupProjectFilters() {
+                const buttons = document.querySelectorAll('.filter-btn');
+                const cards = document.querySelectorAll('.project-card');
+                if (!buttons.length) return;
 
-                    this.navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href').slice(1) === current) {
-                            link.classList.add('active');
-                        }
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const filter = btn.dataset.filter;
+                        buttons.forEach(b => b.classList.toggle('active', b === btn));
+
+                        let shown = 0;
+                        cards.forEach(card => {
+                            const match = filter === 'all' || card.dataset.category === filter;
+                            card.classList.remove('filter-show');
+                            card.classList.toggle('filter-hide', !match);
+                            if (!match) return;
+
+                            void card.offsetWidth; // restart the pop-in animation
+                            card.classList.add('active', 'filter-show');
+                            card.style.animationDelay = `${shown * 60}ms`;
+                            shown++;
+                            card.addEventListener('animationend', () => {
+                                card.classList.remove('filter-show');
+                                card.style.animationDelay = '';
+                            }, { once: true });
+                        });
                     });
                 });
             }
 
             setupMagneticButtons() {
+                if (!this.isFinePointer) return;
                 document.querySelectorAll('.magnetic-btn').forEach(btn => {
                     btn.addEventListener('mousemove', (e) => {
                         const rect = btn.getBoundingClientRect();
@@ -3730,7 +4092,12 @@
                 if (this.typingTimer) {
                     clearTimeout(this.typingTimer);
                 }
-                
+
+                if (this.reduceMotion) {
+                    element.innerHTML = text + '<span class="typing-cursor"></span>';
+                    return;
+                }
+
                 const type = () => {
                     if (i < text.length) {
                         element.innerHTML = text.substring(0, i + 1) + '<span class="typing-cursor"></span>';
@@ -3744,19 +4111,13 @@
                 this.typingTimer = setTimeout(type, 250);
             }
 
-            setupBackToTop() {
-                window.addEventListener('scroll', () => {
-                    if (window.pageYOffset > 500) {
-                        this.backToTop.classList.add('show');
-                    } else {
-                        this.backToTop.classList.remove('show');
-                    }
-                });
-            }
-
             animate() {
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                this.particles.forEach(p => {
+                const linkDist = 100;
+                const mouseDist = 170;
+
+                for (let i = 0; i < this.particles.length; i++) {
+                    const p = this.particles[i];
                     p.x += p.speedX;
                     p.y += p.speedY;
 
@@ -3768,18 +4129,33 @@
                     this.ctx.fillStyle = `rgba(${this.primaryRGB}, ${p.opacity})`;
                     this.ctx.fill();
 
-                    this.particles.forEach(p2 => {
+                    // each pair once (j > i) instead of drawing every line twice
+                    for (let j = i + 1; j < this.particles.length; j++) {
+                        const p2 = this.particles[j];
                         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (dist < 100) {
+                        if (dist < linkDist) {
                             this.ctx.beginPath();
-                            this.ctx.strokeStyle = `rgba(${this.primaryRGB}, ${0.1 * (1 - dist/100)})`;
+                            this.ctx.strokeStyle = `rgba(${this.primaryRGB}, ${0.12 * (1 - dist / linkDist)})`;
                             this.ctx.lineWidth = 0.5;
                             this.ctx.moveTo(p.x, p.y);
                             this.ctx.lineTo(p2.x, p2.y);
                             this.ctx.stroke();
                         }
-                    });
-                });
+                    }
+
+                    // constellation lines toward the cursor + gentle attraction
+                    const dm = Math.hypot(p.x - this.mouseX, p.y - this.mouseY);
+                    if (dm < mouseDist) {
+                        this.ctx.beginPath();
+                        this.ctx.strokeStyle = `rgba(129, 140, 248, ${0.25 * (1 - dm / mouseDist)})`;
+                        this.ctx.lineWidth = 0.6;
+                        this.ctx.moveTo(p.x, p.y);
+                        this.ctx.lineTo(this.mouseX, this.mouseY);
+                        this.ctx.stroke();
+                        p.x += (this.mouseX - p.x) * 0.0015;
+                        p.y += (this.mouseY - p.y) * 0.0015;
+                    }
+                }
                 requestAnimationFrame(() => this.animate());
             }
         }
@@ -3846,9 +4222,13 @@
             document.querySelectorAll('.contact-popup').forEach(p => p.classList.remove('show'));
         }
 
-        function copyToClipboard(text, type) {
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePopup();
+        });
+
+        function copyToClipboard(e, text) {
+            const btn = e.currentTarget || e.target;
             navigator.clipboard.writeText(text).then(() => {
-                const btn = event.target;
                 const originalText = btn.textContent;
                 const copiedText = (window.portfolioApp && window.portfolioApp.translations[window.portfolioApp.currentLang])
                     ? window.portfolioApp.translations[window.portfolioApp.currentLang].copied

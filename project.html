@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project | Mohamed Raed BOUHALI</title>
+    <meta name="description" content="Project detail — portfolio of Mohamed Raed Bouhali, AI & Data Science Engineer.">
+    <meta name="theme-color" content="#060917">
+    <link rel="icon" type="image/x-icon" href="fa.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg-deep: #060917;
+            --bg-alt: #0b1128;
+            --primary: #10b981;
+            --primary-rgb: 16, 185, 129;
+            --primary-glow: rgba(16, 185, 129, 0.38);
+            --secondary: #818cf8;
+            --accent: #38bdf8;
+            --primary-gradient: linear-gradient(135deg, #10b981 0%, #818cf8 55%, #38bdf8 100%);
+            --text-main: #f0f4ff;
+            --text-dim: #8fa3c8;
+            --glass-bg: rgba(11, 17, 40, 0.55);
+            --glass-border: rgba(129, 140, 248, 0.18);
+            --card-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background:
+                radial-gradient(ellipse 1400px 850px at 8% 6%, rgba(16, 185, 129, 0.07), transparent 55%),
+                radial-gradient(ellipse 1100px 750px at 90% 12%, rgba(99, 102, 241, 0.09), transparent 52%),
+                radial-gradient(ellipse 900px 700px at 20% 92%, rgba(129, 140, 248, 0.06), transparent 58%),
+                var(--bg-deep);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; line-height: 1.15; }
+        ::selection { background: rgba(16, 185, 129, 0.35); color: #fff; }
+        a { color: inherit; }
+
+        .noise-overlay {
+            position: fixed; inset: 0; z-index: -1; opacity: 0.04; pointer-events: none;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .orb { position: fixed; border-radius: 50%; filter: blur(70px); z-index: -1; pointer-events: none; opacity: 0.5; }
+        .orb.o1 { width: 420px; height: 420px; top: -120px; left: -80px; background: radial-gradient(circle, rgba(16,185,129,0.35), transparent 70%); animation: float1 16s ease-in-out infinite; }
+        .orb.o2 { width: 480px; height: 480px; top: 30%; right: -140px; background: radial-gradient(circle, rgba(129,140,248,0.3), transparent 70%); animation: float2 20s ease-in-out infinite; }
+        .orb.o3 { width: 380px; height: 380px; bottom: -120px; left: 25%; background: radial-gradient(circle, rgba(56,189,248,0.25), transparent 70%); animation: float1 18s ease-in-out infinite reverse; }
+        @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,50px); } }
+        @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-50px,40px); } }
+
+        /* Top bar */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 1rem; padding: 1rem clamp(1.1rem, 5vw, 4rem);
+            background: rgba(6, 9, 23, 0.72);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.02rem;
+            text-decoration: none; color: var(--text-main); letter-spacing: -0.02em;
+        }
+        .brand .brand-mark {
+            width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+            background: var(--primary-gradient); color: #04110b; font-weight: 800; font-size: 0.9rem;
+        }
+        .brand span.brand-name { opacity: 0.92; }
+        .topbar-back {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--text-dim);
+            padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid transparent; transition: var(--transition);
+        }
+        .topbar-back:hover { color: var(--text-main); border-color: var(--glass-border); background: rgba(255,255,255,0.04); }
+
+        .lang-switch { display: inline-flex; gap: 0.15rem; padding: 0.2rem; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); }
+        .lang-switch button {
+            border: none; background: transparent; color: var(--text-dim); cursor: pointer;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600;
+            padding: 0.35rem 0.55rem; border-radius: 999px; transition: var(--transition); letter-spacing: 0.03em;
+        }
+        .lang-switch button:hover { color: var(--text-main); }
+        .lang-switch button.active { color: #04110b; background: var(--primary-gradient); }
+
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1.1rem, 5vw, 2rem); }
+
+        /* Breadcrumb */
+        .crumbs { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-dim); margin: 2.4rem 0 1.2rem; }
+        .crumbs a { text-decoration: none; color: var(--text-dim); transition: var(--transition); }
+        .crumbs a:hover { color: var(--primary); }
+        .crumbs i { font-size: 0.6rem; opacity: 0.6; }
+        .crumbs .current { color: var(--text-main); font-weight: 600; }
+
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-bottom: 1rem; }
+        .badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.4rem; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 0.4rem 0.85rem; border-radius: 999px;
+        }
+        .badge.cat { color: var(--primary); background: rgba(var(--primary-rgb),0.1); border: 1px solid rgba(var(--primary-rgb),0.3); }
+        .badge.feat { color: #ffd27a; background: rgba(255,190,80,0.1); border: 1px solid rgba(255,190,80,0.32); }
+        .hero-emoji { font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1; margin-bottom: 0.8rem; display: block; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.4)); }
+        .hero h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); font-weight: 700; }
+        .hero h1 .grad { background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { margin-top: 1rem; font-size: clamp(1.02rem, 2.2vw, 1.22rem); color: var(--text-dim); max-width: 34ch; }
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.6rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+
+        .btn { display: inline-flex; align-items: center; gap: 0.55rem; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 999px; transition: var(--transition); cursor: pointer; }
+        .btn-primary { color: #04110b; background: var(--primary-gradient); box-shadow: 0 12px 30px rgba(var(--primary-rgb),0.28); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(var(--primary-rgb),0.42); }
+        .btn-ghost { color: var(--text-main); border: 1px solid var(--glass-border); background: rgba(255,255,255,0.03); }
+        .btn-ghost:hover { transform: translateY(-3px); border-color: rgba(var(--primary-rgb),0.5); background: rgba(var(--primary-rgb),0.08); }
+        .btn i { font-size: 0.8rem; transition: transform 0.4s cubic-bezier(0.23,1,0.32,1); }
+        .btn:hover i.fa-arrow-right { transform: translateX(4px); }
+
+        .hero-visual { position: relative; }
+        .hero-frame {
+            position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3;
+            border: 1px solid var(--glass-border); background: var(--bg-alt);
+            box-shadow: var(--card-shadow);
+        }
+        .hero-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 55%, rgba(6,9,23,0.55)); pointer-events: none; }
+        .hero-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(0.23,1,0.32,1); }
+        .hero-frame:hover img { transform: scale(1.05); }
+        .hero-visual::before {
+            content: ''; position: absolute; inset: -12% -8% auto auto; width: 70%; height: 70%; z-index: -1;
+            background: radial-gradient(circle, rgba(var(--primary-rgb),0.35), transparent 70%); filter: blur(50px);
+        }
+
+        /* Chips */
+        .chip { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(var(--primary-rgb),0.08); border: 1px solid rgba(var(--primary-rgb),0.22); color: var(--primary); white-space: nowrap; letter-spacing: 0.03em; }
+        .chip.c2 { background: rgba(129,140,248,0.08); border-color: rgba(129,140,248,0.24); color: var(--secondary); }
+        .chip.c3 { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.24); color: var(--accent); }
+
+        /* Sections */
+        section.block { padding: clamp(2.2rem, 5vw, 3.6rem) 0; }
+        .section-label { display: inline-flex; align-items: center; gap: 0.55rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary); margin-bottom: 1.1rem; }
+        .section-label::before { content: ''; width: 24px; height: 2px; border-radius: 2px; background: var(--primary-gradient); }
+
+        .glass { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.4rem); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--card-shadow); }
+        .overview-text { font-size: clamp(1rem, 1.9vw, 1.1rem); color: #d6def0; }
+
+        /* Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+        .stat {
+            padding: 1.5rem 1.2rem; border-radius: 18px; text-align: center;
+            background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+            border: 1px solid var(--glass-border); transition: var(--transition);
+        }
+        .stat:hover { transform: translateY(-4px); border-color: rgba(var(--primary-rgb),0.4); }
+        .stat .num { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat .lab { margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-dim); font-weight: 500; }
+
+        /* Features */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.1rem; }
+        .feature {
+            display: flex; gap: 1rem; padding: 1.4rem; border-radius: 18px;
+            background: var(--glass-bg); border: 1px solid var(--glass-border); transition: var(--transition); position: relative; overflow: hidden;
+        }
+        .feature::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--primary-gradient); transform: scaleY(0); transform-origin: top; transition: transform 0.5s cubic-bezier(0.23,1,0.32,1); }
+        .feature:hover { transform: translateY(-4px); border-color: rgba(var(--primary-rgb),0.35); }
+        .feature:hover::before { transform: scaleY(1); }
+        .feature .f-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.1rem; color: var(--primary); background: rgba(var(--primary-rgb),0.1); border: 1px solid rgba(var(--primary-rgb),0.22); }
+        .feature p { font-size: 0.94rem; color: #d0d9ee; margin: 0; align-self: center; }
+
+        /* Stack list */
+        .stack-wrap { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .stack-wrap .chip { font-size: 0.78rem; padding: 0.5rem 0.95rem; }
+
+        /* CTA band */
+        .cta {
+            margin: 1.5rem 0 0; text-align: center; border-radius: 26px; padding: clamp(2.2rem, 5vw, 3.4rem);
+            background: linear-gradient(150deg, rgba(16,185,129,0.14), rgba(129,140,248,0.12) 60%, rgba(56,189,248,0.12));
+            border: 1px solid var(--glass-border); position: relative; overflow: hidden;
+        }
+        .cta h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+        .cta p { color: var(--text-dim); margin: 0.7rem auto 1.6rem; max-width: 46ch; }
+
+        /* Prev / next */
+        .pn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+        .pn {
+            display: flex; flex-direction: column; gap: 0.3rem; text-decoration: none; padding: 1.3rem 1.5rem;
+            border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); transition: var(--transition);
+        }
+        .pn:hover { transform: translateY(-4px); border-color: rgba(var(--primary-rgb),0.4); background: rgba(var(--primary-rgb),0.06); }
+        .pn.next { text-align: right; align-items: flex-end; }
+        .pn .pn-dir { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); font-family: 'JetBrains Mono', monospace; }
+        .pn .pn-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.02rem; color: var(--text-main); }
+
+        footer { text-align: center; padding: 2.6rem 1rem 3rem; color: var(--text-dim); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 2rem; }
+        footer a { color: var(--primary); text-decoration: none; }
+
+        /* Not found */
+        .notfound { text-align: center; padding: clamp(4rem, 12vw, 8rem) 1rem; }
+        .notfound .big { font-size: clamp(3rem, 12vw, 6rem); }
+        .notfound h1 { margin: 1rem 0 0.6rem; }
+        .notfound p { color: var(--text-dim); margin-bottom: 1.8rem; }
+
+        /* Reveal */
+        .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1), transform 0.7s cubic-bezier(0.23,1,0.32,1); }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* RTL */
+        html[dir="rtl"] body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif; }
+        html[dir="rtl"] .tagline { max-width: 36ch; }
+        html[dir="rtl"] .feature::before { inset: 0 0 0 auto; }
+        html[dir="rtl"] .btn:hover i.fa-arrow-right { transform: scaleX(-1) translateX(4px); }
+        html[dir="rtl"] .btn i.fa-arrow-right, html[dir="rtl"] .crumbs i, html[dir="rtl"] .pn .pn-dir i.dir-ico { transform: scaleX(-1); }
+        html[dir="rtl"] .pn.next { text-align: left; align-items: flex-start; }
+        html[dir="rtl"] .pn.prev { text-align: right; align-items: flex-end; }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-visual { order: -1; }
+        }
+        @media (max-width: 560px) {
+            .topbar .brand-name { display: none; }
+            .pn-grid { grid-template-columns: 1fr; }
+            .lang-switch button { padding: 0.3rem 0.4rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .orb { animation: none; }
+            .reveal { transition: none; opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">MB</span>
+            <span class="brand-name">Mohamed Raed Bouhali</span>
+        </a>
+        <a class="topbar-back" href="index.html#projects"><i class="fas fa-arrow-left"></i> <span id="tbBack">All Projects</span></a>
+        <div class="lang-switch" id="langSwitch">
+            <button data-lang="en">EN</button>
+            <button data-lang="fr">FR</button>
+            <button data-lang="es">ES</button>
+            <button data-lang="de">DE</button>
+            <button data-lang="ar">AR</button>
+        </div>
+    </header>
+
+    <main id="app" class="wrap"></main>
+
+    <footer>
+        <p>© <span id="year"></span> Mohamed Raed Bouhali · <a href="index.html">Back to portfolio</a></p>
+    </footer>
+
+    <script>
+        // ---------- UI chrome ----------
+        const UI = {
+            en: { back:'All Projects', overview:'Overview', features:'Key Features', stack:'Tech Stack', highlights:'Highlights', prev:'Previous', next:'Next', ctaTitle:'Like what you see?', ctaText:"Let's talk about how I can help build your next project.", ctaBtn:'Get in Touch', notFound:'Project not found', notFoundText:'The project you are looking for does not exist.', backHome:'Back to Projects', cat:{ai:'AI & ML',web:'Web',game:'Games'}, featured:'Featured' },
+            fr: { back:'Tous les projets', overview:'Aperçu', features:'Fonctionnalités clés', stack:'Stack technique', highlights:'Points forts', prev:'Précédent', next:'Suivant', ctaTitle:'Ce que vous voyez vous plaît ?', ctaText:'Parlons de la façon dont je peux vous aider à construire votre prochain projet.', ctaBtn:'Me contacter', notFound:'Projet introuvable', notFoundText:"Le projet que vous recherchez n'existe pas.", backHome:'Retour aux projets', cat:{ai:'IA & ML',web:'Web',game:'Jeux'}, featured:'En vedette' },
+            es: { back:'Todos los proyectos', overview:'Resumen', features:'Características clave', stack:'Stack tecnológico', highlights:'Aspectos destacados', prev:'Anterior', next:'Siguiente', ctaTitle:'¿Te gusta lo que ves?', ctaText:'Hablemos de cómo puedo ayudarte a construir tu próximo proyecto.', ctaBtn:'Contacto', notFound:'Proyecto no encontrado', notFoundText:'El proyecto que buscas no existe.', backHome:'Volver a proyectos', cat:{ai:'IA & ML',web:'Web',game:'Juegos'}, featured:'Destacado' },
+            de: { back:'Alle Projekte', overview:'Überblick', features:'Hauptfunktionen', stack:'Tech-Stack', highlights:'Highlights', prev:'Zurück', next:'Weiter', ctaTitle:'Gefällt Ihnen, was Sie sehen?', ctaText:'Sprechen wir darüber, wie ich Ihr nächstes Projekt umsetzen kann.', ctaBtn:'Kontakt', notFound:'Projekt nicht gefunden', notFoundText:'Das gesuchte Projekt existiert nicht.', backHome:'Zurück zu Projekten', cat:{ai:'KI & ML',web:'Web',game:'Spiele'}, featured:'Empfohlen' },
+            ar: { back:'كل المشاريع', overview:'نظرة عامة', features:'أبرز الميزات', stack:'التقنيات المستخدمة', highlights:'أبرز النقاط', prev:'السابق', next:'التالي', ctaTitle:'هل أعجبك ما رأيت؟', ctaText:'دعنا نتحدث عن كيف يمكنني مساعدتك في بناء مشروعك القادم.', ctaBtn:'تواصل معي', notFound:'المشروع غير موجود', notFoundText:'المشروع الذي تبحث عنه غير موجود.', backHome:'العودة إلى المشاريع', cat:{ai:'ذكاء اصطناعي',web:'ويب',game:'ألعاب'}, featured:'مميّز' }
+        };
+        const DIRS = { en:'ltr', fr:'ltr', es:'ltr', de:'ltr', ar:'rtl' };
+        const ORDER = ['csis','laourine','vigorterra','progress','tunisco','wizard','mars','hangman','escape'];
+
+        // ---------- Project data ----------
+        const PROJECTS = {
+            csis: {
+                emoji:'🕵️', category:'ai', image:'CSIS.jpg', featured:true,
+                stack:['Python','Scikit-Learn','XGBoost','FastAPI','React','TF-IDF (RAG)','Groq LLaMA 3.3','JWT / bcrypt'],
+                featureIcons:['fa-brain','fa-scale-balanced','fa-shield-halved','fa-chart-line'],
+                highlights:[
+                    { num:'18', label:{ en:'Behavioral features', fr:'Caractéristiques', es:'Características', de:'Merkmale', ar:'خصائص سلوكية' } },
+                    { num:'10K', label:{ en:'Training records', fr:'Enregistrements', es:'Registros', de:'Datensätze', ar:'سجلات تدريب' } },
+                    { num:'1,485+', label:{ en:'Law articles', fr:'Articles de loi', es:'Artículos legales', de:'Rechtsartikel', ar:'فصول قانونية' } },
+                    { num:'2', label:{ en:'AI engines', fr:'Moteurs IA', es:'Motores de IA', de:'KI-Engines', ar:'محركات ذكية' } }
+                ],
+                title:{ en:'CSIS — Criminal Study Intelligent System', fr:'CSIS — Criminal Study Intelligent System', es:'CSIS — Criminal Study Intelligent System', de:'CSIS — Criminal Study Intelligent System', ar:'CSIS — النظام الذكي لدراسة الجريمة' },
+                tagline:{ en:'AI risk assessment & legal intelligence for Tunisian justice', fr:'Évaluation des risques par IA & intelligence juridique pour la justice tunisienne', es:'Evaluación de riesgos con IA e inteligencia legal para la justicia tunecina', de:'KI-Risikobewertung & juristische Intelligenz für die tunesische Justiz', ar:'تقييم المخاطر بالذكاء الاصطناعي وذكاء قانوني لخدمة العدالة التونسية' },
+                overview:{
+                    en:'CSIS is an AI-powered risk assessment and legal intelligence platform built for Tunisian law enforcement and legal researchers. At its core, an XGBoost engine predicts criminal behavior risk and the likely crime type by correlating socio-demographic, family, psychological, and economic profile data across 18 behavioral features, trained on a 10,000-record dataset. Alongside it, a Retrieval-Augmented Generation (RAG) pipeline — built with TF-IDF retrieval over 1,485+ Tunisian law articles and powered by Groq LLaMA 3.3 — answers natural-language legal questions with precise, cited references. The whole system is served through a secure FastAPI REST backend with JWT/bcrypt authentication and a React interactive dashboard, delivering real-time risk diagnostics and cited legal answers in one unified workspace.',
+                    fr:"CSIS est une plateforme d'évaluation des risques et d'intelligence juridique dopée à l'IA, conçue pour les forces de l'ordre et les chercheurs juridiques tunisiens. En son cœur, un moteur XGBoost prédit le risque de comportement criminel et le type de crime probable en corrélant des données de profil socio-démographiques, familiales, psychologiques et économiques réparties sur 18 caractéristiques comportementales, entraîné sur un jeu de données de 10 000 enregistrements. À ses côtés, un pipeline de génération augmentée par récupération (RAG) — bâti sur une recherche TF-IDF parcourant plus de 1 485 articles du droit tunisien et propulsé par Groq LLaMA 3.3 — répond en langage naturel aux questions juridiques avec des références précises et citées. L'ensemble est servi via un backend REST FastAPI sécurisé (authentification JWT/bcrypt) et un tableau de bord interactif React, offrant des diagnostics de risque en temps réel et des réponses juridiques sourcées dans un espace de travail unifié.",
+                    es:'CSIS es una plataforma de evaluación de riesgos e inteligencia legal impulsada por IA, creada para las fuerzas del orden y los investigadores jurídicos de Túnez. En su núcleo, un motor XGBoost predice el riesgo de comportamiento criminal y el tipo de delito probable correlacionando datos de perfil sociodemográficos, familiares, psicológicos y económicos a lo largo de 18 características conductuales, entrenado sobre un conjunto de datos de 10 000 registros. Junto a él, un pipeline de generación aumentada por recuperación (RAG) —construido con recuperación TF-IDF sobre más de 1.485 artículos del derecho tunecino y potenciado por Groq LLaMA 3.3— responde preguntas jurídicas en lenguaje natural con referencias precisas y citadas. Todo el sistema se sirve a través de un backend REST FastAPI seguro (autenticación JWT/bcrypt) y un panel interactivo en React, ofreciendo diagnósticos de riesgo en tiempo real y respuestas legales con fuentes en un único espacio de trabajo.',
+                    de:'CSIS ist eine KI-gestützte Plattform für Risikobewertung und juristische Intelligenz, entwickelt für tunesische Strafverfolgungsbehörden und Rechtsforscher. Im Kern sagt eine XGBoost-Engine das Risiko kriminellen Verhaltens und den wahrscheinlichen Deliktstyp voraus, indem sie sozio-demografische, familiäre, psychologische und wirtschaftliche Profildaten über 18 Verhaltensmerkmale korreliert — trainiert auf einem Datensatz mit 10.000 Einträgen. Ergänzend beantwortet eine Retrieval-Augmented-Generation-Pipeline (RAG) — aufgebaut auf TF-IDF-Retrieval über mehr als 1.485 tunesische Rechtsartikel und angetrieben von Groq LLaMA 3.3 — natürlichsprachliche Rechtsfragen mit präzisen, zitierten Quellen. Das gesamte System wird über ein sicheres FastAPI-REST-Backend (JWT/bcrypt-Authentifizierung) und ein interaktives React-Dashboard bereitgestellt und liefert Risikodiagnosen in Echtzeit sowie belegte juristische Antworten in einem einheitlichen Arbeitsbereich.',
+                    ar:'CSIS منصة لتقييم المخاطر والذكاء القانوني مدعومة بالذكاء الاصطناعي، مصمَّمة لأجهزة إنفاذ القانون والباحثين القانونيين في تونس. في جوهرها، يتنبأ محرك XGBoost بمخاطر السلوك الإجرامي ونوع الجريمة المحتمل من خلال ربط بيانات الملف الاجتماعي والديموغرافي والعائلي والنفسي والاقتصادي عبر 18 خاصية سلوكية، مُدرَّبًا على مجموعة بيانات من 10٬000 سجل. وإلى جانبه، يجيب خط معالجة قائم على التوليد المعزَّز بالاسترجاع (RAG) — مبني على استرجاع TF-IDF عبر أكثر من 1٬485 فصلاً من القانون التونسي ومدعوم بـ Groq LLaMA 3.3 — عن الأسئلة القانونية باللغة الطبيعية بمراجع دقيقة وموثَّقة. ويُقدَّم النظام بأكمله عبر واجهة خلفية REST من FastAPI آمنة (مصادقة JWT/bcrypt) ولوحة تحكم تفاعلية بتقنية React، ليوفّر تشخيصات مخاطر لحظية وإجابات قانونية موثَّقة في مساحة عمل موحّدة.'
+                },
+                features:{
+                    en:['Predicts criminal-behavior risk and likely crime type with an XGBoost model trained on 18 socio-behavioral features','RAG legal chatbot answers natural-language questions over 1,485+ Tunisian law articles with cited sources','Secure FastAPI REST backend with JWT and bcrypt authentication','Interactive React dashboard to run diagnostics and review past predictions'],
+                    fr:['Prédit le risque de comportement criminel et le type de crime probable via un modèle XGBoost entraîné sur 18 caractéristiques socio-comportementales','Un chatbot juridique RAG répond en langage naturel à partir de plus de 1 485 articles du droit tunisien avec sources citées','Backend REST FastAPI sécurisé avec authentification JWT et bcrypt','Tableau de bord React interactif pour lancer des diagnostics et consulter les prédictions passées'],
+                    es:['Predice el riesgo de comportamiento criminal y el tipo de delito probable con un modelo XGBoost entrenado en 18 características socioconductuales','Un chatbot legal RAG responde en lenguaje natural sobre más de 1.485 artículos del derecho tunecino con fuentes citadas','Backend REST FastAPI seguro con autenticación JWT y bcrypt','Panel React interactivo para ejecutar diagnósticos y revisar predicciones anteriores'],
+                    de:['Prognostiziert das Risiko kriminellen Verhaltens und den wahrscheinlichen Deliktstyp mit einem XGBoost-Modell, trainiert auf 18 sozio-behavioralen Merkmalen','Ein RAG-Rechts-Chatbot beantwortet natürlichsprachliche Fragen über mehr als 1.485 tunesische Rechtsartikel mit zitierten Quellen','Sicheres FastAPI-REST-Backend mit JWT- und bcrypt-Authentifizierung','Interaktives React-Dashboard für Diagnosen und die Durchsicht früherer Vorhersagen'],
+                    ar:['يتنبأ بمخاطر السلوك الإجرامي ونوع الجريمة المحتمل عبر نموذج XGBoost مُدرَّب على 18 خاصية اجتماعية وسلوكية','روبوت محادثة قانوني بتقنية RAG يجيب باللغة الطبيعية استناداً إلى أكثر من 1٬485 فصلاً من القانون التونسي مع ذكر المصادر','واجهة خلفية REST من FastAPI آمنة مع مصادقة JWT وbcrypt','لوحة تحكم تفاعلية بتقنية React لإجراء التشخيصات ومراجعة التنبؤات السابقة']
+                }
+            },
+            laourine: {
+                emoji:'🚛', category:'web', image:'lao.png', featured:true,
+                stack:['Python','Django','PostgreSQL','React'],
+                featureIcons:['fa-truck-fast','fa-route','fa-gauge-high'],
+                title:{ en:'Laourine Logistique — Plateforme Digitale', fr:'Laourine Logistique — Plateforme Digitale', es:'Laourine Logistique — Plataforma Digital', de:'Laourine Logistique — Digitale Plattform', ar:'Laourine Logistique — منصة رقمية' },
+                tagline:{ en:'Digital logistics for shipment tracking & delivery operations', fr:'Logistique digitale pour le suivi des expéditions et les livraisons', es:'Logística digital para seguimiento de envíos y entregas', de:'Digitale Logistik für Sendungsverfolgung & Lieferabläufe', ar:'لوجستيات رقمية لتتبع الشحنات وعمليات التسليم' },
+                overview:{
+                    en:'Laourine Logistique is a digital platform that brings shipment tracking, operations coordination, and delivery workflow management into one place. It gives logistics teams real-time visibility over the full delivery lifecycle, streamlining how orders move from dispatch to arrival.',
+                    fr:"Laourine Logistique est une plateforme digitale qui réunit le suivi des expéditions, la coordination des opérations et la gestion des flux de livraison en un seul endroit. Elle offre aux équipes logistiques une visibilité en temps réel sur tout le cycle de livraison, du départ à l'arrivée.",
+                    es:'Laourine Logistique es una plataforma digital que reúne el seguimiento de envíos, la coordinación de operaciones y la gestión del flujo de entregas en un solo lugar. Ofrece a los equipos de logística visibilidad en tiempo real sobre todo el ciclo de entrega, desde el despacho hasta la llegada.',
+                    de:'Laourine Logistique ist eine digitale Plattform, die Sendungsverfolgung, operative Koordination und die Verwaltung von Lieferabläufen an einem Ort vereint. Sie gibt Logistikteams Echtzeit-Einblick in den gesamten Lieferzyklus – vom Versand bis zur Ankunft.',
+                    ar:'Laourine Logistique منصة رقمية تجمع تتبع الشحنات وتنسيق العمليات وإدارة سير عمليات التسليم في مكان واحد. توفّر لفِرق اللوجستيات رؤية لحظية على دورة التسليم الكاملة، من الإرسال حتى الوصول.'
+                },
+                features:{
+                    en:['Real-time shipment tracking across the full delivery lifecycle','Operations coordination with streamlined delivery workflows','Centralized dashboard for orders, drivers and status'],
+                    fr:['Suivi des expéditions en temps réel sur tout le cycle de livraison','Coordination des opérations avec des flux de livraison optimisés','Tableau de bord centralisé pour les commandes, les livreurs et les statuts'],
+                    es:['Seguimiento de envíos en tiempo real durante todo el ciclo de entrega','Coordinación de operaciones con flujos de entrega optimizados','Panel centralizado para pedidos, repartidores y estados'],
+                    de:['Echtzeit-Sendungsverfolgung über den gesamten Lieferzyklus','Operative Koordination mit optimierten Lieferabläufen','Zentrales Dashboard für Bestellungen, Fahrer und Status'],
+                    ar:['تتبع الشحنات لحظياً على مدار دورة التسليم الكاملة','تنسيق العمليات مع سير عمل تسليم مُحسَّن','لوحة تحكم مركزية للطلبات والسائقين والحالات']
+                }
+            },
+            vigorterra: {
+                emoji:'🌿', category:'ai', image:'vigor.png', featured:true,
+                stack:['Python','Scikit-Learn','XGBoost','FastAPI','React','MLflow','Docker','Pandas'],
+                featureIcons:['fa-seedling','fa-bug-slash','fa-chart-simple','fa-boxes-stacked'],
+                highlights:[
+                    { num:'3', label:{ en:'Prediction services', fr:'Services de prédiction', es:'Servicios de predicción', de:'Prognosedienste', ar:'خدمات تنبؤية' } },
+                    { num:'3+', label:{ en:'Data sources', fr:'Sources de données', es:'Fuentes de datos', de:'Datenquellen', ar:'مصادر بيانات' } },
+                    { num:'8', label:{ en:'ML tools', fr:'Outils ML', es:'Herramientas ML', de:'ML-Tools', ar:'أدوات تعلّم آلي' } }
+                ],
+                title:'VigorTerra',
+                tagline:{ en:'Precision-agriculture ML for yield, disease & productivity', fr:"ML d'agriculture de précision pour rendement, maladies & productivité", es:'ML de agricultura de precisión para rendimiento, enfermedades y productividad', de:'Precision-Agriculture-ML für Ertrag, Krankheiten & Produktivität', ar:'تعلّم آلي للزراعة الدقيقة: الإنتاج والأمراض والإنتاجية' },
+                overview:{
+                    en:"VigorTerra is an end-to-end precision-agriculture platform that helps Tunisian farmers predict crop yield, disease risk, and land productivity before committing a season's work. Its Machine Learning engine — built with Scikit-Learn and XGBoost — correlates soil, climate, and historical agricultural data drawn from authoritative sources such as INM, FAOSTAT, and Open-Meteo to deliver three intelligent services: yield forecasting, disease-risk assessment, and land-productivity classification. Models are tracked and versioned with MLflow, containerized with Docker, and exposed through a FastAPI REST backend, while a React dashboard turns raw agronomic data into real-time, actionable diagnostics for every plot of land.",
+                    fr:"VigorTerra est une plateforme d'agriculture de précision de bout en bout qui aide les agriculteurs tunisiens à prédire le rendement des cultures, le risque de maladies et la productivité des terres avant d'engager le travail d'une saison. Son moteur de Machine Learning — bâti avec Scikit-Learn et XGBoost — corrèle des données de sol, de climat et des données agricoles historiques issues de sources de référence telles que l'INM, la FAOSTAT et Open-Meteo pour offrir trois services intelligents : prévision du rendement, évaluation du risque de maladies et classification de la productivité des terres. Les modèles sont suivis et versionnés avec MLflow, conteneurisés avec Docker et exposés via un backend REST FastAPI, tandis qu'un tableau de bord React transforme les données agronomiques brutes en diagnostics exploitables en temps réel pour chaque parcelle.",
+                    es:'VigorTerra es una plataforma de agricultura de precisión de extremo a extremo que ayuda a los agricultores tunecinos a predecir el rendimiento de los cultivos, el riesgo de enfermedades y la productividad de la tierra antes de comprometer el trabajo de toda una temporada. Su motor de Machine Learning —construido con Scikit-Learn y XGBoost— correlaciona datos de suelo, clima e información agrícola histórica procedente de fuentes de referencia como INM, FAOSTAT y Open-Meteo para ofrecer tres servicios inteligentes: predicción de rendimiento, evaluación de riesgo de enfermedades y clasificación de productividad de la tierra. Los modelos se rastrean y versionan con MLflow, se contenedorizan con Docker y se exponen mediante un backend REST FastAPI, mientras que un panel en React convierte los datos agronómicos en bruto en diagnósticos accionables en tiempo real para cada parcela.',
+                    de:'VigorTerra ist eine durchgängige Precision-Agriculture-Plattform, die tunesischen Landwirten hilft, Ernteertrag, Krankheitsrisiko und Bodenproduktivität vorherzusagen, bevor sie die Arbeit einer ganzen Saison investieren. Ihre Machine-Learning-Engine — entwickelt mit Scikit-Learn und XGBoost — korreliert Boden-, Klima- und historische Agrardaten aus maßgeblichen Quellen wie INM, FAOSTAT und Open-Meteo und liefert drei intelligente Dienste: Ertragsprognose, Krankheitsrisikobewertung und Klassifizierung der Bodenproduktivität. Die Modelle werden mit MLflow nachverfolgt und versioniert, mit Docker containerisiert und über ein FastAPI-REST-Backend bereitgestellt, während ein React-Dashboard rohe Agrardaten in umsetzbare Echtzeit-Diagnosen für jede einzelne Parzelle verwandelt.',
+                    ar:'VigorTerra منصة متكاملة للزراعة الدقيقة تساعد المزارعين التونسيين على التنبؤ بإنتاجية المحاصيل ومخاطر الأمراض وإنتاجية الأرض قبل استثمار عمل موسم كامل. يقوم محرك التعلم الآلي فيها — المبني على Scikit-Learn وXGBoost — بربط بيانات التربة والمناخ والبيانات الزراعية التاريخية المستمدة من مصادر موثوقة مثل INM وFAOSTAT وOpen-Meteo لتقديم ثلاث خدمات ذكية: توقع الإنتاج، وتقييم مخاطر الأمراض، وتصنيف إنتاجية الأرض. تُتابَع النماذج وتُدار إصداراتها عبر MLflow، وتُحزَّم بواسطة Docker، وتُتاح عبر واجهة خلفية REST من FastAPI، بينما تحوّل لوحة تحكم بتقنية React البيانات الزراعية الخام إلى تشخيصات لحظية قابلة للتنفيذ لكل قطعة أرض.'
+                },
+                features:{
+                    en:['🌾 Crop-yield forecasting from soil, climate and historical agricultural data','🦠 Disease-risk assessment to protect harvests early','📊 Land-productivity classification for smarter planning','MLflow tracking, Docker packaging and a FastAPI + React delivery layer'],
+                    fr:['🌾 Prévision du rendement à partir des données de sol, de climat et agricoles historiques','🦠 Évaluation du risque de maladies pour protéger les récoltes en amont','📊 Classification de la productivité des terres pour une planification plus intelligente','Suivi MLflow, conteneurisation Docker et couche de diffusion FastAPI + React'],
+                    es:['🌾 Predicción del rendimiento a partir de datos de suelo, clima e históricos agrícolas','🦠 Evaluación del riesgo de enfermedades para proteger las cosechas a tiempo','📊 Clasificación de la productividad de la tierra para una planificación más inteligente','Seguimiento con MLflow, empaquetado con Docker y capa de entrega FastAPI + React'],
+                    de:['🌾 Ertragsprognose aus Boden-, Klima- und historischen Agrardaten','🦠 Krankheitsrisikobewertung zum frühzeitigen Schutz der Ernte','📊 Klassifizierung der Bodenproduktivität für klügere Planung','MLflow-Tracking, Docker-Packaging und eine FastAPI-+-React-Bereitstellungsschicht'],
+                    ar:['🌾 توقع الإنتاج من بيانات التربة والمناخ والبيانات الزراعية التاريخية','🦠 تقييم مخاطر الأمراض لحماية المحاصيل مبكراً','📊 تصنيف إنتاجية الأرض لتخطيط أذكى','تتبع عبر MLflow وتحزيم بواسطة Docker وطبقة تقديم FastAPI + React']
+                }
+            },
+            progress: {
+                emoji:'📊', category:'web', image:'progress_engineering_logo.jpg', featured:false,
+                stack:['PHP','Laravel','MySQL','JavaScript'],
+                featureIcons:['fa-bullseye','fa-users-gear','fa-chart-pie'],
+                title:'Progress Opportunities',
+                tagline:{ en:'Business management for opportunity tracking & workflows', fr:"Gestion d'entreprise pour le suivi des opportunités et les workflows", es:'Gestión empresarial para seguimiento de oportunidades y flujos', de:'Business-Management für Opportunity-Tracking & Workflows', ar:'إدارة أعمال لتتبع الفرص وسير العمل' },
+                overview:{
+                    en:'Progress Opportunities is a business management platform built around opportunity tracking, structured workflows, and clear operational visibility. It centralizes user management and day-to-day operations so teams can follow every opportunity and act on it with confidence.',
+                    fr:"Progress Opportunities est une plateforme de gestion d'entreprise conçue autour du suivi des opportunités, de workflows structurés et d'une visibilité opérationnelle claire. Elle centralise la gestion des utilisateurs et les opérations quotidiennes pour suivre chaque opportunité et agir en toute confiance.",
+                    es:'Progress Opportunities es una plataforma de gestión empresarial construida en torno al seguimiento de oportunidades, flujos de trabajo estructurados y una visibilidad operativa clara. Centraliza la gestión de usuarios y las operaciones diarias para que los equipos sigan cada oportunidad y actúen con confianza.',
+                    de:'Progress Opportunities ist eine Business-Management-Plattform rund um Opportunity-Tracking, strukturierte Workflows und klare operative Transparenz. Sie bündelt Benutzerverwaltung und Tagesgeschäft, damit Teams jede Chance verfolgen und sicher handeln können.',
+                    ar:'Progress Opportunities منصة لإدارة الأعمال مبنية حول تتبع الفرص وسير العمل المنظّم ووضوح العمليات. تجمع إدارة المستخدمين والعمليات اليومية في مكان واحد لتتمكّن الفِرق من متابعة كل فرصة والتصرّف بثقة.'
+                },
+                features:{
+                    en:['Opportunity tracking with structured, repeatable workflows','User management with role-based operational visibility','Dashboards that surface business performance at a glance'],
+                    fr:["Suivi des opportunités avec des workflows structurés et reproductibles",'Gestion des utilisateurs avec une visibilité opérationnelle par rôle',"Des tableaux de bord qui révèlent la performance en un coup d'œil"],
+                    es:['Seguimiento de oportunidades con flujos estructurados y repetibles','Gestión de usuarios con visibilidad operativa basada en roles','Paneles que muestran el rendimiento del negocio de un vistazo'],
+                    de:['Opportunity-Tracking mit strukturierten, wiederholbaren Workflows','Benutzerverwaltung mit rollenbasierter operativer Transparenz','Dashboards, die die Geschäftsleistung auf einen Blick zeigen'],
+                    ar:['تتبع الفرص عبر سير عمل منظّم وقابل للتكرار','إدارة المستخدمين مع وضوح تشغيلي حسب الدور','لوحات تحكم تُظهر أداء العمل بلمحة واحدة']
+                }
+            },
+            tunisco: {
+                emoji:'🧭', category:'web', image:'pic.png', featured:false,
+                stack:['HTML','CSS','JavaScript','PHP'],
+                featureIcons:['fa-map-location-dot','fa-filter','fa-mobile-screen'],
+                title:'TUNISCO',
+                tagline:{ en:'Discover Tunisian establishments with advanced filtering', fr:'Découvrez les établissements tunisiens avec un filtrage avancé', es:'Descubre establecimientos tunecinos con filtrado avanzado', de:'Tunesische Einrichtungen mit erweiterten Filtern entdecken', ar:'اكتشف المؤسسات التونسية مع تصفية متقدمة' },
+                overview:{
+                    en:'TUNISCO is a comprehensive tourism platform for discovering establishments across Tunisia. With advanced filtering and a clean, responsive interface, it helps travelers find exactly the right place — restaurants, hotels, and attractions — in just a few clicks.',
+                    fr:'TUNISCO est une plateforme touristique complète pour découvrir les établissements à travers la Tunisie. Grâce à un filtrage avancé et à une interface épurée et responsive, elle aide les voyageurs à trouver le bon endroit — restaurants, hôtels et attractions — en quelques clics.',
+                    es:'TUNISCO es una plataforma turística integral para descubrir establecimientos por toda Túnez. Con filtrado avanzado y una interfaz limpia y responsive, ayuda a los viajeros a encontrar el lugar ideal —restaurantes, hoteles y atracciones— en unos pocos clics.',
+                    de:'TUNISCO ist eine umfassende Tourismusplattform zur Entdeckung von Einrichtungen in ganz Tunesien. Mit erweiterten Filtern und einer klaren, responsiven Oberfläche hilft sie Reisenden, in wenigen Klicks genau den richtigen Ort zu finden – Restaurants, Hotels und Attraktionen.',
+                    ar:'TUNISCO منصة سياحية متكاملة لاكتشاف المؤسسات في مختلف أنحاء تونس. بفضل التصفية المتقدمة والواجهة الأنيقة والمتجاوبة، تساعد المسافرين على العثور على المكان المناسب — مطاعم وفنادق ومعالم — بنقرات قليلة.'
+                },
+                features:{
+                    en:['Browse and discover establishments across Tunisia','Advanced filtering to find the right place fast','Clean, responsive interface for travelers'],
+                    fr:['Parcourez et découvrez les établissements à travers la Tunisie','Filtrage avancé pour trouver le bon endroit rapidement','Interface épurée et responsive pour les voyageurs'],
+                    es:['Explora y descubre establecimientos por toda Túnez','Filtrado avanzado para encontrar el lugar ideal rápidamente','Interfaz limpia y responsive para viajeros'],
+                    de:['Einrichtungen in ganz Tunesien durchsuchen und entdecken','Erweiterte Filter, um schnell den richtigen Ort zu finden','Klare, responsive Oberfläche für Reisende'],
+                    ar:['تصفّح واكتشف المؤسسات في مختلف أنحاء تونس','تصفية متقدمة للعثور على المكان المناسب بسرعة','واجهة أنيقة ومتجاوبة للمسافرين']
+                }
+            },
+            wizard: {
+                emoji:'🪄', category:'web', image:'wizard.png', featured:false,
+                stack:['Python','Django REST Framework','React.js','PostgreSQL','Grok API'],
+                featureIcons:['fa-cart-shopping','fa-wand-magic-sparkles','fa-user-shield','fa-layer-group'],
+                title:'Wizard World',
+                tagline:{ en:'A full-stack Harry Potter companion with an AI wizard agent', fr:'Un compagnon Harry Potter full-stack avec un agent IA sorcier', es:'Un compañero full-stack de Harry Potter con un agente de IA mago', de:'Ein Full-Stack-Harry-Potter-Begleiter mit KI-Zaubereragent', ar:'رفيق متكامل لعالم هاري بوتر مع وكيل ذكاء اصطناعي ساحر' },
+                overview:{
+                    en:'Wizard World is a full-stack digital companion and e-commerce platform crafted for Harry Potter fans, blending a magical, custom Hogwarts-themed design with a genuinely rich feature set. The experience brings together a themed online shop, curated articles, secure user sign-in and account creation, and playable in-site games — all wrapped in a polished, immersive interface. At its heart is an AI companion agent powered by the Grok API that lets fans explore the wizarding world through natural conversation. Built on a Django REST Framework backend with a React.js frontend and PostgreSQL storage, the platform pairs a scalable architecture with hardened security and a carefully refined user experience.',
+                    fr:"Wizard World est une plateforme full-stack de compagnon numérique et d'e-commerce conçue pour les fans de Harry Potter, mêlant un design magique personnalisé aux couleurs de Poudlard à un ensemble de fonctionnalités véritablement riche. L'expérience réunit une boutique en ligne thématique, des articles éditoriaux, une inscription et une création de compte sécurisées, ainsi que des jeux jouables directement sur le site — le tout dans une interface soignée et immersive. En son cœur, un agent compagnon IA propulsé par l'API Grok permet aux fans d'explorer le monde des sorciers par la conversation naturelle. Bâtie sur un backend Django REST Framework avec un frontend React.js et un stockage PostgreSQL, la plateforme allie une architecture évolutive à une sécurité renforcée et une expérience utilisateur minutieusement peaufinée.",
+                    es:'Wizard World es una plataforma full-stack de compañía digital y comercio electrónico creada para los fans de Harry Potter, que combina un diseño mágico personalizado con temática de Hogwarts y un conjunto de funciones realmente rico. La experiencia reúne una tienda online temática, artículos editoriales, inicio de sesión y creación de cuentas seguros, y juegos jugables dentro del sitio, todo ello en una interfaz pulida e inmersiva. En su corazón hay un agente compañero de IA impulsado por la API de Grok que permite a los fans explorar el mundo mágico mediante conversación natural. Construida sobre un backend en Django REST Framework con un frontend en React.js y almacenamiento PostgreSQL, la plataforma combina una arquitectura escalable con seguridad reforzada y una experiencia de usuario cuidadosamente pulida.',
+                    de:'Wizard World ist eine Full-Stack-Plattform als digitaler Begleiter und E-Commerce-Angebot für Harry-Potter-Fans, die ein magisches, individuell gestaltetes Hogwarts-Design mit einem wirklich umfangreichen Funktionsumfang verbindet. Die Erfahrung vereint einen thematischen Onlineshop, kuratierte Artikel, sichere Anmeldung und Kontoerstellung sowie spielbare In-Site-Games — alles in einer edlen, immersiven Oberfläche. Im Zentrum steht ein KI-Begleitagent auf Basis der Grok-API, der Fans die Zauberwelt im natürlichen Gespräch erkunden lässt. Aufgebaut auf einem Django-REST-Framework-Backend mit React.js-Frontend und PostgreSQL-Speicher, verbindet die Plattform eine skalierbare Architektur mit gehärteter Sicherheit und einer sorgfältig verfeinerten Benutzererfahrung.',
+                    ar:'Wizard World منصة متكاملة (full-stack) للرفقة الرقمية والتجارة الإلكترونية مصمَّمة لعشاق هاري بوتر، تمزج تصميمًا سحريًا مخصصًا مستوحى من هوغوورتس مع مجموعة ثرية حقًا من الميزات. تجمع التجربة بين متجر إلكتروني بطابع خاص، ومقالات منسَّقة، وتسجيل دخول وإنشاء حسابات بشكل آمن، وألعاب قابلة للعب داخل الموقع — وكل ذلك ضمن واجهة أنيقة وغامرة. وفي قلبها وكيل مرافق ذكي مدعوم بواجهة Grok API يتيح للمعجبين استكشاف عالم السحرة عبر محادثة طبيعية. وقد بُنيت المنصة على واجهة خلفية Django REST Framework مع واجهة أمامية React.js وتخزين PostgreSQL، لتجمع بين بنية قابلة للتوسّع وأمان معزَّز وتجربة مستخدم مصقولة بعناية.'
+                },
+                features:{
+                    en:['Themed e-commerce shop with a custom Hogwarts design','AI companion agent powered by the Grok API','Secure sign-in, accounts, articles and in-site games','Django REST Framework + React.js + PostgreSQL architecture'],
+                    fr:["Boutique e-commerce thématique au design personnalisé de Poudlard","Agent compagnon IA propulsé par l'API Grok",'Connexion sécurisée, comptes, articles et jeux intégrés','Architecture Django REST Framework + React.js + PostgreSQL'],
+                    es:['Tienda de comercio electrónico temática con diseño personalizado de Hogwarts','Agente compañero de IA impulsado por la API de Grok','Inicio de sesión seguro, cuentas, artículos y juegos integrados','Arquitectura Django REST Framework + React.js + PostgreSQL'],
+                    de:['Thematischer E-Commerce-Shop mit individuellem Hogwarts-Design','KI-Begleitagent auf Basis der Grok-API','Sichere Anmeldung, Konten, Artikel und integrierte Spiele','Architektur mit Django REST Framework + React.js + PostgreSQL'],
+                    ar:['متجر إلكتروني بطابع خاص وتصميم مخصص مستوحى من هوغوورتس','وكيل مرافق ذكي مدعوم بواجهة Grok API','تسجيل دخول آمن وحسابات ومقالات وألعاب داخل الموقع','بنية Django REST Framework + React.js + PostgreSQL']
+                }
+            },
+            mars: {
+                emoji:'🤖', category:'ai', image:'mars.png', featured:false,
+                stack:['Python','NLP','AI'],
+                featureIcons:['fa-comments','fa-lightbulb','fa-gears'],
+                title:{ en:'Mars Chatbot', fr:'Chatbot Mars', es:'Chatbot Mars', de:'Mars Chatbot', ar:'روبوت Mars للمحادثة' },
+                tagline:{ en:'A conversational AI assistant with natural language understanding', fr:'Un assistant IA conversationnel doté de compréhension du langage naturel', es:'Un asistente de IA conversacional con comprensión del lenguaje natural', de:'Ein KI-Chat-Assistent mit Verständnis natürlicher Sprache', ar:'مساعد محادثة ذكي بفهم للّغة الطبيعية' },
+                overview:{
+                    en:'Mars is an intelligent conversational assistant built on natural language processing. It understands user intent, keeps track of context, and responds naturally — delivering a smooth, human-like chat experience through an extensible NLP pipeline.',
+                    fr:"Mars est un assistant conversationnel intelligent basé sur le traitement du langage naturel. Il comprend l'intention de l'utilisateur, garde le fil du contexte et répond naturellement — offrant une expérience de chat fluide et proche de l'humain grâce à un pipeline NLP extensible.",
+                    es:'Mars es un asistente conversacional inteligente basado en el procesamiento de lenguaje natural. Comprende la intención del usuario, mantiene el contexto y responde con naturalidad, ofreciendo una experiencia de chat fluida y cercana mediante un pipeline de NLP extensible.',
+                    de:'Mars ist ein intelligenter Konversationsassistent auf Basis von Natural Language Processing. Er versteht die Absicht der Nutzer, behält den Kontext im Blick und antwortet natürlich – für ein flüssiges, menschenähnliches Chat-Erlebnis über eine erweiterbare NLP-Pipeline.',
+                    ar:'Mars مساعد محادثة ذكي مبني على معالجة اللغة الطبيعية. يفهم نية المستخدم ويحافظ على سياق الحديث ويردّ بشكل طبيعي — ليقدّم تجربة محادثة سلِسة وقريبة من الإنسان عبر خط معالجة لغوية قابل للتوسيع.'
+                },
+                features:{
+                    en:['Natural-language conversation and intent understanding','Context-aware responses for a smooth chat experience','Extensible NLP pipeline'],
+                    fr:["Conversation en langage naturel et compréhension de l'intention",'Réponses contextuelles pour une expérience de chat fluide','Pipeline NLP extensible'],
+                    es:['Conversación en lenguaje natural y comprensión de la intención','Respuestas contextuales para una experiencia de chat fluida','Pipeline de NLP extensible'],
+                    de:['Natürlichsprachliche Konversation und Absichtserkennung','Kontextbewusste Antworten für ein flüssiges Chat-Erlebnis','Erweiterbare NLP-Pipeline'],
+                    ar:['محادثة باللغة الطبيعية وفهم لنية المستخدم','ردود واعية بالسياق لتجربة محادثة سلِسة','خط معالجة لغوية قابل للتوسيع']
+                }
+            },
+            hangman: {
+                emoji:'🎯', category:'game', image:'hangman.png', featured:false,
+                stack:['Java','OOP','CLI'],
+                featureIcons:['fa-gamepad','fa-keyboard','fa-code'],
+                title:{ en:'Hangman Game', fr:'Jeu du pendu', es:'Juego del Ahorcado', de:'Galgenmännchen-Spiel', ar:'لعبة الرجل المشنوق' },
+                tagline:{ en:'Console-based Hangman built in clean object-oriented Java', fr:'Jeu du pendu en console conçu en Java orienté objet', es:'Ahorcado en consola construido en Java orientado a objetos', de:'Konsolen-Galgenmännchen in sauberem objektorientiertem Java', ar:'لعبة الرجل المشنوق عبر الطرفية بلغة Java كائنية التوجّه' },
+                overview:{
+                    en:"A single-player, console-based implementation of the classic Hangman word-guessing game, written in Java with a clean object-oriented design. The game runs entirely in the command-line interface and implements the full gameplay loop — random word selection, letter-by-letter guessing, and a live view of the player's progress and remaining attempts. Robust input validation, careful game-state tracking, and thorough error handling keep the experience reliable and forgiving of invalid input, while the OOP structure keeps the logic modular and easy to extend.",
+                    fr:"Une implémentation solo en mode console du jeu classique du pendu, écrite en Java avec une conception orientée objet soignée. Le jeu s'exécute entièrement dans l'interface en ligne de commande et met en œuvre la boucle de jeu complète — sélection aléatoire du mot, devinette lettre par lettre et affichage en direct de la progression du joueur et des tentatives restantes. Une validation robuste des entrées, un suivi rigoureux de l'état du jeu et une gestion complète des erreurs rendent l'expérience fiable et tolérante face aux saisies invalides, tandis que la structure POO garde la logique modulaire et facile à étendre.",
+                    es:'Una implementación para un jugador, basada en consola, del clásico juego del ahorcado, escrita en Java con un diseño orientado a objetos limpio. El juego se ejecuta por completo en la interfaz de línea de comandos e implementa el ciclo de juego completo: selección aleatoria de palabra, adivinanza letra por letra y una vista en vivo del progreso del jugador y los intentos restantes. Una validación robusta de entradas, un seguimiento cuidadoso del estado del juego y un manejo exhaustivo de errores mantienen la experiencia fiable y tolerante ante entradas no válidas, mientras que la estructura POO mantiene la lógica modular y fácil de ampliar.',
+                    de:'Eine konsolenbasierte Einzelspieler-Umsetzung des klassischen Galgenmännchen-Spiels, geschrieben in Java mit einem sauberen objektorientierten Design. Das Spiel läuft vollständig in der Kommandozeile und implementiert die gesamte Spielschleife — zufällige Wortauswahl, buchstabenweises Raten und eine Live-Anzeige des Spielfortschritts sowie der verbleibenden Versuche. Robuste Eingabevalidierung, sorgfältige Verfolgung des Spielzustands und gründliche Fehlerbehandlung machen das Spiel zuverlässig und nachsichtig gegenüber ungültigen Eingaben, während die OOP-Struktur die Logik modular und leicht erweiterbar hält.',
+                    ar:'تنفيذ للاعب واحد يعمل عبر الطرفية (console) للعبة الرجل المشنوق الكلاسيكية لتخمين الكلمات، مكتوب بلغة Java بتصميم كائني التوجّه نظيف. تعمل اللعبة بالكامل ضمن واجهة سطر الأوامر وتنفّذ حلقة اللعب الكاملة — اختيار عشوائي للكلمة، والتخمين حرفًا حرفًا، وعرض حيّ لتقدّم اللاعب والمحاولات المتبقية. ويضمن التحقق القوي من المدخلات والتتبع الدقيق لحالة اللعبة والمعالجة الشاملة للأخطاء تجربةً موثوقة ومتسامحة مع المدخلات غير الصالحة، بينما يحافظ الهيكل الكائني التوجّه على منطق البرنامج معياريًا وسهل التوسيع.'
+                },
+                features:{
+                    en:['Full gameplay loop with random word selection','Robust input validation and game-state tracking','Thorough error handling in a modular OOP design'],
+                    fr:['Boucle de jeu complète avec sélection aléatoire du mot',"Validation robuste des entrées et suivi de l'état du jeu",'Gestion complète des erreurs dans une conception POO modulaire'],
+                    es:['Ciclo de juego completo con selección aleatoria de palabras','Validación robusta de entradas y seguimiento del estado del juego','Manejo exhaustivo de errores en un diseño POO modular'],
+                    de:['Vollständige Spielschleife mit zufälliger Wortauswahl','Robuste Eingabevalidierung und Verfolgung des Spielzustands','Gründliche Fehlerbehandlung in modularem OOP-Design'],
+                    ar:['حلقة لعب كاملة مع اختيار عشوائي للكلمة','تحقق قوي من المدخلات وتتبع لحالة اللعبة','معالجة شاملة للأخطاء ضمن تصميم كائني التوجّه معياري']
+                }
+            },
+            escape: {
+                emoji:'🔑', category:'game', image:'escape.png', featured:false,
+                stack:['HTML','CSS','JavaScript','PHP'],
+                featureIcons:['fa-calendar-check','fa-user-gear','fa-window-restore'],
+                title:'The Room Escape Games',
+                tagline:{ en:'Website & booking system for an escape-game business in Tunis', fr:'Site web & système de réservation pour un escape game à Tunis', es:'Sitio web y sistema de reservas para un escape game en Túnez', de:'Website & Buchungssystem für ein Escape-Game in Tunis', ar:'موقع ونظام حجز لنشاط ألعاب الهروب في تونس' },
+                overview:{
+                    en:'The Room Escape Games is a modern, multi-page website for an escape-game business in Tunis. It pairs a player-facing booking experience with an admin dashboard, making it easy for visitors to reserve a session and for the team to manage the schedule behind the scenes.',
+                    fr:"The Room Escape Games est un site web moderne multi-pages pour une entreprise d'escape game à Tunis. Il associe une expérience de réservation côté joueur à un tableau de bord administrateur, permettant aux visiteurs de réserver une session et à l'équipe de gérer le planning en coulisses.",
+                    es:'The Room Escape Games es un sitio web moderno de varias páginas para un negocio de escape game en Túnez. Combina una experiencia de reserva para el jugador con un panel de administración, facilitando que los visitantes reserven una sesión y que el equipo gestione la agenda entre bastidores.',
+                    de:'The Room Escape Games ist eine moderne, mehrseitige Website für ein Escape-Game-Unternehmen in Tunis. Sie verbindet ein Buchungserlebnis für Spieler mit einem Admin-Dashboard, sodass Besucher einfach eine Session reservieren und das Team den Zeitplan im Hintergrund verwalten kann.',
+                    ar:'The Room Escape Games موقع ويب حديث متعدّد الصفحات لنشاط ألعاب الهروب في تونس. يجمع بين تجربة حجز موجّهة للّاعب ولوحة تحكم إدارية، مما يسهّل على الزوّار حجز جلسة وعلى الفريق إدارة الجدول خلف الكواليس.'
+                },
+                features:{
+                    en:['Player-facing booking experience','Admin dashboard to manage sessions and reservations','Modern multi-page design'],
+                    fr:['Expérience de réservation côté joueur','Tableau de bord admin pour gérer les sessions et les réservations','Design moderne multi-pages'],
+                    es:['Experiencia de reserva para el jugador','Panel de administración para gestionar sesiones y reservas','Diseño moderno de varias páginas'],
+                    de:['Buchungserlebnis für Spieler','Admin-Dashboard zur Verwaltung von Sessions und Reservierungen','Modernes mehrseitiges Design'],
+                    ar:['تجربة حجز موجّهة للّاعب','لوحة تحكم إدارية لإدارة الجلسات والحجوزات','تصميم حديث متعدّد الصفحات']
+                }
+            }
+        };
+
+        // ---------- Helpers ----------
+        const pick = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] || v.en) : v;
+        const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+        const getLang = () => { const l = localStorage.getItem('portfolioLang'); return UI[l] ? l : 'en'; };
+        const getId = () => { const p = new URLSearchParams(location.search).get('id'); return PROJECTS[p] ? p : (p || null); };
+
+        // ---------- Render ----------
+        function render() {
+            const lang = getLang();
+            const t = UI[lang];
+            const dir = DIRS[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = dir;
+            document.getElementById('tbBack').textContent = t.back;
+            document.getElementById('year').textContent = new Date().getFullYear();
+            document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+            const id = getId();
+            const app = document.getElementById('app');
+
+            if (!id || !PROJECTS[id]) {
+                document.title = t.notFound + ' | Mohamed Raed Bouhali';
+                app.innerHTML =
+                    '<div class="notfound">' +
+                        '<div class="big">🧭</div>' +
+                        '<h1>' + esc(t.notFound) + '</h1>' +
+                        '<p>' + esc(t.notFoundText) + '</p>' +
+                        '<a class="btn btn-primary" href="index.html#projects"><i class="fas fa-arrow-left"></i> ' + esc(t.backHome) + '</a>' +
+                    '</div>';
+                return;
+            }
+
+            const p = PROJECTS[id];
+            const title = pick(p.title, lang);
+            const tagline = pick(p.tagline, lang);
+            const overview = pick(p.overview, lang);
+            const features = pick(p.features, lang) || [];
+            document.title = title + ' | Mohamed Raed Bouhali';
+
+            const chipClass = i => ['chip', 'chip c2', 'chip c3'][i % 3];
+            const heroChips = p.stack.map((s, i) => '<span class="' + chipClass(i) + '">' + esc(s) + '</span>').join('');
+
+            const featuredBadge = p.featured ? '<span class="badge feat"><i class="fas fa-star"></i> ' + esc(t.featured) + '</span>' : '';
+
+            const highlightsBlock = (p.highlights && p.highlights.length) ? (
+                '<section class="block reveal">' +
+                    '<div class="section-label">' + esc(t.highlights) + '</div>' +
+                    '<div class="stats-grid">' +
+                        p.highlights.map(h => '<div class="stat"><div class="num">' + esc(h.num) + '</div><div class="lab">' + esc(pick(h.label, lang)) + '</div></div>').join('') +
+                    '</div>' +
+                '</section>'
+            ) : '';
+
+            const featuresBlock =
+                '<section class="block reveal">' +
+                    '<div class="section-label">' + esc(t.features) + '</div>' +
+                    '<div class="features-grid">' +
+                        features.map((f, i) => {
+                            const ic = (p.featureIcons && p.featureIcons[i]) ? p.featureIcons[i] : 'fa-check';
+                            return '<div class="feature"><div class="f-icon"><i class="fas ' + ic + '"></i></div><p>' + esc(f) + '</p></div>';
+                        }).join('') +
+                    '</div>' +
+                '</section>';
+
+            // Prev / next
+            const pos = ORDER.indexOf(id);
+            const prevId = ORDER[(pos - 1 + ORDER.length) % ORDER.length];
+            const nextId = ORDER[(pos + 1) % ORDER.length];
+            const prevName = pick(PROJECTS[prevId].title, lang);
+            const nextName = pick(PROJECTS[nextId].title, lang);
+
+            app.innerHTML =
+                '<nav class="crumbs reveal">' +
+                    '<a href="index.html">Home</a><i class="fas fa-chevron-right"></i>' +
+                    '<a href="index.html#projects">' + esc(t.back) + '</a><i class="fas fa-chevron-right"></i>' +
+                    '<span class="current">' + esc(title) + '</span>' +
+                '</nav>' +
+
+                '<section class="hero reveal">' +
+                    '<div class="hero-text">' +
+                        '<div class="badges"><span class="badge cat"><i class="fas fa-layer-group"></i> ' + esc(t.cat[p.category]) + '</span>' + featuredBadge + '</div>' +
+                        '<span class="hero-emoji">' + p.emoji + '</span>' +
+                        '<h1><span class="grad">' + esc(title) + '</span></h1>' +
+                        '<p class="tagline">' + esc(tagline) + '</p>' +
+                        '<div class="hero-chips">' + heroChips + '</div>' +
+                        '<div class="hero-actions">' +
+                            '<a class="btn btn-primary" href="index.html#contact">' + esc(t.ctaBtn) + ' <i class="fas fa-arrow-right"></i></a>' +
+                            '<a class="btn btn-ghost" href="index.html#projects"><i class="fas fa-arrow-left"></i> ' + esc(t.back) + '</a>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="hero-visual">' +
+                        '<div class="hero-frame"><img src="' + esc(p.image) + '" alt="' + esc(title) + '" loading="eager" onerror="this.style.opacity=0"></div>' +
+                    '</div>' +
+                '</section>' +
+
+                '<section class="block reveal">' +
+                    '<div class="section-label">' + esc(t.overview) + '</div>' +
+                    '<div class="glass"><p class="overview-text">' + esc(overview) + '</p></div>' +
+                '</section>' +
+
+                highlightsBlock +
+                featuresBlock +
+
+                '<section class="block reveal">' +
+                    '<div class="section-label">' + esc(t.stack) + '</div>' +
+                    '<div class="stack-wrap">' + p.stack.map((s, i) => '<span class="' + chipClass(i) + '">' + esc(s) + '</span>').join('') + '</div>' +
+                '</section>' +
+
+                '<section class="block reveal">' +
+                    '<div class="cta">' +
+                        '<h2>' + esc(t.ctaTitle) + '</h2>' +
+                        '<p>' + esc(t.ctaText) + '</p>' +
+                        '<a class="btn btn-primary" href="index.html#contact">' + esc(t.ctaBtn) + ' <i class="fas fa-arrow-right"></i></a>' +
+                    '</div>' +
+                '</section>' +
+
+                '<section class="block reveal">' +
+                    '<div class="pn-grid">' +
+                        '<a class="pn prev" href="project.html?id=' + prevId + '"><span class="pn-dir"><i class="fas fa-arrow-left dir-ico"></i> ' + esc(t.prev) + '</span><span class="pn-name">' + esc(prevName) + '</span></a>' +
+                        '<a class="pn next" href="project.html?id=' + nextId + '"><span class="pn-dir">' + esc(t.next) + ' <i class="fas fa-arrow-right dir-ico"></i></span><span class="pn-name">' + esc(nextName) + '</span></a>' +
+                    '</div>' +
+                '</section>';
+
+            setupReveal();
+            window.scrollTo(0, 0);
+        }
+
+        function setupReveal() {
+            const els = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            els.forEach((e, i) => { e.style.transitionDelay = Math.min(i * 60, 300) + 'ms'; io.observe(e); });
+        }
+
+        // Language switch
+        document.getElementById('langSwitch').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-lang]');
+            if (!btn) return;
+            localStorage.setItem('portfolioLang', btn.dataset.lang);
+            render();
+        });
+
+        render();
+    </script>
+</body>
+</html>
