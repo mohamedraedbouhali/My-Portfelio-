@@ -133,7 +133,7 @@
 
         .hero-visual { position: relative; }
         .hero-frame {
-            position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3;
+            position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 10;
             border: 1px solid var(--glass-border); background: var(--bg-alt);
             box-shadow: var(--card-shadow);
         }
@@ -155,11 +155,17 @@
         .section-label { display: inline-flex; align-items: center; gap: 0.55rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--primary); margin-bottom: 1.1rem; }
         .section-label::before { content: ''; width: 24px; height: 2px; border-radius: 2px; background: var(--primary-gradient); }
 
-        .glass { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.4rem); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--card-shadow); }
-        .overview-text { font-size: clamp(1rem, 1.9vw, 1.1rem); color: #d6def0; }
+        .glass { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.4rem); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--card-shadow); position: relative; overflow: hidden; }
+        /* Accent rail down the overview panel */
+        .glass.overview::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--primary-gradient); opacity: 0.75; }
+        .overview-text { font-size: clamp(1.02rem, 1.9vw, 1.13rem); line-height: 1.85; color: #d6def0; }
+        .overview-text::first-line { color: #f0f4ff; }
+
+        /* Reading progress */
+        .readbar { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 150; background: var(--primary-gradient); box-shadow: 0 0 12px var(--primary-glow); transition: width 0.1s linear; }
 
         /* Stats */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 1rem; }
         .stat {
             padding: 1.5rem 1.2rem; border-radius: 18px; text-align: center;
             background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
@@ -170,7 +176,7 @@
         .stat .lab { margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-dim); font-weight: 500; }
 
         /* Features */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.1rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1.1rem; }
         .feature {
             display: flex; gap: 1rem; padding: 1.4rem; border-radius: 18px;
             background: var(--glass-bg); border: 1px solid var(--glass-border); transition: var(--transition); position: relative; overflow: hidden;
@@ -184,6 +190,52 @@
         /* Stack list */
         .stack-wrap { display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .stack-wrap .chip { font-size: 0.78rem; padding: 0.5rem 0.95rem; }
+
+        /* Org badge (EY, …) */
+        .badge.org { color: #ffe14d; background: rgba(255, 225, 77, 0.1); border: 1px solid rgba(255, 225, 77, 0.34); }
+
+        /* Gallery */
+        .gallery-hint { font-size: 0.8rem; color: var(--text-dim); margin: -0.5rem 0 1.1rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; }
+        .shot {
+            position: relative; padding: 0; cursor: zoom-in; overflow: hidden;
+            border-radius: 18px; background: var(--bg-alt);
+            border: 1px solid var(--glass-border); box-shadow: var(--card-shadow);
+            transition: var(--transition); display: block; width: 100%;
+        }
+        .shot img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 16 / 9; transition: transform 0.8s cubic-bezier(0.23,1,0.32,1); }
+        .shot:hover { transform: translateY(-5px); border-color: rgba(var(--primary-rgb), 0.45); }
+        .shot:hover img { transform: scale(1.04); }
+        .shot::after {
+            content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; bottom: 0.85rem; right: 0.85rem;
+            width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+            font-size: 0.82rem; color: #fff; background: rgba(6, 9, 23, 0.66);
+            border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+            opacity: 0; transform: translateY(8px); transition: var(--transition);
+        }
+        .shot:hover::after { opacity: 1; transform: translateY(0); }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 200; display: none;
+            align-items: center; justify-content: center; padding: clamp(1rem, 4vw, 3rem);
+            background: rgba(3, 5, 14, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+        .lightbox.open { display: flex; animation: lbIn 0.3s ease both; }
+        @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+        .lightbox img {
+            max-width: 100%; max-height: 100%; border-radius: 16px;
+            border: 1px solid var(--glass-border); box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+        }
+        .lightbox-close {
+            position: absolute; top: clamp(0.8rem, 3vw, 1.6rem); right: clamp(0.8rem, 3vw, 1.6rem);
+            width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+            display: grid; place-items: center; font-size: 1rem; color: var(--text-main);
+            background: rgba(255,255,255,0.07); border: 1px solid var(--glass-border); transition: var(--transition);
+        }
+        .lightbox-close:hover { background: rgba(var(--primary-rgb), 0.16); border-color: rgba(var(--primary-rgb), 0.5); transform: rotate(90deg); }
+        html[dir="rtl"] .lightbox-close { right: auto; left: clamp(0.8rem, 3vw, 1.6rem); }
 
         /* CTA band */
         .cta {
@@ -243,6 +295,7 @@
     </style>
 </head>
 <body>
+    <div class="readbar" id="readbar"></div>
     <div class="noise-overlay"></div>
     <div class="orb o1"></div>
     <div class="orb o2"></div>
@@ -265,6 +318,11 @@
 
     <main id="app" class="wrap"></main>
 
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
     <footer>
         <p>© <span id="year"></span> Mohamed Raed Bouhali · <a href="index.html">Back to portfolio</a></p>
     </footer>
@@ -272,17 +330,73 @@
     <script>
         // ---------- UI chrome ----------
         const UI = {
-            en: { back:'All Projects', overview:'Overview', features:'Key Features', stack:'Tech Stack', highlights:'Highlights', prev:'Previous', next:'Next', ctaTitle:'Like what you see?', ctaText:"Let's talk about how I can help build your next project.", ctaBtn:'Get in Touch', notFound:'Project not found', notFoundText:'The project you are looking for does not exist.', backHome:'Back to Projects', cat:{ai:'AI & ML',web:'Web',game:'Games'}, featured:'Featured' },
-            fr: { back:'Tous les projets', overview:'Aperçu', features:'Fonctionnalités clés', stack:'Stack technique', highlights:'Points forts', prev:'Précédent', next:'Suivant', ctaTitle:'Ce que vous voyez vous plaît ?', ctaText:'Parlons de la façon dont je peux vous aider à construire votre prochain projet.', ctaBtn:'Me contacter', notFound:'Projet introuvable', notFoundText:"Le projet que vous recherchez n'existe pas.", backHome:'Retour aux projets', cat:{ai:'IA & ML',web:'Web',game:'Jeux'}, featured:'En vedette' },
-            es: { back:'Todos los proyectos', overview:'Resumen', features:'Características clave', stack:'Stack tecnológico', highlights:'Aspectos destacados', prev:'Anterior', next:'Siguiente', ctaTitle:'¿Te gusta lo que ves?', ctaText:'Hablemos de cómo puedo ayudarte a construir tu próximo proyecto.', ctaBtn:'Contacto', notFound:'Proyecto no encontrado', notFoundText:'El proyecto que buscas no existe.', backHome:'Volver a proyectos', cat:{ai:'IA & ML',web:'Web',game:'Juegos'}, featured:'Destacado' },
-            de: { back:'Alle Projekte', overview:'Überblick', features:'Hauptfunktionen', stack:'Tech-Stack', highlights:'Highlights', prev:'Zurück', next:'Weiter', ctaTitle:'Gefällt Ihnen, was Sie sehen?', ctaText:'Sprechen wir darüber, wie ich Ihr nächstes Projekt umsetzen kann.', ctaBtn:'Kontakt', notFound:'Projekt nicht gefunden', notFoundText:'Das gesuchte Projekt existiert nicht.', backHome:'Zurück zu Projekten', cat:{ai:'KI & ML',web:'Web',game:'Spiele'}, featured:'Empfohlen' },
-            ar: { back:'كل المشاريع', overview:'نظرة عامة', features:'أبرز الميزات', stack:'التقنيات المستخدمة', highlights:'أبرز النقاط', prev:'السابق', next:'التالي', ctaTitle:'هل أعجبك ما رأيت؟', ctaText:'دعنا نتحدث عن كيف يمكنني مساعدتك في بناء مشروعك القادم.', ctaBtn:'تواصل معي', notFound:'المشروع غير موجود', notFoundText:'المشروع الذي تبحث عنه غير موجود.', backHome:'العودة إلى المشاريع', cat:{ai:'ذكاء اصطناعي',web:'ويب',game:'ألعاب'}, featured:'مميّز' }
+            en: { back:'All Projects', overview:'Overview', features:'Key Features', stack:'Tech Stack', highlights:'Highlights', gallery:'Gallery', galleryHint:'Click an image to enlarge', prev:'Previous', next:'Next', close:'Close', ctaTitle:'Like what you see?', ctaText:"Let's talk about how I can help build your next project.", ctaBtn:'Get in Touch', notFound:'Project not found', notFoundText:'The project you are looking for does not exist.', backHome:'Back to Projects', cat:{ai:'AI & ML',web:'Web',game:'Games'}, featured:'Featured' },
+            fr: { back:'Tous les projets', overview:'Aperçu', features:'Fonctionnalités clés', stack:'Stack technique', highlights:'Points forts', gallery:'Galerie', galleryHint:'Cliquez sur une image pour l\'agrandir', prev:'Précédent', next:'Suivant', close:'Fermer', ctaTitle:'Ce que vous voyez vous plaît ?', ctaText:'Parlons de la façon dont je peux vous aider à construire votre prochain projet.', ctaBtn:'Me contacter', notFound:'Projet introuvable', notFoundText:"Le projet que vous recherchez n'existe pas.", backHome:'Retour aux projets', cat:{ai:'IA & ML',web:'Web',game:'Jeux'}, featured:'En vedette' },
+            es: { back:'Todos los proyectos', overview:'Resumen', features:'Características clave', stack:'Stack tecnológico', highlights:'Aspectos destacados', gallery:'Galería', galleryHint:'Haz clic en una imagen para ampliarla', prev:'Anterior', next:'Siguiente', close:'Cerrar', ctaTitle:'¿Te gusta lo que ves?', ctaText:'Hablemos de cómo puedo ayudarte a construir tu próximo proyecto.', ctaBtn:'Contacto', notFound:'Proyecto no encontrado', notFoundText:'El proyecto que buscas no existe.', backHome:'Volver a proyectos', cat:{ai:'IA & ML',web:'Web',game:'Juegos'}, featured:'Destacado' },
+            de: { back:'Alle Projekte', overview:'Überblick', features:'Hauptfunktionen', stack:'Tech-Stack', highlights:'Highlights', gallery:'Galerie', galleryHint:'Zum Vergrößern auf ein Bild klicken', prev:'Zurück', next:'Weiter', close:'Schließen', ctaTitle:'Gefällt Ihnen, was Sie sehen?', ctaText:'Sprechen wir darüber, wie ich Ihr nächstes Projekt umsetzen kann.', ctaBtn:'Kontakt', notFound:'Projekt nicht gefunden', notFoundText:'Das gesuchte Projekt existiert nicht.', backHome:'Zurück zu Projekten', cat:{ai:'KI & ML',web:'Web',game:'Spiele'}, featured:'Empfohlen' },
+            ar: { back:'كل المشاريع', overview:'نظرة عامة', features:'أبرز الميزات', stack:'التقنيات المستخدمة', highlights:'أبرز النقاط', gallery:'معرض الصور', galleryHint:'انقر على الصورة لتكبيرها', prev:'السابق', next:'التالي', close:'إغلاق', ctaTitle:'هل أعجبك ما رأيت؟', ctaText:'دعنا نتحدث عن كيف يمكنني مساعدتك في بناء مشروعك القادم.', ctaBtn:'تواصل معي', notFound:'المشروع غير موجود', notFoundText:'المشروع الذي تبحث عنه غير موجود.', backHome:'العودة إلى المشاريع', cat:{ai:'ذكاء اصطناعي',web:'ويب',game:'ألعاب'}, featured:'مميّز' }
         };
         const DIRS = { en:'ltr', fr:'ltr', es:'ltr', de:'ltr', ar:'rtl' };
-        const ORDER = ['csis','laourine','vigorterra','progress','tunisco','wizard','mars','hangman','escape'];
+        const ORDER = ['eyocr','eyrag','csis','laourine','vigorterra','progress','tunisco','wizard','mars','hangman','escape'];
 
         // ---------- Project data ----------
         const PROJECTS = {
+            eyocr: {
+                emoji:'📄', category:'ai', image:'projey1.jpg', featured:true, org:'EY',
+                gallery:['projey1.jpg','projey2.jpg'],
+                stack:['Python','FastAPI','React (Vite)','MongoDB','Ollama (Qwen3-VL)','Groq (Llama 4 Vision)','OpenCV','Pillow','PyMuPDF','Streamlit','JWT'],
+                featureIcons:['fa-language','fa-lock','fa-wand-magic-sparkles','fa-table-columns','fa-clock-rotate-left','fa-ruler-combined'],
+                highlights:[
+                    { num:'3', label:{ en:'Languages (FR / EN / AR)', fr:'Langues (FR / EN / AR)', es:'Idiomas (FR / EN / AR)', de:'Sprachen (FR / EN / AR)', ar:'لغات (فرنسية/إنجليزية/عربية)' } },
+                    { num:'100%', label:{ en:'Offline on local GPU', fr:'Hors ligne sur GPU local', es:'Sin conexión en GPU local', de:'Offline auf lokaler GPU', ar:'يعمل دون إنترنت على GPU محلي' } },
+                    { num:'2', label:{ en:'Vision-language engines', fr:'Moteurs vision-langage', es:'Motores visión-lenguaje', de:'Vision-Language-Engines', ar:'محركات رؤية ولغة' } },
+                    { num:'CER/WER', label:{ en:'Benchmarked vs. classical OCR', fr:'Évalué face à l\'OCR classique', es:'Comparado con OCR clásico', de:'Gegen klassisches OCR gemessen', ar:'مقارنة مع OCR التقليدي' } }
+                ],
+                title:{ en:'EY Intelligent OCR — Multilingual Document Intelligence', fr:'EY Intelligent OCR — Intelligence documentaire multilingue', es:'EY Intelligent OCR — Inteligencia documental multilingüe', de:'EY Intelligent OCR — Mehrsprachige Dokumentenintelligenz', ar:'EY Intelligent OCR — ذكاء المستندات متعدد اللغات' },
+                tagline:{ en:'Vision-language OCR for low-quality scans in French, English & Arabic', fr:'OCR vision-langage pour scans de mauvaise qualité en français, anglais et arabe', es:'OCR visión-lenguaje para escaneos de baja calidad en francés, inglés y árabe', de:'Vision-Language-OCR für Scans geringer Qualität auf Französisch, Englisch und Arabisch', ar:'تعرّف ضوئي بنماذج الرؤية واللغة للمسوحات منخفضة الجودة بالفرنسية والإنجليزية والعربية' },
+                overview:{
+                    en:'EY Intelligent OCR is an OCR platform that leverages vision-language models to extract text from low-quality scanned documents in French, English, or Arabic — including mixed-language and right-to-left content that trips up classical engines. It runs 100% offline on a local GPU for confidential documents, pairing adaptive image preprocessing (deskew, denoise, thresholding) with VLM post-correction and layout-preserving extraction. Users get per-document history saved to MongoDB, and every run can be benchmarked with CER/WER against a classical OCR baseline to prove the quality gain. A FastAPI backend with JWT authentication serves a React (Vite) interface, with Ollama running Qwen3-VL locally and Groq (Llama 4 Vision) available as a cloud engine.',
+                    fr:"EY Intelligent OCR est une plateforme d'OCR qui s'appuie sur des modèles vision-langage pour extraire le texte de documents scannés de mauvaise qualité en français, anglais ou arabe — y compris les contenus multilingues et de droite à gauche qui mettent en échec les moteurs classiques. Elle fonctionne 100 % hors ligne sur un GPU local pour les documents confidentiels, associant un prétraitement d'image adaptatif (redressement, débruitage, seuillage) à une post-correction par VLM et à une extraction préservant la mise en page. Chaque utilisateur dispose d'un historique de documents enregistré dans MongoDB, et chaque exécution peut être évaluée en CER/WER face à une référence OCR classique pour démontrer le gain de qualité. Un backend FastAPI avec authentification JWT alimente une interface React (Vite), avec Ollama exécutant Qwen3-VL en local et Groq (Llama 4 Vision) disponible comme moteur cloud.",
+                    es:'EY Intelligent OCR es una plataforma de OCR que aprovecha modelos de visión-lenguaje para extraer texto de documentos escaneados de baja calidad en francés, inglés o árabe, incluido el contenido multilingüe y de derecha a izquierda que hace fallar a los motores clásicos. Funciona 100 % sin conexión en una GPU local para documentos confidenciales, combinando un preprocesamiento de imagen adaptativo (enderezado, reducción de ruido, umbralización) con post-corrección mediante VLM y extracción que preserva el diseño. Cada usuario dispone de un historial de documentos guardado en MongoDB, y cada ejecución puede evaluarse con CER/WER frente a una línea base de OCR clásico para demostrar la mejora. Un backend FastAPI con autenticación JWT sirve una interfaz React (Vite), con Ollama ejecutando Qwen3-VL en local y Groq (Llama 4 Vision) disponible como motor en la nube.',
+                    de:'EY Intelligent OCR ist eine OCR-Plattform, die Vision-Language-Modelle nutzt, um Text aus gescannten Dokumenten geringer Qualität auf Französisch, Englisch oder Arabisch zu extrahieren — einschließlich mehrsprachiger und rechtsläufiger Inhalte, an denen klassische Engines scheitern. Für vertrauliche Dokumente läuft sie zu 100 % offline auf einer lokalen GPU und kombiniert adaptive Bildvorverarbeitung (Entzerrung, Rauschminderung, Schwellenwertbildung) mit VLM-Nachkorrektur und layouterhaltender Extraktion. Nutzer erhalten eine in MongoDB gespeicherte Dokumentenhistorie, und jeder Lauf lässt sich per CER/WER gegen eine klassische OCR-Baseline messen, um den Qualitätsgewinn zu belegen. Ein FastAPI-Backend mit JWT-Authentifizierung bedient eine React-(Vite-)Oberfläche, wobei Ollama Qwen3-VL lokal ausführt und Groq (Llama 4 Vision) als Cloud-Engine bereitsteht.',
+                    ar:'‏EY Intelligent OCR منصة للتعرّف الضوئي على النصوص تستفيد من نماذج الرؤية واللغة لاستخراج النص من المستندات الممسوحة منخفضة الجودة بالفرنسية أو الإنجليزية أو العربية — بما في ذلك المحتوى متعدد اللغات والمكتوب من اليمين إلى اليسار الذي تعجز عنه المحركات التقليدية. تعمل المنصة دون اتصال بالإنترنت بنسبة 100% على وحدة معالجة رسومية محلية للمستندات السرية، وتجمع بين معالجة أولية تكيّفية للصور (تعديل الميل، إزالة الضوضاء، العتبة الثنائية) وتصحيح لاحق بواسطة نماذج الرؤية واللغة واستخراج يحافظ على تنسيق الصفحة. ويحصل كل مستخدم على سجلّ مستندات محفوظ في MongoDB، ويمكن تقييم كل عملية بمقياسي CER/WER مقارنةً بمرجع OCR تقليدي لإثبات تحسّن الجودة. وتُقدَّم الخدمة عبر واجهة خلفية FastAPI مع مصادقة JWT تخدم واجهة React (Vite)، حيث يشغّل Ollama نموذج Qwen3-VL محلياً ويتوفر Groq (Llama 4 Vision) كمحرك سحابي.'
+                },
+                features:{
+                    en:['Extracts text from French, English and Arabic scans — including mixed-language and right-to-left documents','Runs 100% offline on a local GPU, so confidential documents never leave the machine','Adaptive image preprocessing (deskew, denoise, thresholding) with VLM post-correction','Layout-preserving extraction that keeps the original document structure intact','Per-user document history persisted in MongoDB','CER/WER benchmarking against a classical OCR baseline'],
+                    fr:['Extrait le texte de scans en français, anglais et arabe — y compris les documents multilingues et de droite à gauche','Fonctionne 100 % hors ligne sur un GPU local : les documents confidentiels ne quittent jamais la machine','Prétraitement d\'image adaptatif (redressement, débruitage, seuillage) avec post-correction par VLM','Extraction préservant la mise en page et la structure du document d\'origine','Historique des documents par utilisateur, persisté dans MongoDB','Évaluation CER/WER face à une référence OCR classique'],
+                    es:['Extrae texto de escaneos en francés, inglés y árabe, incluidos documentos multilingües y de derecha a izquierda','Funciona 100 % sin conexión en una GPU local: los documentos confidenciales nunca salen de la máquina','Preprocesamiento de imagen adaptativo (enderezado, reducción de ruido, umbralización) con post-corrección por VLM','Extracción que preserva el diseño y mantiene intacta la estructura original del documento','Historial de documentos por usuario almacenado en MongoDB','Evaluación CER/WER frente a una línea base de OCR clásico'],
+                    de:['Extrahiert Text aus französischen, englischen und arabischen Scans — inklusive mehrsprachiger und rechtsläufiger Dokumente','Läuft zu 100 % offline auf einer lokalen GPU, sodass vertrauliche Dokumente das Gerät nie verlassen','Adaptive Bildvorverarbeitung (Entzerrung, Rauschminderung, Schwellenwertbildung) mit VLM-Nachkorrektur','Layouterhaltende Extraktion, die die ursprüngliche Dokumentstruktur bewahrt','Nutzerbezogene Dokumentenhistorie, persistiert in MongoDB','CER/WER-Benchmarking gegen eine klassische OCR-Baseline'],
+                    ar:['استخراج النص من المسوحات بالفرنسية والإنجليزية والعربية — بما في ذلك المستندات متعددة اللغات والمكتوبة من اليمين إلى اليسار','يعمل دون اتصال بالإنترنت بنسبة 100% على وحدة معالجة رسومية محلية، فلا تغادر المستندات السرية الجهاز أبداً','معالجة أولية تكيّفية للصور (تعديل الميل، إزالة الضوضاء، العتبة الثنائية) مع تصحيح لاحق بنماذج الرؤية واللغة','استخراج يحافظ على التنسيق ويُبقي بنية المستند الأصلية سليمة','سجلّ مستندات لكل مستخدم محفوظ في MongoDB','قياس CER/WER مقارنةً بمرجع OCR تقليدي']
+                }
+            },
+            eyrag: {
+                emoji:'🔎', category:'ai', image:'eyyy1.jpg', featured:true, org:'EY',
+                gallery:['eyyy1.jpg','eyy2.jpg'],
+                stack:['Python','FastAPI','React','MongoDB','ChromaDB','Groq (LLaMA 3.3 70B)','BAAI/bge-m3','PyMuPDF / pymupdf4llm','RapidOCR / EasyOCR','tiktoken','JWT'],
+                featureIcons:['fa-quote-right','fa-folder-tree','fa-table-list','fa-language'],
+                highlights:[
+                    { num:'100s', label:{ en:'Reference documents', fr:'Documents de référence', es:'Documentos de referencia', de:'Referenzdokumente', ar:'مستندات مرجعية' } },
+                    { num:'2', label:{ en:'Languages (FR / EN)', fr:'Langues (FR / EN)', es:'Idiomas (FR / EN)', de:'Sprachen (FR / EN)', ar:'لغتان (فرنسية/إنجليزية)' } },
+                    { num:'70B', label:{ en:'LLaMA 3.3 parameters', fr:'Paramètres LLaMA 3.3', es:'Parámetros de LLaMA 3.3', de:'LLaMA-3.3-Parameter', ar:'معاملات LLaMA 3.3' } },
+                    { num:'Page', label:{ en:'Citation granularity', fr:'Granularité des citations', es:'Granularidad de las citas', de:'Zitationsgranularität', ar:'دقة الاستشهاد على مستوى الصفحة' } }
+                ],
+                title:{ en:'EY Agentic RAG — Document Intelligence', fr:'EY Agentic RAG — Intelligence documentaire', es:'EY Agentic RAG — Inteligencia documental', de:'EY Agentic RAG — Dokumentenintelligenz', ar:'EY Agentic RAG — ذكاء المستندات' },
+                tagline:{ en:'Grounded answers with page-level citations across hundreds of documents', fr:'Des réponses sourcées avec citations au niveau de la page sur des centaines de documents', es:'Respuestas fundamentadas con citas a nivel de página en cientos de documentos', de:'Belegte Antworten mit Zitaten auf Seitenebene über hunderte Dokumente', ar:'إجابات موثَّقة باستشهادات على مستوى الصفحة عبر مئات المستندات' },
+                overview:{
+                    en:'EY Agentic RAG is an Agentic RAG platform designed for querying hundreds of reference documents in French or English. Instead of a single retrieval pass, an agentic pipeline plans and refines its search across a ChromaDB vector store built on BAAI/bge-m3 embeddings, then answers with Groq LLaMA 3.3 70B. Every answer is AI-grounded and carries exact page-level citations back to the source, so nothing has to be taken on trust. The ingestion layer combines PyMuPDF/pymupdf4llm with RapidOCR/EasyOCR to handle scanned pages, classifies incoming documents, and reproduces tables and bullet lists structure-safe. The whole system runs on a FastAPI backend with JWT authentication, MongoDB persistence, tiktoken-based budgeting and a React interface.',
+                    fr:"EY Agentic RAG est une plateforme RAG agentique conçue pour interroger des centaines de documents de référence en français ou en anglais. Au lieu d'une simple passe de récupération, un pipeline agentique planifie et affine sa recherche dans un magasin vectoriel ChromaDB bâti sur des embeddings BAAI/bge-m3, puis répond avec Groq LLaMA 3.3 70B. Chaque réponse est ancrée dans les sources et accompagnée de citations exactes au niveau de la page, de sorte que rien n'a besoin d'être pris pour argent comptant. La couche d'ingestion combine PyMuPDF/pymupdf4llm avec RapidOCR/EasyOCR pour traiter les pages scannées, classifie les documents entrants et reproduit tableaux et listes à puces sans casser leur structure. L'ensemble repose sur un backend FastAPI avec authentification JWT, une persistance MongoDB, un budget de contexte géré via tiktoken et une interface React.",
+                    es:'EY Agentic RAG es una plataforma RAG agéntica diseñada para consultar cientos de documentos de referencia en francés o inglés. En lugar de una única pasada de recuperación, un pipeline agéntico planifica y refina su búsqueda sobre un almacén vectorial ChromaDB construido con embeddings BAAI/bge-m3, y responde con Groq LLaMA 3.3 70B. Cada respuesta está fundamentada en las fuentes e incluye citas exactas a nivel de página, de modo que nada hay que aceptarlo a ciegas. La capa de ingesta combina PyMuPDF/pymupdf4llm con RapidOCR/EasyOCR para procesar páginas escaneadas, clasifica los documentos entrantes y reproduce tablas y listas sin romper su estructura. Todo el sistema se apoya en un backend FastAPI con autenticación JWT, persistencia en MongoDB, control de presupuesto de contexto con tiktoken y una interfaz React.',
+                    de:'EY Agentic RAG ist eine agentische RAG-Plattform für die Abfrage hunderter Referenzdokumente auf Französisch oder Englisch. Statt eines einzelnen Retrieval-Durchlaufs plant und verfeinert eine agentische Pipeline ihre Suche über einen ChromaDB-Vektorspeicher auf Basis von BAAI/bge-m3-Embeddings und antwortet dann mit Groq LLaMA 3.3 70B. Jede Antwort ist quellenbasiert und trägt exakte Zitate auf Seitenebene zurück zur Quelle, sodass nichts auf Vertrauen beruhen muss. Die Ingestion-Schicht kombiniert PyMuPDF/pymupdf4llm mit RapidOCR/EasyOCR für gescannte Seiten, klassifiziert eingehende Dokumente und gibt Tabellen und Aufzählungen strukturerhaltend wieder. Das Gesamtsystem läuft auf einem FastAPI-Backend mit JWT-Authentifizierung, MongoDB-Persistenz, tiktoken-basiertem Kontextbudget und einer React-Oberfläche.',
+                    ar:'‏EY Agentic RAG منصة RAG وكيلية مصمَّمة للاستعلام عن مئات المستندات المرجعية بالفرنسية أو الإنجليزية. فبدلاً من جولة استرجاع واحدة، يخطّط خط معالجة وكيلي لبحثه ويحسّنه عبر مخزن متجهات ChromaDB مبني على تمثيلات BAAI/bge-m3، ثم يجيب باستخدام Groq LLaMA 3.3 70B. وكل إجابة مستندة إلى المصادر ومصحوبة باستشهادات دقيقة على مستوى الصفحة، فلا شيء يُؤخذ على عِلّاته. وتجمع طبقة الاستيعاب بين PyMuPDF/pymupdf4llm وRapidOCR/EasyOCR لمعالجة الصفحات الممسوحة، وتصنّف المستندات الواردة، وتعيد إنتاج الجداول والقوائم النقطية دون الإخلال ببنيتها. ويعمل النظام بأكمله على واجهة خلفية FastAPI مع مصادقة JWT وتخزين في MongoDB وإدارة لميزانية السياق عبر tiktoken وواجهة أمامية React.'
+                },
+                features:{
+                    en:['Returns AI-grounded answers with exact page-level citations back to the source document','Document classification that routes and organizes hundreds of reference files','Structure-safe reproduction of tables and bullet lists in the generated answers','Bilingual querying in French or English over the same document corpus'],
+                    fr:['Fournit des réponses ancrées dans les sources avec des citations exactes au niveau de la page','Classification des documents pour organiser et orienter des centaines de fichiers de référence','Reproduction des tableaux et listes à puces sans casser leur structure dans les réponses générées','Interrogation bilingue en français ou en anglais sur le même corpus documentaire'],
+                    es:['Devuelve respuestas fundamentadas con citas exactas a nivel de página hacia el documento fuente','Clasificación de documentos que organiza y enruta cientos de archivos de referencia','Reproducción de tablas y listas sin romper su estructura en las respuestas generadas','Consulta bilingüe en francés o inglés sobre el mismo corpus documental'],
+                    de:['Liefert quellenbasierte Antworten mit exakten Zitaten auf Seitenebene zurück zum Ursprungsdokument','Dokumentklassifizierung, die hunderte Referenzdateien organisiert und weiterleitet','Strukturerhaltende Wiedergabe von Tabellen und Aufzählungen in den generierten Antworten','Zweisprachige Abfrage auf Französisch oder Englisch über denselben Dokumentbestand'],
+                    ar:['إرجاع إجابات مستندة إلى المصادر مع استشهادات دقيقة على مستوى الصفحة تعود إلى المستند الأصلي','تصنيف المستندات لتنظيم مئات الملفات المرجعية وتوجيهها','إعادة إنتاج الجداول والقوائم النقطية في الإجابات دون الإخلال ببنيتها','استعلام ثنائي اللغة بالفرنسية أو الإنجليزية على المجموعة الوثائقية نفسها']
+                }
+            },
             csis: {
                 emoji:'🕵️', category:'ai', image:'CSIS.jpg', featured:true,
                 stack:['Python','Scikit-Learn','XGBoost','FastAPI','React','TF-IDF (RAG)','Groq LLaMA 3.3','JWT / bcrypt'],
@@ -528,12 +642,23 @@
             const heroChips = p.stack.map((s, i) => '<span class="' + chipClass(i) + '">' + esc(s) + '</span>').join('');
 
             const featuredBadge = p.featured ? '<span class="badge feat"><i class="fas fa-star"></i> ' + esc(t.featured) + '</span>' : '';
+            const orgBadge = p.org ? '<span class="badge org"><i class="fas fa-building"></i> ' + esc(p.org) + '</span>' : '';
 
             const highlightsBlock = (p.highlights && p.highlights.length) ? (
                 '<section class="block reveal">' +
                     '<div class="section-label">' + esc(t.highlights) + '</div>' +
                     '<div class="stats-grid">' +
                         p.highlights.map(h => '<div class="stat"><div class="num">' + esc(h.num) + '</div><div class="lab">' + esc(pick(h.label, lang)) + '</div></div>').join('') +
+                    '</div>' +
+                '</section>'
+            ) : '';
+
+            const galleryBlock = (p.gallery && p.gallery.length > 1) ? (
+                '<section class="block reveal">' +
+                    '<div class="section-label">' + esc(t.gallery) + '</div>' +
+                    '<p class="gallery-hint">' + esc(t.galleryHint) + '</p>' +
+                    '<div class="gallery-grid">' +
+                        p.gallery.map((src, i) => '<button class="shot" type="button" data-full="' + esc(src) + '"><img src="' + esc(src) + '" alt="' + esc(title) + ' — ' + (i + 1) + '" loading="lazy" decoding="async"></button>').join('') +
                     '</div>' +
                 '</section>'
             ) : '';
@@ -565,7 +690,7 @@
 
                 '<section class="hero reveal">' +
                     '<div class="hero-text">' +
-                        '<div class="badges"><span class="badge cat"><i class="fas fa-layer-group"></i> ' + esc(t.cat[p.category]) + '</span>' + featuredBadge + '</div>' +
+                        '<div class="badges"><span class="badge cat"><i class="fas fa-layer-group"></i> ' + esc(t.cat[p.category]) + '</span>' + orgBadge + featuredBadge + '</div>' +
                         '<span class="hero-emoji">' + p.emoji + '</span>' +
                         '<h1><span class="grad">' + esc(title) + '</span></h1>' +
                         '<p class="tagline">' + esc(tagline) + '</p>' +
@@ -582,11 +707,12 @@
 
                 '<section class="block reveal">' +
                     '<div class="section-label">' + esc(t.overview) + '</div>' +
-                    '<div class="glass"><p class="overview-text">' + esc(overview) + '</p></div>' +
+                    '<div class="glass overview"><p class="overview-text">' + esc(overview) + '</p></div>' +
                 '</section>' +
 
                 highlightsBlock +
                 featuresBlock +
+                galleryBlock +
 
                 '<section class="block reveal">' +
                     '<div class="section-label">' + esc(t.stack) + '</div>' +
@@ -609,8 +735,53 @@
                 '</section>';
 
             setupReveal();
+            document.getElementById('lightboxClose').setAttribute('aria-label', t.close);
             window.scrollTo(0, 0);
         }
+
+        // ---------- Reading progress ----------
+        (function () {
+            const bar = document.getElementById('readbar');
+            let ticking = false;
+            const update = () => {
+                ticking = false;
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (max > 0 ? Math.min(window.scrollY / max, 1) * 100 : 0) + '%';
+            };
+            window.addEventListener('scroll', () => {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            update();
+        })();
+
+        // ---------- Lightbox ----------
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src, alt) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt || '';
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('app').addEventListener('click', (e) => {
+            const shot = e.target.closest('.shot');
+            if (!shot) return;
+            openLightbox(shot.dataset.full, shot.querySelector('img') ? shot.querySelector('img').alt : '');
+        });
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.closest('#lightboxClose')) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
 
         function setupReveal() {
             const els = document.querySelectorAll('.reveal');

@@ -873,7 +873,7 @@
         /* Experience & Certificates */
         .experience-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
             gap: 2.5rem;
         }
 
@@ -973,8 +973,8 @@
         /* Project Cards */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+            gap: 1.9rem;
         }
 
         .project-image {
@@ -1078,7 +1078,7 @@
         /* Skills */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 2rem;
         }
 
@@ -1292,7 +1292,21 @@
             border-top: 1px solid var(--glass-border);
             text-align: center;
             background: rgba(6, 9, 23, 0.72);
+            position: relative;
+            overflow: hidden;
         }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -110px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 640px;
+            height: 220px;
+            background: radial-gradient(ellipse at bottom, rgba(var(--primary-rgb), 0.14), transparent 68%);
+            pointer-events: none;
+        }
+        .footer-inner { position: relative; }
 
         footer p { color: var(--text-dim); font-size: 0.9rem; }
 
@@ -1708,18 +1722,146 @@
         .project-card:hover .overlay-chip { transform: translateY(0); }
         .featured-badge {
             position: absolute;
-            top: 0.75rem;
-            left: 0.75rem;
+            top: 0.85rem;
+            left: 0.85rem;
             z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
             background: var(--primary-gradient);
             color: #fff;
             font-size: 0.6rem;
             font-weight: 800;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            padding: 0.2rem 0.6rem;
+            padding: 0.26rem 0.68rem;
             border-radius: 999px;
             box-shadow: 0 4px 12px var(--primary-glow);
+            overflow: hidden;
+        }
+        .featured-badge i { font-size: 0.6rem; }
+        .featured-badge::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            animation: badgeShine 4.5s ease-in-out infinite;
+        }
+        @keyframes badgeShine {
+            0%, 62% { transform: translateX(-220%) skewX(-20deg); }
+            88%, 100% { transform: translateX(320%) skewX(-20deg); }
+        }
+        html[dir="rtl"] .featured-badge { left: auto; right: 0.85rem; }
+
+        /* ============================================================
+           Projects — enhanced card presentation
+           ============================================================ */
+        .project-card {
+            padding: 1.4rem 1.5rem 1.7rem;
+            border-radius: 26px;
+        }
+
+        /* Gradient hairline that ignites on hover */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.75), rgba(129, 140, 248, 0.45) 42%, rgba(56, 189, 248, 0.35) 66%, transparent 86%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .project-card:hover::before { opacity: 1; }
+
+        .project-image {
+            height: 212px;
+            border-radius: 18px;
+            margin-bottom: 1.3rem;
+        }
+
+        /* Light sweep across the thumbnail on hover */
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            z-index: 6;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transform: translateX(-160%) skewX(-18deg);
+            transition: transform 0.85s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+        }
+        .project-card:hover .project-image::before { transform: translateX(300%) skewX(-18deg); }
+
+        /* Content column — links align across the row */
+        .project-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .project-content .tech-tags { margin-bottom: 1.35rem; }
+        .project-content .project-link {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+        html[dir="rtl"] .project-content .project-link { align-self: flex-end; }
+        html[dir="rtl"] .project-meta { justify-content: flex-end; }
+
+        /* Meta row — origin of the work */
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .project-org {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.26rem 0.62rem;
+            border-radius: 7px;
+            color: #ffe14d;
+            background: rgba(255, 225, 77, 0.09);
+            border: 1px solid rgba(255, 225, 77, 0.32);
+        }
+        .project-context {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.63rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            color: var(--text-dim);
+        }
+
+        .project-title {
+            font-size: 1.15rem;
+            line-height: 1.38;
+            margin-bottom: 0.6rem;
+            transition: color 0.35s ease;
+        }
+        .project-card:hover .project-title { color: var(--primary); }
+
+        .project-description {
+            font-size: 0.9rem;
+            line-height: 1.66;
+            color: var(--text-dim);
         }
 
         /* Availability Badge */
@@ -1773,8 +1915,24 @@
             font-size: 0.82rem;
             font-weight: 500;
             transition: color 0.3s;
+            position: relative;
+            padding-bottom: 3px;
+        }
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            border-radius: 2px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
         }
         .footer-links a:hover { color: var(--primary); }
+        .footer-links a:hover::after { transform: scaleX(1); transform-origin: left; }
         .footer-divider {
             width: 40px;
             height: 2px;
@@ -2202,6 +2360,19 @@
             margin: -3.5rem auto 3.5rem;
         }
 
+        /* Count bubble — driven by data-count so translations can't wipe it */
+        .filter-btn::after {
+            content: attr(data-count);
+            display: inline-block;
+            margin-inline-start: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 600;
+            opacity: 0.6;
+        }
+        .filter-btn:not([data-count])::after { content: none; }
+        .filter-btn.active::after { opacity: 0.8; }
+
         .filter-btn {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 0.78rem;
@@ -2254,6 +2425,251 @@
         .project-card.filter-show {
             animation: cardPop 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
         }
+
+        /* ============================================================
+           Experience → project cross-links
+           ============================================================ */
+        .exp-related {
+            margin-top: 1.4rem;
+            padding-top: 1.2rem;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+        .exp-related-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 0.7rem;
+        }
+        .exp-related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .exp-related-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-main);
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.035);
+            transition: var(--transition);
+        }
+        .exp-related-link i:not(.go) { color: var(--primary); font-size: 0.78rem; }
+        .exp-related-link i.go { font-size: 0.68rem; opacity: 0.55; transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+        .exp-related-link:hover {
+            border-color: rgba(var(--primary-rgb), 0.5);
+            background: rgba(var(--primary-rgb), 0.1);
+            transform: translateY(-2px);
+        }
+        .exp-related-link:hover i.go { opacity: 1; transform: translateX(3px); }
+        html[dir="rtl"] .exp-related-link i.go { transform: scaleX(-1); }
+        html[dir="rtl"] .exp-related-link:hover i.go { transform: scaleX(-1) translateX(3px); }
+
+        /* ============================================================
+           Section rhythm — a hairline horizon between sections
+           ============================================================ */
+        #about::before,
+        #experience::before,
+        #certificates::before,
+        #skills::before,
+        #projects::before,
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, 88vw);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.28) 20%, rgba(16, 185, 129, 0.4) 50%, rgba(129, 140, 248, 0.28) 80%, transparent);
+            pointer-events: none;
+        }
+        #about::after,
+        #skills::after,
+        #contact::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 160px;
+            background: radial-gradient(ellipse at top, rgba(var(--primary-rgb), 0.16), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ============================================================
+           Contact — direct methods + closing CTA
+           ============================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 268px), 1fr));
+            gap: 1rem;
+            margin: 3rem 0 2rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            text-align: left;
+            text-decoration: none;
+            font-family: inherit;
+            cursor: pointer;
+            padding: 1.15rem 1.25rem;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--primary-rgb), 0.45);
+            background: rgba(255, 255, 255, 0.055);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+        }
+
+        .cc-icon {
+            flex: 0 0 auto;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.08rem;
+            color: var(--primary);
+            background: rgba(var(--primary-rgb), 0.1);
+            border: 1px solid rgba(var(--primary-rgb), 0.24);
+            transition: var(--transition);
+        }
+        .contact-card:hover .cc-icon {
+            color: #04110b;
+            background: var(--primary-gradient);
+            border-color: transparent;
+            transform: rotate(-6deg) scale(1.06);
+        }
+
+        .cc-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            min-width: 0;
+            flex: 1;
+        }
+        .cc-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+        .cc-value {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cc-action {
+            flex: 0 0 auto;
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            transition: var(--transition);
+        }
+        .contact-card:hover .cc-action { color: var(--primary); transform: translateX(3px); }
+        .cc-action .fa-check { display: none; }
+        .contact-card.copied { border-color: rgba(var(--primary-rgb), 0.6); }
+        .contact-card.copied .cc-action { color: var(--primary); }
+        .contact-card.copied .cc-action .fa-copy { display: none; }
+        .contact-card.copied .cc-action .fa-check { display: inline; }
+        .contact-card.copied .cc-value { color: var(--primary); }
+
+        /* Closing CTA band */
+        .contact-cta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: clamp(1.8rem, 4vw, 2.8rem);
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            background:
+                linear-gradient(150deg, rgba(16, 185, 129, 0.12), rgba(129, 140, 248, 0.1) 55%, rgba(56, 189, 248, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-cta::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -10%;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.22), transparent 68%);
+            filter: blur(40px);
+            pointer-events: none;
+        }
+        .cta-copy { position: relative; flex: 1 1 340px; }
+        .cta-copy .availability-badge { margin-top: 0; margin-bottom: 0.9rem; }
+        .cta-copy h3 {
+            font-size: clamp(1.35rem, 3vw, 1.85rem);
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+        }
+        .cta-copy p {
+            color: var(--text-dim);
+            font-size: 0.96rem;
+            max-width: 46ch;
+        }
+        .cta-actions {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .contact .social-links { margin-top: 2.6rem; }
+
+        /* Stagger the contact cards in */
+        .contact-grid .contact-card:nth-child(1) { transition-delay: 0.05s; }
+        .contact-grid .contact-card:nth-child(2) { transition-delay: 0.12s; }
+        .contact-grid .contact-card:nth-child(3) { transition-delay: 0.19s; }
+        .contact-grid .contact-card:nth-child(4) { transition-delay: 0.26s; }
+        .contact-grid .contact-card:hover { transition-delay: 0s; }
+
+        @media (max-width: 640px) {
+            .container { padding: 0 1.25rem; }
+            .contact-cta { flex-direction: column; align-items: flex-start; }
+            .cta-actions { width: 100%; }
+            .cta-actions .btn { flex: 1 1 auto; justify-content: center; }
+            .cc-value { font-size: 0.86rem; }
+            .exp-related-links { flex-direction: column; align-items: stretch; }
+            .exp-related-link { justify-content: center; }
+        }
+
+        html[dir="rtl"] .contact-card { text-align: right; }
+        html[dir="rtl"] .contact-card:hover .cc-action { transform: translateX(-3px); }
 
         /* Keyboard focus */
         a:focus-visible,
@@ -2357,7 +2773,7 @@
                     </div>
                     <div class="availability-badge">
                         <span class="avail-dot"></span>
-                        Open to opportunities
+                        <span class="avail-text">Open to opportunities</span>
                     </div>
                 </div>
 
@@ -2476,6 +2892,17 @@
                     </div>
                     <div class="tech-tags" style="margin-top:1rem;">
                         <span class="tech-tag">GenAI</span><span class="tech-tag cyan">Llama 4</span><span class="tech-tag orange">Groq</span><span class="tech-tag">OCR</span><span class="tech-tag cyan">Python</span>
+                    </div>
+                    <div class="exp-related">
+                        <span class="exp-related-label">Related projects</span>
+                        <div class="exp-related-links">
+                            <a class="exp-related-link" href="project.html?id=eyocr">
+                                <i class="fas fa-file-lines"></i> Intelligent OCR <i class="fas fa-arrow-right go"></i>
+                            </a>
+                            <a class="exp-related-link" href="project.html?id=eyrag">
+                                <i class="fas fa-magnifying-glass"></i> Agentic RAG <i class="fas fa-arrow-right go"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -2784,9 +3211,43 @@
                 <button class="filter-btn" data-filter="game" type="button">Games</button>
             </div>
             <div class="projects-grid">
+                <div class="project-card" data-category="ai" data-id="eyocr">
+                    <div class="project-image">
+                        <span class="featured-badge"><i class="fas fa-star"></i> <span class="featured-badge-text">Featured</span></span>
+                        <img src="projey1.jpg" alt="EY Intelligent OCR — Multilingual Document Intelligence" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-org"><i class="fas fa-building"></i> EY</span>
+                            <span class="project-context">Vision-Language OCR</span>
+                        </div>
+                        <h3 class="project-title">📄 EY Intelligent OCR — Multilingual Document Intelligence</h3>
+                        <p class="project-description">OCR platform using vision-language models to extract text from low-quality scans in French, English or Arabic — including mixed-language and right-to-left content.</p>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">FastAPI</span><span class="tech-tag orange">React</span><span class="tech-tag">MongoDB</span><span class="tech-tag cyan">Qwen3-VL</span><span class="tech-tag orange">Llama 4 Vision</span><span class="tech-tag">OpenCV</span></div>
+                        <a class="project-link" href="project.html?id=eyocr"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="project-card" data-category="ai" data-id="eyrag">
+                    <div class="project-image">
+                        <span class="featured-badge"><i class="fas fa-star"></i> <span class="featured-badge-text">Featured</span></span>
+                        <img src="eyyy1.jpg" alt="EY Agentic RAG — Document Intelligence" loading="lazy" decoding="async">
+                        <div class="project-overlay"><span class="overlay-chip"></span></div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-org"><i class="fas fa-building"></i> EY</span>
+                            <span class="project-context">Agentic RAG</span>
+                        </div>
+                        <h3 class="project-title">🔎 EY Agentic RAG — Document Intelligence</h3>
+                        <p class="project-description">Agentic RAG platform for querying hundreds of reference documents in French or English, returning grounded answers with exact page-level citations.</p>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">FastAPI</span><span class="tech-tag orange">React</span><span class="tech-tag">ChromaDB</span><span class="tech-tag cyan">LLaMA 3.3 70B</span><span class="tech-tag orange">BGE-M3</span><span class="tech-tag">MongoDB</span></div>
+                        <a class="project-link" href="project.html?id=eyrag"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
                 <div class="project-card" data-category="ai" data-id="csis">
                     <div class="project-image">
-                        <span class="featured-badge">Featured</span>
+                        <span class="featured-badge"><i class="fas fa-star"></i> <span class="featured-badge-text">Featured</span></span>
                         <img src="CSIS.jpg" alt="CSIS — Criminal Study Intelligent System" loading="lazy" decoding="async">
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
@@ -2799,7 +3260,7 @@
                 </div>
                 <div class="project-card" data-category="web" data-id="laourine">
                     <div class="project-image">
-                        <span class="featured-badge">Featured</span>
+                        <span class="featured-badge"><i class="fas fa-star"></i> <span class="featured-badge-text">Featured</span></span>
                         <img src="lao.png" alt="Laourine Logistique Plateforme Digitale" loading="lazy" decoding="async">
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
@@ -2812,7 +3273,7 @@
                 </div>
                 <div class="project-card" data-category="ai" data-id="vigorterra">
                     <div class="project-image">
-                        <span class="featured-badge">Featured</span>
+                        <span class="featured-badge"><i class="fas fa-star"></i> <span class="featured-badge-text">Featured</span></span>
                         <img src="vigor.png" alt="VigorTerra" loading="lazy" decoding="async">
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
@@ -2906,8 +3367,56 @@
             <h2 class="section-title">Get In Touch</h2>
             <div class="glow-line"></div>
             <p class="section-subtitle">Interested in collaboration? Let's discuss your next project.</p>
+
+            <div class="contact-grid">
+                <button class="contact-card" type="button" onclick="copyContact(event, 'raedbouhali@gmail.com')">
+                    <span class="cc-icon"><i class="fas fa-envelope"></i></span>
+                    <span class="cc-body">
+                        <span class="cc-label">Email</span>
+                        <span class="cc-value">raedbouhali@gmail.com</span>
+                    </span>
+                    <span class="cc-action"><i class="fas fa-copy"></i><i class="fas fa-check"></i></span>
+                </button>
+                <button class="contact-card" type="button" onclick="copyContact(event, '+216 26711810')">
+                    <span class="cc-icon"><i class="fas fa-phone"></i></span>
+                    <span class="cc-body">
+                        <span class="cc-label">Phone</span>
+                        <span class="cc-value">+216 26 711 810</span>
+                    </span>
+                    <span class="cc-action"><i class="fas fa-copy"></i><i class="fas fa-check"></i></span>
+                </button>
+                <a class="contact-card" href="https://www.linkedin.com/in/bouhali-mohamed-raed/" target="_blank" rel="noopener noreferrer">
+                    <span class="cc-icon"><i class="fab fa-linkedin-in"></i></span>
+                    <span class="cc-body">
+                        <span class="cc-label">LinkedIn</span>
+                        <span class="cc-value">bouhali-mohamed-raed</span>
+                    </span>
+                    <span class="cc-action"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a class="contact-card" href="https://github.com/MohamedRaedBouhali" target="_blank" rel="noopener noreferrer">
+                    <span class="cc-icon"><i class="fab fa-github"></i></span>
+                    <span class="cc-body">
+                        <span class="cc-label">GitHub</span>
+                        <span class="cc-value">MohamedRaedBouhali</span>
+                    </span>
+                    <span class="cc-action"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </a>
+            </div>
+
+            <div class="contact-cta">
+                <div class="cta-copy">
+                    <span class="availability-badge"><span class="avail-dot"></span> <span class="avail-text">Open to opportunities</span></span>
+                    <h3 id="ctaHeading">Let's build something together</h3>
+                    <p id="ctaText">Whether it's an AI platform, a data pipeline or a full-stack product — tell me what you have in mind.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="mailto:raedbouhali@gmail.com" class="btn btn-primary magnetic-btn" id="ctaBtnMail">Send an Email <i class="fas fa-arrow-right"></i></a>
+                    <a href="MohamedRaedBouhali.pdf" class="btn btn-secondary magnetic-btn" target="_blank" id="ctaBtnCv">Download CV <i class="fas fa-file-pdf"></i></a>
+                </div>
+            </div>
+
             <div class="contact-content">
-                <div class="social-links" style="margin-top:1rem;">
+                <div class="social-links">
                     <a href="https://github.com/MohamedRaedBouhali" class="social-link magnetic-btn" title="GitHub" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-github"></i>
                     </a>
@@ -3012,7 +3521,8 @@
                             typing: 'Data Sciences and Artificial Intelligence Engineer 💻🤖📊📈',
                             meta: 'Machine Learning | Data Engineering | DevOps and Cloud',
                             stats: ['Years Learning', 'Projects', 'Certifications'],
-                            ctas: ['Explore Projects', 'LinkedIn Profile']
+                            ctas: ['Explore Projects', 'LinkedIn Profile'],
+                            available: 'Open to opportunities'
                         },
                         about: {
                             title: 'About Me',
@@ -3036,6 +3546,7 @@
                                 'Observation Internship - TIS-ALL Circuits'
                             ],
                             eyMeta: 'Full-time · Tunisia, Centre Urbain Nord · On-site',
+                            related: 'Related projects',
                             eyDesc: 'Traditional OCR struggles with low-quality, noisy, or structurally complex documents. This project combines <strong>advanced image preprocessing</strong>, a <strong>vision-capable generative model</strong> (Llama 4 on Groq), and <strong>GenAI post-correction</strong> to deliver robust, high-accuracy text extraction across French, English, and Arabic — including mixed-language and right-to-left content.',
                             bullets: [
                                 'Accelerate Deployment: Streamlining feature releases and bug fixes',
@@ -3108,7 +3619,10 @@
                             title: 'Projects',
                             subtitle: 'A showcase of my recent work and creative solutions',
                             filters: ['All', 'AI & ML', 'Web', 'Games'],
+                            featured: 'Featured',
                             titles: [
+                                '📄 EY Intelligent OCR — Multilingual Document Intelligence',
+                                '🔎 EY Agentic RAG — Document Intelligence',
                                 '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Plateforme Digitale',
                                 '🌿 VigorTerra',
@@ -3120,6 +3634,8 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
+                                'OCR platform using vision-language models to extract text from low-quality scans in French, English or Arabic — including mixed-language and right-to-left content.',
+                                'Agentic RAG platform for querying hundreds of reference documents in French or English, returning grounded answers with exact page-level citations.',
                                 'AI-powered risk assessment and legal-intelligence platform for Tunisian law enforcement and legal researchers.',
                                 'Digital logistics platform for shipment tracking and delivery operations.',
                                 'ML platform predicting crop yield, disease risk and land productivity for Tunisian farmers.',
@@ -3136,6 +3652,10 @@
                             title: 'Get In Touch',
                             subtitle: "Interested in collaboration? Let's discuss your next project.",
                             socialTitles: ['GitHub', 'View my CV', 'LinkedIn', 'Email', 'Phone'],
+                            labels: ['Email', 'Phone', 'LinkedIn', 'GitHub'],
+                            ctaHeading: "Let's build something together",
+                            ctaText: "Whether it's an AI platform, a data pipeline or a full-stack product — tell me what you have in mind.",
+                            ctaButtons: ['Send an Email', 'Download CV'],
                             emailTitle: 'Email Contact',
                             emailText: 'You can reach me at:',
                             emailCopy: 'Copy Email',
@@ -3156,7 +3676,8 @@
                             typing: 'Ingénieur en Data Science et Intelligence Artificielle 💻🤖📊📈',
                             meta: 'Machine Learning | Data Engineering | DevOps et Cloud',
                             stats: ['Années d\'apprentissage', 'Projets', 'Certifications'],
-                            ctas: ['Explorer les projets', 'Profil LinkedIn']
+                            ctas: ['Explorer les projets', 'Profil LinkedIn'],
+                            available: 'Ouvert aux opportunités'
                         },
                         about: {
                             title: 'À propos de moi',
@@ -3180,6 +3701,7 @@
                                 'Stage d\'observation - TIS-ALL Circuits'
                             ],
                             eyMeta: 'Temps plein · Tunisie, Centre Urbain Nord · Sur site',
+                            related: 'Projets associés',
                             eyDesc: 'L\'OCR traditionnel peine face aux documents de faible qualité, bruités ou structurellement complexes. Ce projet combine un <strong>prétraitement d\'image avancé</strong>, un <strong>modèle génératif à capacités visuelles</strong> (Llama 4 sur Groq) et une <strong>post-correction GenAI</strong> pour offrir une extraction de texte robuste et de haute précision en français, anglais et arabe — y compris les contenus multilingues et de droite à gauche.',
                             bullets: [
                                 'Accélération du déploiement : optimisation des livraisons de fonctionnalités et correctifs',
@@ -3252,7 +3774,10 @@
                             title: 'Projets',
                             subtitle: 'Un aperçu de mes travaux récents et de mes solutions créatives',
                             filters: ['Tous', 'IA & ML', 'Web', 'Jeux'],
+                            featured: 'En vedette',
                             titles: [
+                                '📄 EY Intelligent OCR — Intelligence documentaire multilingue',
+                                '🔎 EY Agentic RAG — Intelligence documentaire',
                                 '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Plateforme Digitale',
                                 '🌿 VigorTerra',
@@ -3264,6 +3789,8 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
+                                'Plateforme OCR s\'appuyant sur des modèles vision-langage pour extraire le texte de scans de mauvaise qualité en français, anglais ou arabe — y compris les contenus multilingues et de droite à gauche.',
+                                'Plateforme RAG agentique pour interroger des centaines de documents de référence en français ou en anglais, avec des réponses sourcées et des citations précises au niveau de la page.',
                                 'Plateforme d\'évaluation des risques et d\'intelligence juridique par IA pour les forces de l\'ordre et chercheurs juridiques tunisiens.',
                                 'Plateforme logistique digitale pour le suivi des expéditions et les opérations de livraison.',
                                 'Plateforme ML prédisant le rendement des cultures, le risque de maladies et la productivité des terres.',
@@ -3280,6 +3807,10 @@
                             title: 'Me contacter',
                             subtitle: 'Intéressé par une collaboration ? Discutons de votre prochain projet.',
                             socialTitles: ['GitHub', 'Voir mon CV', 'LinkedIn', 'Email', 'Téléphone'],
+                            labels: ['Email', 'Téléphone', 'LinkedIn', 'GitHub'],
+                            ctaHeading: 'Construisons quelque chose ensemble',
+                            ctaText: "Que ce soit une plateforme IA, un pipeline de données ou un produit full-stack — dites-moi ce que vous avez en tête.",
+                            ctaButtons: ['Envoyer un e-mail', 'Télécharger le CV'],
                             emailTitle: 'Contact email',
                             emailText: 'Vous pouvez me joindre à :',
                             emailCopy: 'Copier l\'email',
@@ -3300,7 +3831,8 @@
                             typing: 'Ingeniero en Ciencia de Datos e Inteligencia Artificial 💻🤖📊📈',
                             meta: 'Machine Learning | Ingeniería de Datos | DevOps y Cloud',
                             stats: ['Años de aprendizaje', 'Proyectos', 'Certificaciones'],
-                            ctas: ['Explorar proyectos', 'Perfil de LinkedIn']
+                            ctas: ['Explorar proyectos', 'Perfil de LinkedIn'],
+                            available: 'Abierto a oportunidades'
                         },
                         about: {
                             title: 'Sobre mí',
@@ -3324,6 +3856,7 @@
                                 'Prácticas de observación - TIS-ALL Circuits'
                             ],
                             eyMeta: 'Tiempo completo · Túnez, Centre Urbain Nord · Presencial',
+                            related: 'Proyectos relacionados',
                             eyDesc: 'El OCR tradicional tiene dificultades con documentos de baja calidad, ruidosos o estructuralmente complejos. Este proyecto combina un <strong>preprocesamiento de imagen avanzado</strong>, un <strong>modelo generativo con visión</strong> (Llama 4 en Groq) y una <strong>poscorrección GenAI</strong> para lograr una extracción de texto robusta y de alta precisión en francés, inglés y árabe, incluido contenido multilingüe y de derecha a izquierda.',
                             bullets: [
                                 'Aceleración del despliegue: optimización de lanzamientos y correcciones',
@@ -3396,7 +3929,10 @@
                             title: 'Proyectos',
                             subtitle: 'Una muestra de mi trabajo reciente y soluciones creativas',
                             filters: ['Todos', 'IA & ML', 'Web', 'Juegos'],
+                            featured: 'Destacado',
                             titles: [
+                                '📄 EY Intelligent OCR — Inteligencia documental multilingüe',
+                                '🔎 EY Agentic RAG — Inteligencia documental',
                                 '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Plataforma Digital',
                                 '🌿 VigorTerra',
@@ -3408,6 +3944,8 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
+                                'Plataforma OCR que usa modelos de visión-lenguaje para extraer texto de escaneos de baja calidad en francés, inglés o árabe, incluido contenido multilingüe y de derecha a izquierda.',
+                                'Plataforma RAG agéntica para consultar cientos de documentos de referencia en francés o inglés, con respuestas fundamentadas y citas exactas a nivel de página.',
                                 'Plataforma de evaluación de riesgos e inteligencia legal con IA para las fuerzas del orden e investigadores jurídicos de Túnez.',
                                 'Plataforma logística digital para seguimiento de envíos y operaciones de entrega.',
                                 'Plataforma de ML que predice el rendimiento de cultivos, el riesgo de enfermedades y la productividad de la tierra.',
@@ -3424,6 +3962,10 @@
                             title: 'Contacto',
                             subtitle: '¿Interesado en colaborar? Hablemos de tu próximo proyecto.',
                             socialTitles: ['GitHub', 'Ver mi CV', 'LinkedIn', 'Correo', 'Teléfono'],
+                            labels: ['Correo', 'Teléfono', 'LinkedIn', 'GitHub'],
+                            ctaHeading: 'Construyamos algo juntos',
+                            ctaText: 'Ya sea una plataforma de IA, un pipeline de datos o un producto full-stack, cuéntame qué tienes en mente.',
+                            ctaButtons: ['Enviar un correo', 'Descargar CV'],
                             emailTitle: 'Contacto por correo',
                             emailText: 'Puedes escribirme a:',
                             emailCopy: 'Copiar correo',
@@ -3444,7 +3986,8 @@
                             typing: 'Ingenieur für Data Science und Künstliche Intelligenz 💻🤖📊📈',
                             meta: 'Machine Learning | Data Engineering | DevOps und Cloud',
                             stats: ['Lernjahre', 'Projekte', 'Zertifikate'],
-                            ctas: ['Projekte ansehen', 'LinkedIn-Profil']
+                            ctas: ['Projekte ansehen', 'LinkedIn-Profil'],
+                            available: 'Offen für Angebote'
                         },
                         about: {
                             title: 'Über mich',
@@ -3468,6 +4011,7 @@
                                 'Beobachtungspraktikum - TIS-ALL Circuits'
                             ],
                             eyMeta: 'Vollzeit · Tunesien, Centre Urbain Nord · Vor Ort',
+                            related: 'Zugehörige Projekte',
                             eyDesc: 'Traditionelle OCR scheitert oft an verrauschten, qualitativ schwachen oder komplex strukturierten Dokumenten. Dieses Projekt kombiniert <strong>fortgeschrittene Bildvorverarbeitung</strong>, ein <strong>visionsfähiges generatives Modell</strong> (Llama 4 auf Groq) und <strong>GenAI-Nachkorrektur</strong> für robuste, hochpräzise Textextraktion in Französisch, Englisch und Arabisch — einschließlich gemischtsprachiger und Rechts-nach-links-Inhalte.',
                             bullets: [
                                 'Beschleunigte Bereitstellung: effizientere Feature-Releases und Bugfixes',
@@ -3540,7 +4084,10 @@
                             title: 'Projekte',
                             subtitle: 'Ein Überblick über meine aktuellen Arbeiten und kreativen Lösungen',
                             filters: ['Alle', 'KI & ML', 'Web', 'Spiele'],
+                            featured: 'Empfohlen',
                             titles: [
+                                '📄 EY Intelligent OCR — Mehrsprachige Dokumentenintelligenz',
+                                '🔎 EY Agentic RAG — Dokumentenintelligenz',
                                 '🕵️ CSIS — Criminal Study Intelligent System',
                                 '🚛 Laourine Logistique — Digitale Plattform',
                                 '🌿 VigorTerra',
@@ -3552,6 +4099,8 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
+                                'OCR-Plattform mit Vision-Language-Modellen, die Text aus Scans geringer Qualität auf Französisch, Englisch oder Arabisch extrahiert — inklusive mehrsprachiger und rechtsläufiger Inhalte.',
+                                'Agentische RAG-Plattform zur Abfrage hunderter Referenzdokumente auf Französisch oder Englisch — mit belegten Antworten und exakten Zitaten auf Seitenebene.',
                                 'KI-gestützte Plattform für Risikobewertung und juristische Intelligenz für tunesische Strafverfolgung und Rechtsforscher.',
                                 'Digitale Logistikplattform für Sendungsverfolgung und Lieferabläufe.',
                                 'ML-Plattform zur Vorhersage von Ernteertrag, Krankheitsrisiko und Bodenproduktivität.',
@@ -3568,6 +4117,10 @@
                             title: 'Kontakt',
                             subtitle: 'Interesse an einer Zusammenarbeit? Lassen Sie uns über Ihr nächstes Projekt sprechen.',
                             socialTitles: ['GitHub', 'Meinen CV ansehen', 'LinkedIn', 'E-Mail', 'Telefon'],
+                            labels: ['E-Mail', 'Telefon', 'LinkedIn', 'GitHub'],
+                            ctaHeading: 'Lassen Sie uns gemeinsam etwas bauen',
+                            ctaText: 'Ob KI-Plattform, Datenpipeline oder Full-Stack-Produkt — erzählen Sie mir, was Ihnen vorschwebt.',
+                            ctaButtons: ['E-Mail senden', 'Lebenslauf herunterladen'],
                             emailTitle: 'E-Mail-Kontakt',
                             emailText: 'Sie erreichen mich unter:',
                             emailCopy: 'E-Mail kopieren',
@@ -3588,7 +4141,8 @@
                             typing: 'مهندس علوم البيانات والذكاء الاصطناعي 💻🤖📊📈',
                             meta: 'تعلم الآلة | هندسة البيانات | DevOps والسحابة',
                             stats: ['سنوات التعلّم', 'المشاريع', 'الشهادات'],
-                            ctas: ['استكشاف المشاريع', 'ملف LinkedIn']
+                            ctas: ['استكشاف المشاريع', 'ملف LinkedIn'],
+                            available: 'منفتح على الفرص'
                         },
                         about: {
                             title: 'من أنا',
@@ -3612,6 +4166,7 @@
                                 'تدريب ملاحظة - TIS-ALL Circuits'
                             ],
                             eyMeta: 'دوام كامل · تونس، المركز العمراني الشمالي · حضوري',
+                            related: 'مشاريع ذات صلة',
                             eyDesc: 'يواجه OCR التقليدي صعوبة مع المستندات منخفضة الجودة أو المشوشة أو المعقدة البنية. يجمع هذا المشروع بين <strong>معالجة مسبقة متقدمة للصور</strong> و<strong>نموذج توليدي بقدرات بصرية</strong> (Llama 4 على Groq) و<strong>تصحيح لاحق بالذكاء التوليدي</strong> لتقديم استخراج نصوص قوي وعالي الدقة بالفرنسية والإنجليزية والعربية — بما يشمل المحتوى متعدد اللغات ومن اليمين إلى اليسار.',
                             bullets: [
                                 'تسريع النشر: تحسين إطلاق الميزات وإصلاح الأعطال',
@@ -3684,7 +4239,10 @@
                             title: 'المشاريع',
                             subtitle: 'عرض لأحدث أعمالي وحلولي الإبداعية',
                             filters: ['الكل', 'ذكاء اصطناعي', 'ويب', 'ألعاب'],
+                            featured: 'مميّز',
                             titles: [
+                                '📄 EY Intelligent OCR — ذكاء المستندات متعدد اللغات',
+                                '🔎 EY Agentic RAG — ذكاء المستندات',
                                 '🕵️ CSIS — النظام الذكي لدراسة الجريمة',
                                 '🚛 Laourine Logistique — منصة رقمية',
                                 '🌿 VigorTerra',
@@ -3696,6 +4254,8 @@
                                 'The Room Escape Games'
                             ],
                             descriptions: [
+                                'منصة تعرّف ضوئي على النصوص تعتمد نماذج الرؤية واللغة لاستخراج النص من المسوحات منخفضة الجودة بالفرنسية أو الإنجليزية أو العربية — بما في ذلك المحتوى متعدد اللغات والمكتوب من اليمين إلى اليسار.',
+                                'منصة RAG وكيلية للاستعلام عن مئات المستندات المرجعية بالفرنسية أو الإنجليزية، تُرجع إجابات موثَّقة باستشهادات دقيقة على مستوى الصفحة.',
                                 'منصة تقييم مخاطر وذكاء قانوني مدعومة بالذكاء الاصطناعي لأجهزة إنفاذ القانون والباحثين القانونيين في تونس.',
                                 'منصة لوجستية رقمية لتتبع الشحنات وعمليات التسليم.',
                                 'منصة تعلّم آلي تتنبأ بإنتاجية المحاصيل ومخاطر الأمراض وإنتاجية الأرض.',
@@ -3712,6 +4272,10 @@
                             title: 'تواصل معي',
                             subtitle: 'مهتم بالتعاون؟ دعنا نناقش مشروعك القادم.',
                             socialTitles: ['GitHub', 'عرض السيرة الذاتية', 'LinkedIn', 'البريد الإلكتروني', 'الهاتف'],
+                            labels: ['البريد الإلكتروني', 'الهاتف', 'LinkedIn', 'GitHub'],
+                            ctaHeading: 'لنبنِ شيئاً معاً',
+                            ctaText: 'سواء كانت منصة ذكاء اصطناعي أو خط بيانات أو منتجاً متكاملاً — أخبرني بما يدور في ذهنك.',
+                            ctaButtons: ['أرسل بريداً إلكترونياً', 'تحميل السيرة الذاتية'],
                             emailTitle: 'التواصل عبر البريد',
                             emailText: 'يمكنك مراسلتي على:',
                             emailCopy: 'نسخ البريد',
@@ -3846,6 +4410,9 @@
                 if (eyMeta && t.experience.eyMeta) eyMeta.textContent = t.experience.eyMeta;
                 const eyDesc = document.getElementById('eyDesc');
                 if (eyDesc && t.experience.eyDesc) eyDesc.innerHTML = t.experience.eyDesc;
+                if (t.experience.related) {
+                    document.querySelectorAll('.exp-related-label').forEach(el => { el.textContent = t.experience.related; });
+                }
 
                 document.querySelector('#certificates .section-title').textContent = t.certifications.title;
                 document.querySelector('#certificates .section-subtitle').textContent = t.certifications.subtitle;
@@ -3884,6 +4451,11 @@
                         el.textContent = t.projects.viewMore;
                     });
                 }
+                if (t.projects.featured) {
+                    document.querySelectorAll('#projects .featured-badge-text').forEach(el => {
+                        el.textContent = t.projects.featured;
+                    });
+                }
                 const overlayCategoryIndex = { ai: 1, web: 2, game: 3 };
                 document.querySelectorAll('#projects .project-card').forEach(card => {
                     const chip = card.querySelector('.overlay-chip');
@@ -3898,6 +4470,21 @@
                     if (t.contact.socialTitles[i]) link.title = t.contact.socialTitles[i];
                 });
 
+                if (t.contact.labels) {
+                    document.querySelectorAll('#contact .cc-label').forEach((el, i) => {
+                        if (t.contact.labels[i]) el.textContent = t.contact.labels[i];
+                    });
+                }
+                if (t.contact.ctaHeading) document.getElementById('ctaHeading').textContent = t.contact.ctaHeading;
+                if (t.contact.ctaText) document.getElementById('ctaText').textContent = t.contact.ctaText;
+                if (t.contact.ctaButtons) {
+                    document.getElementById('ctaBtnMail').innerHTML = `${t.contact.ctaButtons[0]} <i class="fas fa-arrow-right"></i>`;
+                    document.getElementById('ctaBtnCv').innerHTML = `${t.contact.ctaButtons[1]} <i class="fas fa-file-pdf"></i>`;
+                }
+                if (t.hero.available) {
+                    document.querySelectorAll('.avail-text').forEach(el => { el.textContent = t.hero.available; });
+                }
+
                 document.querySelector('#emailPopup .popup-title').textContent = t.contact.emailTitle;
                 document.querySelector('#emailPopup .popup-content p').textContent = t.contact.emailText;
                 document.querySelector('#emailPopup .copy-btn').textContent = t.contact.emailCopy;
@@ -3905,6 +4492,13 @@
                 document.querySelector('#phonePopup .popup-title').textContent = t.contact.phoneTitle;
                 document.querySelector('#phonePopup .popup-content p').textContent = t.contact.phoneText;
                 document.querySelector('#phonePopup .copy-btn').textContent = t.contact.phoneCopy;
+
+                // Footer nav mirrors the main nav — map by href so the two stay in sync
+                const navHrefIndex = { '#home': 0, '#about': 1, '#experience': 2, '#certificates': 3, '#skills': 4, '#projects': 5, '#contact': 6 };
+                document.querySelectorAll('.footer-links a').forEach(link => {
+                    const i = navHrefIndex[link.getAttribute('href')];
+                    if (i !== undefined && t.nav[i]) link.textContent = t.nav[i];
+                });
 
                 document.querySelector('footer p').textContent = t.footer.replace(/\d{4}/, new Date().getFullYear());
             }
@@ -3954,7 +4548,7 @@
                     });
                 }, { threshold: 0.08 });
 
-                document.querySelectorAll('section, .glass-card, .experience-card, .project-card, .hero-content > *, .about-image, .about-text').forEach(el => {
+                document.querySelectorAll('section, .glass-card, .experience-card, .project-card, .contact-card, .contact-cta, .hero-content > *, .about-image, .about-text').forEach(el => {
                     el.classList.add('reveal-element');
                     observer.observe(el);
                 });
@@ -4043,6 +4637,14 @@
                 const buttons = document.querySelectorAll('.filter-btn');
                 const cards = document.querySelectorAll('.project-card');
                 if (!buttons.length) return;
+
+                // Show how many projects sit behind each filter
+                buttons.forEach(btn => {
+                    const f = btn.dataset.filter;
+                    btn.dataset.count = f === 'all'
+                        ? cards.length
+                        : Array.from(cards).filter(c => c.dataset.category === f).length;
+                });
 
                 buttons.forEach(btn => {
                     btn.addEventListener('click', () => {
@@ -4225,6 +4827,16 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closePopup();
         });
+
+        // Contact cards: flash a check state instead of rewriting the card
+        function copyContact(e, text) {
+            const card = e.currentTarget;
+            navigator.clipboard.writeText(text).then(() => {
+                card.classList.add('copied');
+                clearTimeout(card._copyTimer);
+                card._copyTimer = setTimeout(() => card.classList.remove('copied'), 2000);
+            });
+        }
 
         function copyToClipboard(e, text) {
             const btn = e.currentTarget || e.target;

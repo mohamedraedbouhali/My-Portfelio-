@@ -1,7 +1,0 @@
-{
-  "projectId": "816353f2-22d7-4652-abaf-7e824a7a3da6",
-  "createdAt": 1769547360440,
-  "startupCommands": [
-    "powershell -Command \"echo 'y' | npx http-server -p 8000\""
-  ]
-}
