@@ -1864,6 +1864,38 @@
             color: var(--text-dim);
         }
 
+        /* Fact list — the specifics that make each project concrete */
+        .project-facts {
+            list-style: none;
+            margin: 1rem 0 0;
+            padding: 0.95rem 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .project-facts li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: #c4cfe4;
+        }
+        .project-facts li i {
+            flex: 0 0 auto;
+            margin-top: 0.34rem;
+            font-size: 0.62rem;
+            color: var(--primary);
+            opacity: 0.7;
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .project-card:hover .project-facts li i {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+        html[dir="rtl"] .project-facts li { text-align: right; }
+
         /* Availability Badge */
         .availability-badge {
             display: inline-flex;
@@ -3224,7 +3256,12 @@
                         </div>
                         <h3 class="project-title">📄 EY Intelligent OCR — Multilingual Document Intelligence</h3>
                         <p class="project-description">OCR platform using vision-language models to extract text from low-quality scans in French, English or Arabic — including mixed-language and right-to-left content.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">FastAPI</span><span class="tech-tag orange">React</span><span class="tech-tag">MongoDB</span><span class="tech-tag cyan">Qwen3-VL</span><span class="tech-tag orange">Llama 4 Vision</span><span class="tech-tag">OpenCV</span></div>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Runs 100% offline on a local GPU, so confidential documents never leave the machine</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Adaptive preprocessing (deskew, denoise, thresholding) with VLM post-correction and layout-preserving extraction</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Per-user document history and CER/WER benchmarking against a classical OCR baseline</span></li>
+                        </ul>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">FastAPI</span><span class="tech-tag orange">React (Vite)</span><span class="tech-tag">MongoDB</span><span class="tech-tag cyan">Ollama · Qwen3-VL</span><span class="tech-tag orange">Groq · Llama 4 Vision</span><span class="tech-tag">OpenCV</span><span class="tech-tag cyan">PyMuPDF</span><span class="tech-tag orange">JWT</span></div>
                         <a class="project-link" href="project.html?id=eyocr"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -3241,7 +3278,12 @@
                         </div>
                         <h3 class="project-title">🔎 EY Agentic RAG — Document Intelligence</h3>
                         <p class="project-description">Agentic RAG platform for querying hundreds of reference documents in French or English, returning grounded answers with exact page-level citations.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">FastAPI</span><span class="tech-tag orange">React</span><span class="tech-tag">ChromaDB</span><span class="tech-tag cyan">LLaMA 3.3 70B</span><span class="tech-tag orange">BGE-M3</span><span class="tech-tag">MongoDB</span></div>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Queries hundreds of Tender Reference Documents (TdR) in French or English</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>AI-grounded answers with exact page-level citations, plus automatic TdR classification</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Structure-safe table and bullet reproduction, aligned with ISO 42001 AI management standards</span></li>
+                        </ul>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">FastAPI</span><span class="tech-tag orange">React</span><span class="tech-tag">ChromaDB</span><span class="tech-tag cyan">Groq · LLaMA 3.3 70B</span><span class="tech-tag orange">BAAI/bge-m3</span><span class="tech-tag">MongoDB</span><span class="tech-tag cyan">PyMuPDF</span><span class="tech-tag orange">RapidOCR</span></div>
                         <a class="project-link" href="project.html?id=eyrag"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -3252,9 +3294,17 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Risk Scoring & Legal RAG</span>
+                        </div>
                         <h3 class="project-title">🕵️ CSIS — Criminal Study Intelligent System</h3>
                         <p class="project-description">AI-powered risk assessment and legal-intelligence platform for Tunisian law enforcement and legal researchers.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">XGBoost</span><span class="tech-tag orange">FastAPI</span><span class="tech-tag">React</span><span class="tech-tag cyan">RAG</span><span class="tech-tag orange">Groq LLaMA 3.3</span></div>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Predicts criminal-behavior risk and likely crime type across 18 behavioral features</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Correlates socio-demographic, family, psychological and economic profiles from a 10,000-record dataset</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Answers legal questions via RAG over 1,485+ Tunisian law articles, cited and served through a REST API</span></li>
+                        </ul>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Scikit-Learn</span><span class="tech-tag orange">XGBoost</span><span class="tech-tag">FastAPI</span><span class="tech-tag cyan">React</span><span class="tech-tag orange">TF-IDF RAG</span><span class="tech-tag">Groq LLaMA 3.3</span><span class="tech-tag cyan">JWT / bcrypt</span></div>
                         <a class="project-link" href="project.html?id=csis"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -3265,8 +3315,16 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Logistics Platform</span>
+                        </div>
                         <h3 class="project-title">🚛 Laourine Logistique — Plateforme Digitale</h3>
                         <p class="project-description">Digital logistics platform for shipment tracking and delivery operations.</p>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Real-time shipment tracking across the full delivery lifecycle</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Operations coordination with streamlined delivery workflows</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Centralized dashboard for orders, drivers and status</span></li>
+                        </ul>
                         <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Django</span><span class="tech-tag orange">PostgreSQL</span><span class="tech-tag">React</span></div>
                         <a class="project-link" href="project.html?id=laourine"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -3278,9 +3336,17 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Precision Agriculture ML</span>
+                        </div>
                         <h3 class="project-title">🌿 VigorTerra</h3>
                         <p class="project-description">ML platform predicting crop yield, disease risk and land productivity for Tunisian farmers.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Scikit-learn</span><span class="tech-tag orange">XGBoost</span><span class="tech-tag">FastAPI</span><span class="tech-tag cyan">MLflow</span><span class="tech-tag orange">Docker</span></div>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Three prediction services: crop yield, disease risk and land productivity</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Correlates soil, climate and historical agricultural data from INM, FAOSTAT and Open-Meteo</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>MLflow-tracked, Dockerized models served as real-time diagnostics through a REST API and dashboard</span></li>
+                        </ul>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Scikit-Learn</span><span class="tech-tag orange">XGBoost</span><span class="tech-tag">FastAPI</span><span class="tech-tag cyan">React</span><span class="tech-tag orange">MLflow</span><span class="tech-tag">Docker</span><span class="tech-tag cyan">Pandas</span></div>
                         <a class="project-link" href="project.html?id=vigorterra"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -3290,8 +3356,16 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Business Management</span>
+                        </div>
                         <h3 class="project-title">📊 Progress Opportunities - Business Management Platform</h3>
                         <p class="project-description">Business management platform for opportunity tracking, structured workflows and operational visibility.</p>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Opportunity tracking with structured, repeatable workflows</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>User management with role-based operational visibility</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Laravel + MySQL dashboards that surface business performance at a glance</span></li>
+                        </ul>
                         <div class="tech-tags"><span class="tech-tag">PHP</span><span class="tech-tag cyan">Laravel</span><span class="tech-tag orange">MySQL</span><span class="tech-tag">JavaScript</span></div>
                         <a class="project-link" href="project.html?id=progress"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -3302,8 +3376,16 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Tourism Discovery</span>
+                        </div>
                         <h3 class="project-title">TUNISCO Platform</h3>
                         <p class="project-description">Tourism platform to discover Tunisian establishments with advanced filtering.</p>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Browse restaurants, hotels and attractions across Tunisia</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Advanced multi-criteria filtering to find the right place fast</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Clean, responsive interface built for travelers</span></li>
+                        </ul>
                         <div class="tech-tags"><span class="tech-tag">HTML</span><span class="tech-tag cyan">CSS</span><span class="tech-tag orange">JavaScript</span><span class="tech-tag">PHP</span></div>
                         <a class="project-link" href="project.html?id=tunisco"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -3314,9 +3396,17 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Full-Stack &amp; AI Agent</span>
+                        </div>
                         <h3 class="project-title">Wizard World</h3>
                         <p class="project-description">Full-stack Harry Potter companion and shop with an AI wizard agent.</p>
-                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Django REST</span><span class="tech-tag orange">React.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag cyan">Grok API</span></div>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>AI companion agent powered by the Grok API</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Full site experience: shop, articles, sign-in and account creation, plus in-site games</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Custom Hogwarts-themed design with hardened security and refined UX</span></li>
+                        </ul>
+                        <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">Django REST Framework</span><span class="tech-tag orange">React.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag cyan">Grok API</span></div>
                         <a class="project-link" href="project.html?id=wizard"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
@@ -3326,8 +3416,16 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Conversational AI</span>
+                        </div>
                         <h3 class="project-title">Mars Chatbot</h3>
                         <p class="project-description">Conversational AI assistant with natural language understanding.</p>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Natural-language conversation with intent understanding</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Context-aware responses for a smooth, human-like chat</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Extensible Python NLP pipeline</span></li>
+                        </ul>
                         <div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag cyan">NLP</span><span class="tech-tag orange">AI</span></div>
                         <a class="project-link" href="project.html?id=mars"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -3338,8 +3436,16 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Java OOP · CLI</span>
+                        </div>
                         <h3 class="project-title">Hangman Game</h3>
                         <p class="project-description">Console-based Hangman game built in object-oriented Java.</p>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Single-player console implementation of the classic word-guessing game</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Full game logic with input validation and live state tracking</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Thorough error handling in a modular object-oriented design</span></li>
+                        </ul>
                         <div class="tech-tags"><span class="tech-tag">Java</span><span class="tech-tag cyan">OOP</span><span class="tech-tag orange">CLI</span></div>
                         <a class="project-link" href="project.html?id=hangman"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -3350,8 +3456,16 @@
                         <div class="project-overlay"><span class="overlay-chip"></span></div>
                     </div>
                     <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-context">Booking System</span>
+                        </div>
                         <h3 class="project-title">The Room Escape Games</h3>
                         <p class="project-description">Website and booking system for an escape-game business in Tunis.</p>
+                        <ul class="project-facts">
+                            <li><i class="fas fa-circle-check"></i><span>Player-facing session booking experience</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Admin dashboard to manage the schedule and reservations</span></li>
+                            <li><i class="fas fa-circle-check"></i><span>Modern multi-page site for an escape-game business in Tunis</span></li>
+                        </ul>
                         <div class="tech-tags"><span class="tech-tag">HTML</span><span class="tech-tag cyan">CSS</span><span class="tech-tag orange">JavaScript</span><span class="tech-tag">PHP</span></div>
                         <a class="project-link" href="project.html?id=escape"><span class="project-link-text">View Details</span> <i class="fas fa-arrow-right"></i></a>
                     </div>
@@ -3646,6 +3760,32 @@
                                 'Console-based Hangman game built in object-oriented Java.',
                                 'Website and booking system for an escape-game business in Tunis.'
                             ],
+                            contexts: [
+                                'Vision-Language OCR',
+                                'Agentic RAG',
+                                'Risk Scoring & Legal RAG',
+                                'Logistics Platform',
+                                'Precision Agriculture ML',
+                                'Business Management',
+                                'Tourism Discovery',
+                                'Full-Stack & AI Agent',
+                                'Conversational AI',
+                                'Java OOP · CLI',
+                                'Booking System'
+                            ],
+                            facts: [
+                                ['Runs 100% offline on a local GPU, so confidential documents never leave the machine', 'Adaptive preprocessing (deskew, denoise, thresholding) with VLM post-correction and layout-preserving extraction', 'Per-user document history and CER/WER benchmarking against a classical OCR baseline'],
+                                ['Queries hundreds of Tender Reference Documents (TdR) in French or English', 'AI-grounded answers with exact page-level citations, plus automatic TdR classification', 'Structure-safe table and bullet reproduction, aligned with ISO 42001 AI management standards'],
+                                ['Predicts criminal-behavior risk and likely crime type across 18 behavioral features', 'Correlates socio-demographic, family, psychological and economic profiles from a 10,000-record dataset', 'Answers legal questions via RAG over 1,485+ Tunisian law articles, cited and served through a REST API'],
+                                ['Real-time shipment tracking across the full delivery lifecycle', 'Operations coordination with streamlined delivery workflows', 'Centralized dashboard for orders, drivers and status'],
+                                ['Three prediction services: crop yield, disease risk and land productivity', 'Correlates soil, climate and historical agricultural data from INM, FAOSTAT and Open-Meteo', 'MLflow-tracked, Dockerized models served as real-time diagnostics through a REST API and dashboard'],
+                                ['Opportunity tracking with structured, repeatable workflows', 'User management with role-based operational visibility', 'Laravel + MySQL dashboards that surface business performance at a glance'],
+                                ['Browse restaurants, hotels and attractions across Tunisia', 'Advanced multi-criteria filtering to find the right place fast', 'Clean, responsive interface built for travelers'],
+                                ['AI companion agent powered by the Grok API', 'Full site experience: shop, articles, sign-in and account creation, plus in-site games', 'Custom Hogwarts-themed design with hardened security and refined UX'],
+                                ['Natural-language conversation with intent understanding', 'Context-aware responses for a smooth, human-like chat', 'Extensible Python NLP pipeline'],
+                                ['Single-player console implementation of the classic word-guessing game', 'Full game logic with input validation and live state tracking', 'Thorough error handling in a modular object-oriented design'],
+                                ['Player-facing session booking experience', 'Admin dashboard to manage the schedule and reservations', 'Modern multi-page site for an escape-game business in Tunis']
+                            ],
                             viewMore: 'View Details'
                         },
                         contact: {
@@ -3800,6 +3940,32 @@
                                 'Assistant IA conversationnel avec compréhension du langage naturel.',
                                 'Jeu du pendu en console conçu en Java orienté objet.',
                                 'Site web et système de réservation pour un escape game à Tunis.'
+                            ],
+                            contexts: [
+                                'OCR vision-langage',
+                                'RAG agentique',
+                                'Scoring de risque & RAG juridique',
+                                'Plateforme logistique',
+                                'ML agriculture de précision',
+                                "Gestion d'entreprise",
+                                'Découverte touristique',
+                                'Full-stack & agent IA',
+                                'IA conversationnelle',
+                                'Java POO · CLI',
+                                'Système de réservation'
+                            ],
+                            facts: [
+                                ['Fonctionne 100 % hors ligne sur un GPU local : les documents confidentiels ne quittent jamais la machine', "Prétraitement adaptatif (redressement, débruitage, seuillage) avec post-correction par VLM et extraction préservant la mise en page", 'Historique des documents par utilisateur et évaluation CER/WER face à une référence OCR classique'],
+                                ['Interroge des centaines de documents de référence (TdR) en français ou en anglais', 'Réponses ancrées dans les sources avec citations exactes au niveau de la page et classification automatique des TdR', 'Reproduction des tableaux et listes sans casser leur structure, alignée sur la norme ISO 42001'],
+                                ['Prédit le risque de comportement criminel et le type de crime probable sur 18 caractéristiques comportementales', 'Corrèle des profils socio-démographiques, familiaux, psychologiques et économiques issus de 10 000 enregistrements', "Répond aux questions juridiques via un RAG sur plus de 1 485 articles du droit tunisien, avec sources citées et API REST"],
+                                ['Suivi des expéditions en temps réel sur tout le cycle de livraison', 'Coordination des opérations avec des flux de livraison optimisés', 'Tableau de bord centralisé pour les commandes, les livreurs et les statuts'],
+                                ['Trois services de prédiction : rendement des cultures, risque de maladies et productivité des terres', "Corrèle sol, climat et données agricoles historiques issues de l'INM, de la FAOSTAT et d'Open-Meteo", 'Modèles suivis avec MLflow et conteneurisés, servis en diagnostics temps réel via API REST et tableau de bord'],
+                                ['Suivi des opportunités avec des workflows structurés et reproductibles', 'Gestion des utilisateurs avec une visibilité opérationnelle par rôle', "Tableaux de bord Laravel + MySQL qui révèlent la performance en un coup d'œil"],
+                                ['Parcourez restaurants, hôtels et attractions à travers la Tunisie', 'Filtrage multicritère avancé pour trouver le bon endroit rapidement', 'Interface épurée et responsive conçue pour les voyageurs'],
+                                ["Agent compagnon IA propulsé par l'API Grok", 'Expérience complète : boutique, articles, connexion et création de compte, plus des jeux intégrés', 'Design personnalisé aux couleurs de Poudlard, avec sécurité renforcée et UX soignée'],
+                                ["Conversation en langage naturel avec compréhension de l'intention", 'Réponses contextuelles pour un échange fluide et naturel', 'Pipeline NLP Python extensible'],
+                                ['Implémentation solo en console du jeu classique de devinette de mots', "Logique de jeu complète avec validation des entrées et suivi de l'état en direct", 'Gestion complète des erreurs dans une conception POO modulaire'],
+                                ['Expérience de réservation de sessions côté joueur', 'Tableau de bord admin pour gérer le planning et les réservations', "Site moderne multi-pages pour une entreprise d'escape game à Tunis"]
                             ],
                             viewMore: 'Voir les détails'
                         },
@@ -3956,6 +4122,32 @@
                                 'Juego del ahorcado en consola construido en Java orientado a objetos.',
                                 'Sitio web y sistema de reservas para un escape game en Túnez.'
                             ],
+                            contexts: [
+                                'OCR visión-lenguaje',
+                                'RAG agéntico',
+                                'Scoring de riesgo y RAG legal',
+                                'Plataforma logística',
+                                'ML de agricultura de precisión',
+                                'Gestión empresarial',
+                                'Descubrimiento turístico',
+                                'Full-stack y agente de IA',
+                                'IA conversacional',
+                                'Java POO · CLI',
+                                'Sistema de reservas'
+                            ],
+                            facts: [
+                                ['Funciona 100 % sin conexión en una GPU local: los documentos confidenciales nunca salen de la máquina', 'Preprocesamiento adaptativo (enderezado, reducción de ruido, umbralización) con post-corrección por VLM y extracción que preserva el diseño', 'Historial de documentos por usuario y evaluación CER/WER frente a una línea base de OCR clásico'],
+                                ['Consulta cientos de documentos de referencia de licitación (TdR) en francés o inglés', 'Respuestas fundamentadas con citas exactas a nivel de página y clasificación automática de TdR', 'Reproducción de tablas y listas sin romper su estructura, alineada con la norma ISO 42001'],
+                                ['Predice el riesgo de comportamiento criminal y el tipo de delito probable sobre 18 características conductuales', 'Correlaciona perfiles sociodemográficos, familiares, psicológicos y económicos de un conjunto de 10.000 registros', 'Responde preguntas legales mediante RAG sobre más de 1.485 artículos del derecho tunecino, con fuentes citadas y API REST'],
+                                ['Seguimiento de envíos en tiempo real durante todo el ciclo de entrega', 'Coordinación de operaciones con flujos de entrega optimizados', 'Panel centralizado para pedidos, repartidores y estados'],
+                                ['Tres servicios de predicción: rendimiento del cultivo, riesgo de enfermedades y productividad de la tierra', 'Correlaciona suelo, clima e información agrícola histórica de INM, FAOSTAT y Open-Meteo', 'Modelos rastreados con MLflow y contenedorizados, servidos como diagnósticos en tiempo real vía API REST y panel'],
+                                ['Seguimiento de oportunidades con flujos estructurados y repetibles', 'Gestión de usuarios con visibilidad operativa basada en roles', 'Paneles Laravel + MySQL que muestran el rendimiento del negocio de un vistazo'],
+                                ['Explora restaurantes, hoteles y atracciones por toda Túnez', 'Filtrado multicriterio avanzado para encontrar el lugar ideal rápidamente', 'Interfaz limpia y responsive pensada para viajeros'],
+                                ['Agente compañero de IA impulsado por la API de Grok', 'Experiencia completa: tienda, artículos, inicio de sesión y creación de cuentas, más juegos integrados', 'Diseño personalizado con temática de Hogwarts, seguridad reforzada y UX cuidada'],
+                                ['Conversación en lenguaje natural con comprensión de la intención', 'Respuestas contextuales para un chat fluido y natural', 'Pipeline de NLP en Python extensible'],
+                                ['Implementación para un jugador en consola del clásico juego de adivinar palabras', 'Lógica de juego completa con validación de entradas y seguimiento del estado en vivo', 'Manejo exhaustivo de errores en un diseño POO modular'],
+                                ['Experiencia de reserva de sesiones para el jugador', 'Panel de administración para gestionar la agenda y las reservas', 'Sitio moderno de varias páginas para un negocio de escape game en Túnez']
+                            ],
                             viewMore: 'Ver detalles'
                         },
                         contact: {
@@ -4111,6 +4303,32 @@
                                 'Konsolenbasiertes Galgenmännchen-Spiel in objektorientiertem Java.',
                                 'Website und Buchungssystem für ein Escape-Game-Unternehmen in Tunis.'
                             ],
+                            contexts: [
+                                'Vision-Language-OCR',
+                                'Agentisches RAG',
+                                'Risiko-Scoring & Rechts-RAG',
+                                'Logistikplattform',
+                                'Precision-Agriculture-ML',
+                                'Business-Management',
+                                'Tourismus-Discovery',
+                                'Full-Stack & KI-Agent',
+                                'Konversations-KI',
+                                'Java OOP · CLI',
+                                'Buchungssystem'
+                            ],
+                            facts: [
+                                ['Läuft zu 100 % offline auf einer lokalen GPU, sodass vertrauliche Dokumente das Gerät nie verlassen', 'Adaptive Vorverarbeitung (Entzerrung, Rauschminderung, Schwellenwertbildung) mit VLM-Nachkorrektur und layouterhaltender Extraktion', 'Nutzerbezogene Dokumentenhistorie und CER/WER-Benchmarking gegen eine klassische OCR-Baseline'],
+                                ['Fragt hunderte Ausschreibungs-Referenzdokumente (TdR) auf Französisch oder Englisch ab', 'Quellenbasierte Antworten mit exakten Zitaten auf Seitenebene und automatischer TdR-Klassifizierung', 'Strukturerhaltende Wiedergabe von Tabellen und Aufzählungen, ausgerichtet an ISO 42001'],
+                                ['Prognostiziert das Risiko kriminellen Verhaltens und den wahrscheinlichen Deliktstyp über 18 Verhaltensmerkmale', 'Korreliert sozio-demografische, familiäre, psychologische und wirtschaftliche Profile aus 10.000 Datensätzen', 'Beantwortet Rechtsfragen per RAG über mehr als 1.485 tunesische Rechtsartikel — zitiert und über eine REST-API bereitgestellt'],
+                                ['Echtzeit-Sendungsverfolgung über den gesamten Lieferzyklus', 'Operative Koordination mit optimierten Lieferabläufen', 'Zentrales Dashboard für Bestellungen, Fahrer und Status'],
+                                ['Drei Prognosedienste: Ernteertrag, Krankheitsrisiko und Bodenproduktivität', 'Korreliert Boden-, Klima- und historische Agrardaten von INM, FAOSTAT und Open-Meteo', 'Mit MLflow nachverfolgte, dockerisierte Modelle als Echtzeit-Diagnosen über REST-API und Dashboard'],
+                                ['Opportunity-Tracking mit strukturierten, wiederholbaren Workflows', 'Benutzerverwaltung mit rollenbasierter operativer Transparenz', 'Laravel-+-MySQL-Dashboards, die die Geschäftsleistung auf einen Blick zeigen'],
+                                ['Restaurants, Hotels und Sehenswürdigkeiten in ganz Tunesien entdecken', 'Erweiterte Mehrkriterien-Filter, um schnell den richtigen Ort zu finden', 'Klare, responsive Oberfläche für Reisende'],
+                                ['KI-Begleitagent auf Basis der Grok-API', 'Komplettes Website-Erlebnis: Shop, Artikel, Anmeldung und Kontoerstellung sowie integrierte Spiele', 'Individuelles Hogwarts-Design mit gehärteter Sicherheit und verfeinerter UX'],
+                                ['Natürlichsprachliche Konversation mit Absichtserkennung', 'Kontextbewusste Antworten für einen flüssigen, menschenähnlichen Chat', 'Erweiterbare Python-NLP-Pipeline'],
+                                ['Konsolenbasierte Einzelspieler-Umsetzung des klassischen Wortratespiels', 'Vollständige Spiellogik mit Eingabevalidierung und Live-Statusverfolgung', 'Gründliche Fehlerbehandlung in modularem OOP-Design'],
+                                ['Buchungserlebnis für Spieler zur Reservierung von Sessions', 'Admin-Dashboard zur Verwaltung von Zeitplan und Reservierungen', 'Moderne mehrseitige Website für ein Escape-Game-Unternehmen in Tunis']
+                            ],
                             viewMore: 'Details ansehen'
                         },
                         contact: {
@@ -4265,6 +4483,32 @@
                                 'مساعد محادثة ذكي بفهم للّغة الطبيعية.',
                                 'لعبة الرجل المشنوق عبر الطرفية بلغة Java كائنية التوجّه.',
                                 'موقع ونظام حجز لنشاط ألعاب الهروب في تونس.'
+                            ],
+                            contexts: [
+                                'تعرّف ضوئي بنماذج الرؤية واللغة',
+                                'RAG وكيلي',
+                                'تقييم مخاطر وRAG قانوني',
+                                'منصة لوجستية',
+                                'تعلّم آلي للزراعة الدقيقة',
+                                'إدارة أعمال',
+                                'اكتشاف سياحي',
+                                'تطوير متكامل ووكيل ذكي',
+                                'ذكاء اصطناعي محادثي',
+                                'Java كائنية التوجّه · سطر أوامر',
+                                'نظام حجز'
+                            ],
+                            facts: [
+                                ['يعمل دون اتصال بالإنترنت بنسبة 100% على وحدة معالجة رسومية محلية، فلا تغادر المستندات السرية الجهاز أبداً', 'معالجة أولية تكيّفية (تعديل الميل، إزالة الضوضاء، العتبة الثنائية) مع تصحيح لاحق بنماذج الرؤية واللغة واستخراج يحافظ على التنسيق', 'سجلّ مستندات لكل مستخدم وقياس CER/WER مقارنةً بمرجع OCR تقليدي'],
+                                ['يستعلم عن مئات مستندات الشروط المرجعية (TdR) بالفرنسية أو الإنجليزية', 'إجابات مستندة إلى المصادر مع استشهادات دقيقة على مستوى الصفحة وتصنيف تلقائي لمستندات TdR', 'إعادة إنتاج الجداول والقوائم دون الإخلال ببنيتها، بما يتوافق مع معيار ISO 42001 لإدارة الذكاء الاصطناعي'],
+                                ['يتنبأ بمخاطر السلوك الإجرامي ونوع الجريمة المحتمل عبر 18 خاصية سلوكية', 'يربط بين الملفات الاجتماعية والديموغرافية والعائلية والنفسية والاقتصادية من مجموعة بيانات تضم 10٬000 سجل', 'يجيب عن الأسئلة القانونية عبر RAG على أكثر من 1٬485 فصلاً من القانون التونسي مع ذكر المصادر وتقديمها عبر واجهة REST'],
+                                ['تتبع الشحنات لحظياً على مدار دورة التسليم الكاملة', 'تنسيق العمليات مع سير عمل تسليم مُحسَّن', 'لوحة تحكم مركزية للطلبات والسائقين والحالات'],
+                                ['ثلاث خدمات تنبؤية: إنتاجية المحصول، ومخاطر الأمراض، وإنتاجية الأرض', 'يربط بيانات التربة والمناخ والبيانات الزراعية التاريخية من INM وFAOSTAT وOpen-Meteo', 'نماذج مُتابَعة عبر MLflow ومحزَّمة بـ Docker تُقدَّم كتشخيصات لحظية عبر واجهة REST ولوحة تحكم'],
+                                ['تتبع الفرص عبر سير عمل منظّم وقابل للتكرار', 'إدارة المستخدمين مع وضوح تشغيلي حسب الدور', 'لوحات تحكم بـ Laravel وMySQL تُظهر أداء العمل بلمحة واحدة'],
+                                ['تصفّح المطاعم والفنادق والمعالم في مختلف أنحاء تونس', 'تصفية متقدمة متعددة المعايير للعثور على المكان المناسب بسرعة', 'واجهة أنيقة ومتجاوبة مصمَّمة للمسافرين'],
+                                ['وكيل مرافق ذكي مدعوم بواجهة Grok API', 'تجربة موقع متكاملة: متجر ومقالات وتسجيل دخول وإنشاء حسابات وألعاب داخل الموقع', 'تصميم مخصص مستوحى من هوغوورتس مع أمان معزَّز وتجربة مستخدم مصقولة'],
+                                ['محادثة باللغة الطبيعية مع فهم لنية المستخدم', 'ردود واعية بالسياق لمحادثة سلِسة وقريبة من الإنسان', 'خط معالجة لغوية بلغة Python قابل للتوسيع'],
+                                ['تنفيذ للاعب واحد عبر الطرفية للعبة تخمين الكلمات الكلاسيكية', 'منطق لعب كامل مع التحقق من المدخلات وتتبع حيّ لحالة اللعبة', 'معالجة شاملة للأخطاء ضمن تصميم كائني التوجّه معياري'],
+                                ['تجربة حجز جلسات موجّهة للّاعب', 'لوحة تحكم إدارية لإدارة الجدول والحجوزات', 'موقع حديث متعدّد الصفحات لنشاط ألعاب الهروب في تونس']
                             ],
                             viewMore: 'عرض التفاصيل'
                         },
@@ -4445,6 +4689,17 @@
                 });
                 document.querySelectorAll('#projects .project-description').forEach((p, i) => {
                     if (t.projects.descriptions[i]) p.textContent = t.projects.descriptions[i];
+                });
+                document.querySelectorAll('#projects .project-context').forEach((el, i) => {
+                    if (t.projects.contexts && t.projects.contexts[i]) el.textContent = t.projects.contexts[i];
+                });
+                // Fact bullets — one array of strings per project, in card order
+                document.querySelectorAll('#projects .project-facts').forEach((ul, i) => {
+                    const facts = t.projects.facts && t.projects.facts[i];
+                    if (!facts) return;
+                    ul.querySelectorAll('li span').forEach((span, j) => {
+                        if (facts[j]) span.textContent = facts[j];
+                    });
                 });
                 if (t.projects.viewMore) {
                     document.querySelectorAll('#projects .project-link .project-link-text').forEach(el => {
