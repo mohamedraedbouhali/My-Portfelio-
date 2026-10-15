@@ -11,7 +11,7 @@ A high-performance, modern personal portfolio for an AI & Data Science Engineer.
 ## Architecture
 - Single-page application structure
 - Persistent navigation bar with active state tracking
-- Modular sections (Hero, About, Experience, Certificates, Skills, Projects, Contact)
+- Modular sections (Hero, About, Experience, Education, Certificates, Skills, Projects, Contact)
 - Centralized `Portfolio` class in JS for all interactive features
 - Particle-based background rendered on a full-screen canvas
 
