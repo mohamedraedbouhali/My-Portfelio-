@@ -481,220 +481,233 @@ window.PROJECTS = {
   },
   "tujya": {
     "category": "ai",
-    "image": "assets/img/tujya-1.webp",
+    "image": "assets/img/tujya-scan.webp",
     "featured": true,
-    "status": "wip",
+    "status": "done",
     "gallery": [
-      "assets/img/tujya-1.webp",
-      "assets/img/tujya-2.webp"
+      "assets/img/tujya-scan.webp",
+      "assets/img/tujya-chat.webp",
+      "assets/img/tujya-tox.webp",
+      "assets/img/tujya-monitoring.webp"
     ],
     "stack": [
-      "Data Integration",
-      "Bioinformatics",
-      "DrugComb",
-      "TDC",
-      "O'Neil",
-      "DepMap",
-      "PubMed",
-      "Machine Learning",
-      "Secure Auth"
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "Qdrant",
+      "LangGraph",
+      "MCP",
+      "Ollama (qwen2.5:3b, bge-m3)",
+      "YOLO11s",
+      "EfficientNetV2-S",
+      "ONNX Runtime",
+      "RapidOCR",
+      "LightGBM / RDKit",
+      "MLflow",
+      "DVC",
+      "Prefect",
+      "PySpark",
+      "Docker Compose",
+      "Prometheus / Grafana",
+      "GitHub Actions"
     ],
     "featureIcons": [
-      "fa-database",
-      "fa-code-merge",
-      "fa-fingerprint",
-      "fa-user-shield",
-      "fa-brain"
+      "fa-camera",
+      "fa-code-compare",
+      "fa-comments",
+      "fa-shield-halved",
+      "fa-chart-line"
     ],
     "title": {
-      "en": "Tujya — Drug Synergy Intelligence",
-      "fr": "Tujya — Intelligence de la synergie médicamenteuse",
-      "es": "Tujya — Inteligencia de sinergia farmacológica",
-      "de": "Tujya — Wirkstoff-Synergie-Intelligenz",
-      "ar": "Tujya — ذكاء التآزر الدوائي"
+      "en": "Tujya — Pill Vision & Cited Drug Intelligence",
+      "fr": "Tujya — Vision des comprimés & intelligence médicamenteuse sourcée",
+      "es": "Tujya — Visión de comprimidos e inteligencia farmacológica citada",
+      "de": "Tujya — Tabletten-Vision & belegte Wirkstoff-Intelligenz",
+      "ar": "Tujya — رؤية حاسوبية للأقراص وذكاء دوائي موثَّق"
     },
     "tagline": {
-      "en": "Unifying public cancer drug-combination data to find pairs that work better together",
-      "fr": "Unifier les données publiques de combinaisons anticancéreuses pour trouver les paires plus efficaces ensemble",
-      "es": "Unificar los datos públicos de combinaciones contra el cáncer para encontrar los pares que funcionan mejor juntos",
-      "de": "Öffentliche Krebs-Kombinationsdaten vereinen, um Paare zu finden, die gemeinsam besser wirken",
-      "ar": "توحيد البيانات العامة لتركيبات أدوية السرطان لإيجاد الأزواج الأكثر فعالية معاً"
+      "en": "Scan a pill, check its interactions, ask an assistant that always cites its sources",
+      "fr": "Scanner un comprimé, vérifier ses interactions, interroger un assistant qui cite toujours ses sources",
+      "es": "Escanear un comprimido, comprobar sus interacciones y preguntar a un asistente que siempre cita sus fuentes",
+      "de": "Eine Tablette scannen, ihre Wechselwirkungen prüfen, einen Assistenten fragen, der stets seine Quellen nennt",
+      "ar": "امسح قرصاً دوائياً، وتحقّق من تفاعلاته، واسأل مساعداً يستشهد دائماً بمصادره"
     },
     "overview": {
-      "en": "When two drugs are combined, they can act more strongly together than either does alone — this is drug synergy. In oncology, many public experiments have measured this effect on cancer cell lines, but the results are scattered across several databases (DrugComb, TDC, O'Neil, DepMap…) whose drug and cell-line names don't match. Tujya brings these measurements together into a single, cleaned and fully traceable database, where every data point keeps its source, version and licence. The data is explored through a secure web application with user accounts and an administration space. The next milestone is predicting the synergy of drug pairs that have never been tested, drawing on evidence from the PubMed literature.",
-      "fr": "Associer deux médicaments peut produire un effet plus fort que chacun pris séparément : c'est la synergie. En cancérologie, de nombreuses expériences publiques ont mesuré cet effet sur des lignées de cellules cancéreuses, mais leurs résultats sont dispersés entre plusieurs bases (DrugComb, TDC, O'Neil, DepMap…) dont les noms de médicaments et de lignées ne concordent pas. Tujya rassemble ces mesures dans une base unique, nettoyée et entièrement traçable, où chaque donnée conserve sa source, sa version et sa licence. Ces données sont consultables via une application web sécurisée, avec comptes utilisateurs et espace d'administration. Prochaine étape : prédire la synergie de paires jamais testées en s'appuyant sur la littérature PubMed.",
-      "es": "Combinar dos fármacos puede producir un efecto mayor que el de cada uno por separado: es la sinergia. En oncología, numerosos experimentos públicos han medido este efecto en líneas celulares cancerosas, pero sus resultados están dispersos en varias bases (DrugComb, TDC, O'Neil, DepMap…) cuyos nombres de fármacos y líneas celulares no coinciden. Tujya reúne estas mediciones en una base única, depurada y totalmente trazable, en la que cada dato conserva su fuente, versión y licencia. Los datos se consultan mediante una aplicación web segura, con cuentas de usuario y un espacio de administración. El siguiente paso: predecir la sinergia de pares nunca probados apoyándose en la literatura de PubMed.",
-      "de": "Zwei kombinierte Wirkstoffe können stärker wirken als jeder für sich allein — das nennt man Synergie. In der Onkologie haben zahlreiche öffentliche Experimente diesen Effekt an Krebszelllinien gemessen, doch die Ergebnisse sind über mehrere Datenbanken verstreut (DrugComb, TDC, O'Neil, DepMap…), deren Wirkstoff- und Zelllinien-Bezeichnungen nicht übereinstimmen. Tujya führt diese Messungen in einer einzigen, bereinigten und vollständig nachvollziehbaren Datenbank zusammen, in der jeder Datenpunkt Quelle, Version und Lizenz behält. Abrufbar sind die Daten über eine sichere Webanwendung mit Benutzerkonten und Administrationsbereich. Nächster Schritt: die Synergie nie getesteter Paare auf Grundlage der PubMed-Literatur vorherzusagen.",
-      "ar": "قد يُحدث الجمع بين دواءين تأثيراً أقوى من تأثير كلّ منهما منفرداً: هذا ما يُسمّى بالتآزر. وفي مجال علاج الأورام، قاست تجارب عامة كثيرة هذا التأثير على خطوط من الخلايا السرطانية، لكن نتائجها مبعثرة بين عدة قواعد بيانات (DrugComb وTDC وO'Neil وDepMap…) لا تتطابق فيها أسماء الأدوية وخطوط الخلايا. يجمع Tujya هذه القياسات في قاعدة بيانات واحدة، نظيفة وقابلة للتتبّع بالكامل، يحتفظ فيها كل معطى بمصدره وإصداره وترخيصه. ويمكن الاطلاع على هذه البيانات عبر تطبيق ويب آمن يضم حسابات للمستخدمين وفضاءً للإدارة. أما الخطوة التالية فهي التنبؤ بتآزر أزواج لم تُختبر قط، بالاستناد إلى أدبيات PubMed."
+      "en": "Before producing a new medicine or supplement, a lab has to check how its active ingredients interact, how toxic its molecules are, and whether its pill could be confused with a product already on the market. That information is scattered across interaction databases, official drug labels, the scientific literature and pill image catalogues. Tujya brings it together in one decision-support tool for the R&D and quality teams of manufacturing sites. A photo of a pill is passed through a YOLO11s detector and an EfficientNetV2-S classifier served in ONNX, which return the five closest products among 380 with their confidence; a photo of a box is read by OCR instead. The ingredients found are checked against DDInter 2.0, predicted on twelve Tox21 in vitro assays, and discussed by a LangGraph agent — six tools, also exposed over MCP — that answers from openFDA labels, PubMed abstracts and DDInter with numbered citations. Safety rules live in code: the assistant never gives a dose, never calls a combination safe, and every sentence it keeps is backed by a source. The whole lifecycle is automated, with DVC data, an MLflow model registry, Prefect schedules, drift alerts in Prometheus and Grafana, and Docker Compose and GitHub Actions to ship it.",
+      "fr": "Avant de produire un nouveau médicament ou complément, un laboratoire doit vérifier comment ses principes actifs interagissent, quelle est la toxicité de ses molécules, et si son comprimé risque d'être confondu avec un produit déjà commercialisé. Ces informations sont dispersées entre bases d'interactions, notices officielles, littérature scientifique et catalogues de photos de comprimés. Tujya les réunit dans un outil d'aide à la décision destiné aux équipes R&D et qualité des sites de production. Une photo de comprimé passe par un détecteur YOLO11s puis un classifieur EfficientNetV2-S servis en ONNX, qui renvoient les cinq produits les plus proches parmi 380 avec leur confiance ; une photo de boîte est lue par OCR. Les principes actifs identifiés sont confrontés à DDInter 2.0, prédits sur douze tests in vitro Tox21, et commentés par un agent LangGraph — six outils, également exposés via MCP — qui répond à partir des notices openFDA, des résumés PubMed et de DDInter avec des citations numérotées. Les règles de sûreté sont dans le code : l'assistant ne donne jamais de dose, ne dit jamais qu'une association est sûre, et chaque phrase conservée s'appuie sur une source. Tout le cycle de vie est automatisé : données versionnées avec DVC, registre de modèles MLflow, ordonnancement Prefect, alertes de dérive dans Prometheus et Grafana, livraison par Docker Compose et GitHub Actions.",
+      "es": "Antes de producir un nuevo medicamento o complemento, un laboratorio debe comprobar cómo interactúan sus principios activos, cuán tóxicas son sus moléculas y si su comprimido podría confundirse con un producto ya comercializado. Esa información está dispersa entre bases de interacciones, prospectos oficiales, literatura científica y catálogos de fotos de comprimidos. Tujya la reúne en una herramienta de apoyo a la decisión para los equipos de I+D y calidad de las plantas de fabricación. Una foto de un comprimido pasa por un detector YOLO11s y un clasificador EfficientNetV2-S servidos en ONNX, que devuelven los cinco productos más próximos entre 380 con su confianza; una foto de una caja se lee por OCR. Los principios activos encontrados se contrastan con DDInter 2.0, se predicen en doce ensayos in vitro Tox21 y los comenta un agente LangGraph —seis herramientas, también expuestas por MCP— que responde a partir de prospectos openFDA, resúmenes de PubMed y DDInter con citas numeradas. Las reglas de seguridad están en el código: el asistente nunca da una dosis, nunca dice que una combinación sea segura y cada frase que conserva se apoya en una fuente. Todo el ciclo de vida está automatizado: datos versionados con DVC, registro de modelos en MLflow, planificación con Prefect, alertas de deriva en Prometheus y Grafana, y entrega con Docker Compose y GitHub Actions.",
+      "de": "Bevor ein Labor ein neues Medikament oder Nahrungsergänzungsmittel produziert, muss es prüfen, wie seine Wirkstoffe zusammenwirken, wie toxisch seine Moleküle sind und ob seine Tablette mit einem bereits vermarkteten Produkt verwechselt werden könnte. Diese Informationen liegen verstreut in Interaktionsdatenbanken, amtlichen Beipackzetteln, der Fachliteratur und Bildkatalogen von Tabletten. Tujya führt sie in einem Entscheidungshilfe-Werkzeug für die F&E- und Qualitätsteams von Produktionsstandorten zusammen. Das Foto einer Tablette durchläuft einen YOLO11s-Detektor und einen EfficientNetV2-S-Klassifikator, beide in ONNX bereitgestellt, die die fünf ähnlichsten Produkte aus 380 samt Konfidenz zurückgeben; das Foto einer Schachtel wird stattdessen per OCR gelesen. Die gefundenen Wirkstoffe werden mit DDInter 2.0 abgeglichen, auf zwölf Tox21-In-vitro-Assays vorhergesagt und von einem LangGraph-Agenten kommentiert — sechs Werkzeuge, auch über MCP bereitgestellt —, der aus openFDA-Beipackzetteln, PubMed-Abstracts und DDInter mit nummerierten Zitaten antwortet. Die Sicherheitsregeln stehen im Code: Der Assistent nennt nie eine Dosis, erklärt nie eine Kombination für sicher, und jeder Satz, der bleibt, stützt sich auf eine Quelle. Der gesamte Lebenszyklus ist automatisiert: Daten mit DVC versioniert, Modellregistry in MLflow, Zeitpläne mit Prefect, Drift-Alarme in Prometheus und Grafana, Auslieferung über Docker Compose und GitHub Actions.",
+      "ar": "قبل إنتاج دواء أو مكمّل غذائي جديد، على المختبر أن يتحقق من كيفية تفاعل موادّه الفعّالة، ومن سُمّية جزيئاته، ومما إذا كان قرصه قد يُخلط بمنتج موجود في السوق. وهذه المعلومات مبعثرة بين قواعد بيانات التفاعلات والنشرات الرسمية والأدبيات العلمية وفهارس صور الأقراص. يجمعها Tujya في أداة واحدة لدعم القرار موجَّهة لفرق البحث والتطوير والجودة في مواقع التصنيع. فصورة القرص تمرّ عبر كاشف YOLO11s ثم مصنِّف EfficientNetV2-S يعملان بصيغة ONNX، ليعيدا أقرب خمسة منتجات من أصل 380 مع درجة الثقة؛ أما صورة العلبة فتُقرأ بالتعرّف الضوئي على الحروف. وتُقارَن المواد الفعّالة المكتشفة بقاعدة DDInter 2.0، ويُتنبَّأ بسلوكها في اثني عشر اختباراً مخبرياً من Tox21، ويعلّق عليها وكيل مبني على LangGraph — ست أدوات متاحة أيضاً عبر MCP — يجيب اعتماداً على نشرات openFDA وملخّصات PubMed وDDInter مع استشهادات مرقَّمة. وقواعد السلامة مكتوبة في الشيفرة: فالمساعد لا يذكر جرعة أبداً، ولا يصف تركيبة بأنها آمنة، وكل جملة يُبقيها مستندة إلى مصدر. أما دورة الحياة فمؤتمتة بالكامل: بيانات موثّقة الإصدارات بـDVC، وسجل نماذج في MLflow، وجدولة بـPrefect، وتنبيهات انحراف في Prometheus وGrafana، وتسليم عبر Docker Compose وGitHub Actions."
     },
     "features": {
       "en": [
-        "One cleaned database merging synergy measurements from DrugComb, TDC, O'Neil and DepMap",
-        "Harmonises drug and cell-line names that differ from one source to another",
-        "Full traceability — every data point keeps its source, version and licence",
-        "Secure web application with user accounts and an administration space",
-        "Next step: predicting the synergy of never-tested pairs from PubMed literature"
+        "A pill photo matched against 380 marketed products — YOLO11s detection, then an EfficientNetV2-S top-5 with its confidence",
+        "Interactions between active ingredients and their severity, read from DDInter 2.0, plus toxicity on twelve Tox21 in vitro assays",
+        "A cited RAG assistant over openFDA labels, PubMed and DDInter: a LangGraph agent with six tools, also served over MCP",
+        "Safety enforced in code — never a dose, never “safe”, every sentence checked against its source",
+        "Full MLOps lifecycle: DVC data, MLflow registry, ONNX serving, Prefect flows, drift alerts in Prometheus and Grafana"
       ],
       "fr": [
-        "Base unique et nettoyée réunissant les mesures de synergie de DrugComb, TDC, O'Neil et DepMap",
-        "Harmonisation des noms de médicaments et de lignées cellulaires qui diffèrent d'une source à l'autre",
-        "Traçabilité complète : chaque donnée conserve sa source, sa version et sa licence",
-        "Application web sécurisée avec comptes utilisateurs et espace d'administration",
-        "Prochaine étape : prédire la synergie de paires jamais testées grâce à la littérature PubMed"
+        "Photo de comprimé confrontée à 380 produits commercialisés : détection YOLO11s, puis top-5 EfficientNetV2-S avec sa confiance",
+        "Interactions entre principes actifs et leur gravité issues de DDInter 2.0, et toxicité sur douze tests in vitro Tox21",
+        "Assistant RAG sourcé sur les notices openFDA, PubMed et DDInter : agent LangGraph à six outils, également exposé via MCP",
+        "Sûreté imposée par le code : jamais de dose, jamais « sûr », chaque phrase vérifiée face à sa source",
+        "Cycle MLOps complet : données DVC, registre MLflow, service ONNX, flux Prefect, alertes de dérive dans Prometheus et Grafana"
       ],
       "es": [
-        "Base única y depurada que reúne las mediciones de sinergia de DrugComb, TDC, O'Neil y DepMap",
-        "Armonización de nombres de fármacos y líneas celulares que difieren de una fuente a otra",
-        "Trazabilidad completa: cada dato conserva su fuente, versión y licencia",
-        "Aplicación web segura con cuentas de usuario y espacio de administración",
-        "Próximo paso: predecir la sinergia de pares nunca probados a partir de la literatura de PubMed"
+        "Foto de un comprimido contrastada con 380 productos comercializados: detección YOLO11s y top-5 de EfficientNetV2-S con su confianza",
+        "Interacciones entre principios activos y su gravedad desde DDInter 2.0, y toxicidad en doce ensayos in vitro Tox21",
+        "Asistente RAG con fuentes sobre prospectos openFDA, PubMed y DDInter: agente LangGraph de seis herramientas, también por MCP",
+        "Seguridad impuesta en el código: nunca una dosis, nunca «seguro», cada frase verificada frente a su fuente",
+        "Ciclo MLOps completo: datos con DVC, registro MLflow, servicio ONNX, flujos Prefect, alertas de deriva en Prometheus y Grafana"
       ],
       "de": [
-        "Eine bereinigte Datenbank mit Synergie-Messungen aus DrugComb, TDC, O'Neil und DepMap",
-        "Abgleich von Wirkstoff- und Zelllinien-Namen, die sich von Quelle zu Quelle unterscheiden",
-        "Vollständige Nachvollziehbarkeit: Jeder Datenpunkt behält Quelle, Version und Lizenz",
-        "Sichere Webanwendung mit Benutzerkonten und Administrationsbereich",
-        "Nächster Schritt: Synergie-Vorhersage für nie getestete Paare anhand der PubMed-Literatur"
+        "Tablettenfoto gegen 380 vermarktete Produkte geprüft: YOLO11s-Erkennung, dann EfficientNetV2-S-Top-5 mit Konfidenz",
+        "Wechselwirkungen der Wirkstoffe und ihre Schwere aus DDInter 2.0, dazu Toxizität in zwölf Tox21-In-vitro-Assays",
+        "Belegter RAG-Assistent über openFDA-Beipackzettel, PubMed und DDInter: LangGraph-Agent mit sechs Werkzeugen, auch über MCP",
+        "Sicherheit im Code erzwungen: nie eine Dosis, nie „sicher“, jeder Satz gegen seine Quelle geprüft",
+        "Vollständiger MLOps-Zyklus: DVC-Daten, MLflow-Registry, ONNX-Serving, Prefect-Flows, Drift-Alarme in Prometheus und Grafana"
       ],
       "ar": [
-        "قاعدة بيانات موحّدة ونظيفة تجمع قياسات التآزر من DrugComb وTDC وO'Neil وDepMap",
-        "توحيد أسماء الأدوية وخطوط الخلايا التي تختلف من مصدر إلى آخر",
-        "تتبّع كامل: يحتفظ كل معطى بمصدره وإصداره وترخيصه",
-        "تطبيق ويب آمن بحسابات للمستخدمين وفضاء للإدارة",
-        "الخطوة التالية: التنبؤ بتآزر أزواج لم تُختبر قط اعتماداً على أدبيات PubMed"
+        "صورة قرص تُقارَن بـ380 منتجاً مسوَّقاً: كشف بـYOLO11s ثم أفضل خمسة ترشيحات من EfficientNetV2-S مع درجة الثقة",
+        "تفاعلات المواد الفعّالة ودرجة خطورتها من DDInter 2.0، إضافةً إلى السُّمّية في اثني عشر اختباراً مخبرياً من Tox21",
+        "مساعد RAG موثَّق المصادر على نشرات openFDA وPubMed وDDInter: وكيل LangGraph بست أدوات متاحة أيضاً عبر MCP",
+        "سلامة مفروضة في الشيفرة: لا جرعة أبداً، ولا وصف بأنه «آمن»، وكل جملة يُتحقَّق منها أمام مصدرها",
+        "دورة MLOps كاملة: بيانات بـDVC وسجل MLflow وخدمة ONNX وتدفّقات Prefect وتنبيهات انحراف في Prometheus وGrafana"
       ]
     },
     "year": "2026",
     "org": "TEK-UP",
     "team": "Mohamed Raed Bouhali · Ilef Ben Hassen · Melek Bouabid",
     "accent": "#f472b6",
-    "github": "https://github.com/mohamedraedbouhali/Tujya",
+    "github": "https://github.com/mohamedraedbouhali/Tujiya-version-final-or",
     "highlights": [
       {
-        "num": "9",
+        "num": "380",
         "label": {
-          "en": "Public data sources",
-          "fr": "Sources de données publiques",
-          "es": "Fuentes de datos públicas",
-          "de": "Öffentliche Datenquellen",
-          "ar": "مصادر بيانات عامة"
+          "en": "Pill products recognised",
+          "fr": "Produits de comprimés reconnus",
+          "es": "Productos de comprimidos reconocidos",
+          "de": "Erkannte Tablettenprodukte",
+          "ar": "منتج دوائي يُتعرَّف عليه"
         }
       },
       {
-        "num": "5",
+        "num": "90.9%",
         "label": {
-          "en": "Pipeline stages",
-          "fr": "Étapes du pipeline",
-          "es": "Etapas del pipeline",
-          "de": "Pipeline-Stufen",
-          "ar": "مراحل خط المعالجة"
+          "en": "Top-1 accuracy (98.4% top-5)",
+          "fr": "Exactitude top-1 (98,4 % top-5)",
+          "es": "Exactitud top-1 (98,4 % top-5)",
+          "de": "Top-1-Genauigkeit (98,4 % Top-5)",
+          "ar": "دقة الترشيح الأول (98.4% لأفضل خمسة)"
         }
       },
       {
-        "num": "SHA-256",
+        "num": "95%",
         "label": {
-          "en": "Fingerprint on every raw file",
-          "fr": "Empreinte de chaque fichier brut",
-          "es": "Huella de cada archivo bruto",
-          "de": "Fingerabdruck jeder Rohdatei",
-          "ar": "بصمة لكل ملف خام"
+          "en": "Cited sentences backed by their source",
+          "fr": "Phrases citées appuyées par leur source",
+          "es": "Frases citadas respaldadas por su fuente",
+          "de": "Zitierte Sätze durch ihre Quelle gedeckt",
+          "ar": "جملة موثَّقة مدعومة بمصدرها"
         }
       },
       {
-        "num": "4",
+        "num": "4.9 s",
         "label": {
-          "en": "Models planned (LightGBM → GNN fusion)",
-          "fr": "Modèles prévus (LightGBM → fusion GNN)",
-          "es": "Modelos previstos (LightGBM → fusión GNN)",
-          "de": "Geplante Modelle (LightGBM → GNN-Fusion)",
-          "ar": "نماذج مخطط لها (من LightGBM إلى دمج GNN)"
+          "en": "Median cited answer, local 3B model",
+          "fr": "Réponse sourcée médiane, modèle 3B local",
+          "es": "Respuesta citada mediana, modelo 3B local",
+          "de": "Mediane belegte Antwort, lokales 3B-Modell",
+          "ar": "الزمن الوسيط لإجابة موثَّقة بنموذج محلي 3B"
         }
       }
     ],
     "pipeline": [
       {
-        "icon": "fa-cloud-arrow-down",
+        "icon": "fa-camera",
         "t": {
-          "en": "Fetch",
-          "fr": "Collecter",
-          "es": "Recolectar",
+          "en": "Scan",
+          "fr": "Scanner",
+          "es": "Escanear",
+          "de": "Scannen",
+          "ar": "المسح"
+        },
+        "d": {
+          "en": "A photo or webcam frame goes through YOLO11s, then EfficientNetV2-S names the pill among 380 products; a medicine box is read by RapidOCR instead.",
+          "fr": "Une photo ou une image webcam passe par YOLO11s, puis EfficientNetV2-S nomme le comprimé parmi 380 produits ; une boîte de médicament est lue par RapidOCR.",
+          "es": "Una foto o imagen de webcam pasa por YOLO11s y EfficientNetV2-S nombra el comprimido entre 380 productos; una caja de medicamento la lee RapidOCR.",
+          "de": "Ein Foto oder Webcam-Bild läuft durch YOLO11s, dann benennt EfficientNetV2-S die Tablette unter 380 Produkten; eine Medikamentenschachtel liest RapidOCR.",
+          "ar": "تمرّ الصورة أو لقطة الكاميرا عبر YOLO11s، ثم يسمّي EfficientNetV2-S القرص من بين 380 منتجاً؛ أما علبة الدواء فيقرؤها RapidOCR."
+        }
+      },
+      {
+        "icon": "fa-code-compare",
+        "t": {
+          "en": "Check",
+          "fr": "Vérifier",
+          "es": "Comprobar",
+          "de": "Prüfen",
+          "ar": "التحقّق"
+        },
+        "d": {
+          "en": "The active ingredients found are matched against DDInter 2.0 for known interactions and their severity, and scored on twelve Tox21 assays.",
+          "fr": "Les principes actifs trouvés sont confrontés à DDInter 2.0 pour les interactions connues et leur gravité, et évalués sur douze tests Tox21.",
+          "es": "Los principios activos encontrados se contrastan con DDInter 2.0 para interacciones conocidas y su gravedad, y se puntúan en doce ensayos Tox21.",
+          "de": "Die gefundenen Wirkstoffe werden mit DDInter 2.0 auf bekannte Wechselwirkungen und deren Schwere abgeglichen und auf zwölf Tox21-Assays bewertet.",
+          "ar": "تُقارَن المواد الفعّالة المكتشفة بـDDInter 2.0 لمعرفة التفاعلات المعروفة ودرجة خطورتها، وتُقيَّم على اثني عشر اختباراً من Tox21."
+        }
+      },
+      {
+        "icon": "fa-magnifying-glass",
+        "t": {
+          "en": "Retrieve",
+          "fr": "Rechercher",
+          "es": "Recuperar",
           "de": "Abrufen",
-          "ar": "الجلب"
+          "ar": "الاسترجاع"
         },
         "d": {
-          "en": "Official APIs first, official files second, never HTML scraping — rate-limited, cached and robots.txt-aware.",
-          "fr": "API officielles d'abord, fichiers officiels ensuite, jamais de scraping HTML — débit limité, cache et respect de robots.txt.",
-          "es": "Primero API oficiales, luego archivos oficiales, nunca scraping HTML: con límite de tasa, caché y respeto a robots.txt.",
-          "de": "Zuerst offizielle APIs, dann offizielle Dateien, nie HTML-Scraping — mit Ratenlimit, Cache und robots.txt-Beachtung.",
-          "ar": "واجهات API الرسمية أولاً ثم الملفات الرسمية، دون أي كشط لصفحات HTML — مع تحديد المعدّل والتخزين المؤقت واحترام robots.txt."
+          "en": "Hybrid BM25 + bge-m3 search with query rewriting over openFDA labels, PubMed and DDInter in Qdrant, filtered by ingredient; the five best passages are kept.",
+          "fr": "Recherche hybride BM25 + bge-m3 avec réécriture de requête sur les notices openFDA, PubMed et DDInter dans Qdrant, filtrée par principe actif ; cinq passages retenus.",
+          "es": "Búsqueda híbrida BM25 + bge-m3 con reescritura de consulta sobre prospectos openFDA, PubMed y DDInter en Qdrant, filtrada por principio activo; se quedan cinco pasajes.",
+          "de": "Hybride BM25-+-bge-m3-Suche mit Query-Rewriting über openFDA-Beipackzettel, PubMed und DDInter in Qdrant, nach Wirkstoff gefiltert; fünf Passagen bleiben.",
+          "ar": "بحث هجين بـBM25 وbge-m3 مع إعادة صياغة الاستعلام عبر نشرات openFDA وPubMed وDDInter في Qdrant، مُرشَّحاً بالمادة الفعّالة؛ ويُحتفظ بأفضل خمسة مقاطع."
         }
       },
       {
-        "icon": "fa-atom",
+        "icon": "fa-comments",
         "t": {
-          "en": "Resolve",
-          "fr": "Résoudre",
-          "es": "Resolver",
-          "de": "Auflösen",
-          "ar": "التوحيد"
+          "en": "Answer",
+          "fr": "Répondre",
+          "es": "Responder",
+          "de": "Antworten",
+          "ar": "الإجابة"
         },
         "d": {
-          "en": "PubChem resolves drug names and ChEMBL adds InChIKeys, so the same molecule matches across every source.",
-          "fr": "PubChem résout les noms de médicaments et ChEMBL ajoute les InChIKey, pour qu'une molécule corresponde d'une source à l'autre.",
-          "es": "PubChem resuelve los nombres de fármacos y ChEMBL añade InChIKey, para que una molécula coincida entre fuentes.",
-          "de": "PubChem löst Wirkstoffnamen auf und ChEMBL ergänzt InChIKeys, damit dasselbe Molekül quellenübergreifend übereinstimmt.",
-          "ar": "يوحّد PubChem أسماء الأدوية ويضيف ChEMBL معرّفات InChIKey كي تتطابق الجزيئة نفسها عبر جميع المصادر."
+          "en": "A LangGraph agent with six tools — the same six served over MCP — answers with a local qwen2.5:3b, citing numbered sources.",
+          "fr": "Un agent LangGraph à six outils — les mêmes six exposés via MCP — répond avec un qwen2.5:3b local, en citant des sources numérotées.",
+          "es": "Un agente LangGraph con seis herramientas —las mismas expuestas por MCP— responde con un qwen2.5:3b local, citando fuentes numeradas.",
+          "de": "Ein LangGraph-Agent mit sechs Werkzeugen — dieselben sechs über MCP — antwortet mit einem lokalen qwen2.5:3b und nennt nummerierte Quellen.",
+          "ar": "وكيل LangGraph بست أدوات — هي نفسها المتاحة عبر MCP — يجيب بنموذج qwen2.5:3b محلي، مستشهداً بمصادر مرقَّمة."
         }
       },
       {
-        "icon": "fa-broom",
+        "icon": "fa-shield-halved",
         "t": {
-          "en": "Clean",
-          "fr": "Nettoyer",
-          "es": "Limpiar",
-          "de": "Bereinigen",
-          "ar": "التنظيف"
+          "en": "Guard & watch",
+          "fr": "Protéger & surveiller",
+          "es": "Proteger y vigilar",
+          "de": "Schützen & überwachen",
+          "ar": "الحماية والمراقبة"
         },
         "d": {
-          "en": "SMILES, drugs, cell lines, pairs and scores validated into Parquet tables ready for modelling.",
-          "fr": "SMILES, médicaments, lignées, paires et scores validés dans des tables Parquet prêtes pour la modélisation.",
-          "es": "SMILES, fármacos, líneas celulares, pares y puntuaciones validados en tablas Parquet listas para modelar.",
-          "de": "SMILES, Wirkstoffe, Zelllinien, Paare und Scores validiert in modellierungsfertigen Parquet-Tabellen.",
-          "ar": "التحقق من صيغ SMILES والأدوية وخطوط الخلايا والأزواج والدرجات في جداول Parquet جاهزة للنمذجة."
-        }
-      },
-      {
-        "icon": "fa-book-medical",
-        "t": {
-          "en": "Literature",
-          "fr": "Littérature",
-          "es": "Literatura",
-          "de": "Literatur",
-          "ar": "الأدبيات"
-        },
-        "d": {
-          "en": "PubMed queries built from the drug table, enriched with Europe PMC and PubTator mentions.",
-          "fr": "Requêtes PubMed construites depuis la table des médicaments, enrichies par Europe PMC et PubTator.",
-          "es": "Consultas a PubMed construidas desde la tabla de fármacos, enriquecidas con Europe PMC y PubTator.",
-          "de": "PubMed-Abfragen aus der Wirkstofftabelle, angereichert mit Europe-PMC- und PubTator-Erwähnungen.",
-          "ar": "استعلامات PubMed مبنية من جدول الأدوية ومُثراة بإشارات Europe PMC وPubTator."
-        }
-      },
-      {
-        "icon": "fa-brain",
-        "t": {
-          "en": "Predict · next",
-          "fr": "Prédire · à venir",
-          "es": "Predecir · próximo",
-          "de": "Vorhersagen · geplant",
-          "ar": "التنبؤ · قادم"
-        },
-        "d": {
-          "en": "LightGBM, a DeepSynergy-style MLP, a DeepDDS-style GNN and a literature-fusion model, compared on unseen pairs, drugs and cell lines.",
-          "fr": "LightGBM, MLP type DeepSynergy, GNN type DeepDDS et un modèle de fusion avec la littérature, comparés sur des paires, médicaments et lignées inédits.",
-          "es": "LightGBM, un MLP tipo DeepSynergy, una GNN tipo DeepDDS y un modelo de fusión con literatura, comparados en pares, fármacos y líneas no vistos.",
-          "de": "LightGBM, ein MLP à la DeepSynergy, ein GNN à la DeepDDS und ein Literatur-Fusionsmodell, verglichen auf ungesehenen Paaren, Wirkstoffen und Zelllinien.",
-          "ar": "LightGBM وMLP على غرار DeepSynergy وGNN على غرار DeepDDS ونموذج دمج مع الأدبيات، تُقارن على أزواج وأدوية وخطوط خلايا جديدة."
+          "en": "A safety node strips doses and “safe” claims and checks every citation, while Prometheus, Grafana and Prefect watch latency, confidence and data drift.",
+          "fr": "Un nœud de sûreté retire les doses et les mentions « sûr » et vérifie chaque citation, tandis que Prometheus, Grafana et Prefect surveillent latence, confiance et dérive des données.",
+          "es": "Un nodo de seguridad elimina dosis y afirmaciones de «seguro» y verifica cada cita, mientras Prometheus, Grafana y Prefect vigilan latencia, confianza y deriva de datos.",
+          "de": "Ein Sicherheitsknoten entfernt Dosen und „sicher“-Aussagen und prüft jede Quellenangabe, während Prometheus, Grafana und Prefect Latenz, Konfidenz und Daten-Drift überwachen.",
+          "ar": "تحذف عقدة السلامة الجرعات وعبارات «آمن» وتتحقق من كل استشهاد، بينما تراقب Prometheus وGrafana وPrefect زمن الاستجابة والثقة وانحراف البيانات."
         }
       }
     ]
@@ -897,7 +910,8 @@ window.PROJECTS = {
         }
       }
     ],
-    "status": "done"
+    "status": "done",
+    "year": "2026"
   },
   "vigorterra": {
     "category": "ai",
@@ -1010,7 +1024,7 @@ window.PROJECTS = {
     },
     "accent": "#4ade80",
     "github": "https://github.com/mohamedraedbouhali/VigorTerra",
-    "demo": "https://vigor-terra-mu.vercel.app/login",
+    "demo": "https://vigor-terra-mu.vercel.app",
     "pipeline": [
       {
         "icon": "fa-cloud-sun-rain",
@@ -1081,17 +1095,20 @@ window.PROJECTS = {
         }
       }
     ],
-    "status": "done"
+    "status": "done",
+    "year": "2026"
   },
   "laourine": {
     "category": "web",
     "image": "assets/img/laourine.webp",
     "featured": false,
     "stack": [
-      "Python",
-      "Django",
-      "PostgreSQL",
-      "React"
+      "PHP",
+      "Symfony",
+      "Doctrine ORM",
+      "Twig",
+      "MariaDB",
+      "HTML / CSS / JS"
     ],
     "featureIcons": [
       "fa-truck-fast",
@@ -1113,53 +1130,61 @@ window.PROJECTS = {
       "ar": "لوجستيات رقمية لتتبع الشحنات وعمليات التسليم"
     },
     "overview": {
-      "en": "Laourine Logistique is a digital platform that brings shipment tracking, operations coordination, and delivery workflow management into one place. It gives logistics teams real-time visibility over the full delivery lifecycle, streamlining how orders move from dispatch to arrival.",
-      "fr": "Laourine Logistique est une plateforme digitale qui réunit le suivi des expéditions, la coordination des opérations et la gestion des flux de livraison en un seul endroit. Elle offre aux équipes logistiques une visibilité en temps réel sur tout le cycle de livraison, du départ à l'arrivée.",
-      "es": "Laourine Logistique es una plataforma digital que reúne el seguimiento de envíos, la coordinación de operaciones y la gestión del flujo de entregas en un solo lugar. Ofrece a los equipos de logística visibilidad en tiempo real sobre todo el ciclo de entrega, desde el despacho hasta la llegada.",
-      "de": "Laourine Logistique ist eine digitale Plattform, die Sendungsverfolgung, operative Koordination und die Verwaltung von Lieferabläufen an einem Ort vereint. Sie gibt Logistikteams Echtzeit-Einblick in den gesamten Lieferzyklus – vom Versand bis zur Ankunft.",
-      "ar": "Laourine Logistique منصة رقمية تجمع تتبع الشحنات وتنسيق العمليات وإدارة سير عمليات التسليم في مكان واحد. توفّر لفِرق اللوجستيات رؤية لحظية على دورة التسليم الكاملة، من الإرسال حتى الوصول."
+      "en": "Laourine Logistique is a transport and logistics agency operating across Tunisia. This platform is its digital front: a Symfony application where missions, clients and journeys are created, followed and kept in one place instead of being spread over phone calls and spreadsheets. Doctrine entities model the business — mission, client, journey — Twig templates render the screens, and everything is stored in MariaDB. Teams and clients can follow the state of a delivery as it moves, and the agency plans and coordinates its flows from a single, centralised view.",
+      "fr": "Laourine Logistique est une agence de transport et de services logistiques opérant dans toute la Tunisie. Cette plateforme en est la vitrine numérique : une application Symfony où les missions, les clients et les trajets sont créés, suivis et réunis au même endroit plutôt que dispersés entre appels et tableurs. Des entités Doctrine modélisent le métier — mission, client, trajet —, des gabarits Twig rendent les écrans, et tout est stocké dans MariaDB. Les équipes et les clients suivent l'état d'une livraison au fil de son avancement, et l'agence planifie et coordonne ses flux depuis une vue centralisée.",
+      "es": "Laourine Logistique es una agencia de transporte y servicios logísticos que opera en toda Túnez. Esta plataforma es su escaparate digital: una aplicación Symfony donde las misiones, los clientes y los trayectos se crean, se siguen y se reúnen en un solo lugar en vez de dispersarse entre llamadas y hojas de cálculo. Entidades Doctrine modelan el negocio —misión, cliente, trayecto—, plantillas Twig dibujan las pantallas y todo se guarda en MariaDB. Equipos y clientes siguen el estado de una entrega a medida que avanza, y la agencia planifica y coordina sus flujos desde una vista centralizada.",
+      "de": "Laourine Logistique ist eine Transport- und Logistikagentur, die in ganz Tunesien tätig ist. Diese Plattform ist ihr digitales Gesicht: eine Symfony-Anwendung, in der Aufträge, Kunden und Fahrten angelegt, verfolgt und an einem Ort gebündelt werden, statt sich über Telefonate und Tabellen zu verteilen. Doctrine-Entitäten bilden das Geschäft ab — Auftrag, Kunde, Fahrt —, Twig-Templates rendern die Masken, und alles liegt in MariaDB. Teams und Kunden verfolgen den Stand einer Lieferung, während sie unterwegs ist, und die Agentur plant und koordiniert ihre Abläufe aus einer zentralen Ansicht.",
+      "ar": "‏Laourine Logistique وكالة نقل وخدمات لوجستية تعمل في أنحاء تونس. وهذه المنصة واجهتها الرقمية: تطبيق Symfony تُنشأ فيه المهام والعملاء والرحلات وتُتابَع وتُجمع في مكان واحد بدل تشتّتها بين المكالمات وجداول البيانات. وتمثّل كياناتُ Doctrine نشاطَ الوكالة — المهمة والعميل والرحلة — وتعرض قوالب Twig الشاشات، ويُخزَّن كل شيء في MariaDB. وتتابع الفرق والعملاء حالة التسليم أثناء تقدّمه، وتخطّط الوكالة لتدفّقاتها وتنسّقها من عرض مركزي واحد."
     },
     "features": {
       "en": [
-        "Real-time shipment tracking across the full delivery lifecycle",
-        "Operations coordination with streamlined delivery workflows",
-        "Centralized dashboard for orders, drivers and status"
+        "Missions, clients and journeys modelled as Doctrine entities and managed in one place",
+        "Follow the state of a transport mission through its whole lifecycle",
+        "Centralised view for planning and coordinating deliveries across the country",
+        "Symfony and Twig application on MariaDB, with Doctrine migrations for the schema"
       ],
       "fr": [
-        "Suivi des expéditions en temps réel sur tout le cycle de livraison",
-        "Coordination des opérations avec des flux de livraison optimisés",
-        "Tableau de bord centralisé pour les commandes, les livreurs et les statuts"
+        "Missions, clients et trajets modélisés en entités Doctrine et gérés au même endroit",
+        "Suivi de l'état d'une mission de transport tout au long de son cycle de vie",
+        "Vue centralisée pour planifier et coordonner les livraisons dans tout le pays",
+        "Application Symfony et Twig sur MariaDB, avec migrations Doctrine pour le schéma"
       ],
       "es": [
-        "Seguimiento de envíos en tiempo real durante todo el ciclo de entrega",
-        "Coordinación de operaciones con flujos de entrega optimizados",
-        "Panel centralizado para pedidos, repartidores y estados"
+        "Misiones, clientes y trayectos modelados como entidades Doctrine y gestionados en un solo lugar",
+        "Seguimiento del estado de una misión de transporte durante todo su ciclo de vida",
+        "Vista centralizada para planificar y coordinar las entregas en todo el país",
+        "Aplicación Symfony y Twig sobre MariaDB, con migraciones Doctrine para el esquema"
       ],
       "de": [
-        "Echtzeit-Sendungsverfolgung über den gesamten Lieferzyklus",
-        "Operative Koordination mit optimierten Lieferabläufen",
-        "Zentrales Dashboard für Bestellungen, Fahrer und Status"
+        "Aufträge, Kunden und Fahrten als Doctrine-Entitäten modelliert und an einem Ort verwaltet",
+        "Den Stand eines Transportauftrags über seinen gesamten Lebenszyklus verfolgen",
+        "Zentrale Ansicht zur Planung und Koordination der Lieferungen im ganzen Land",
+        "Symfony-und-Twig-Anwendung auf MariaDB, mit Doctrine-Migrationen für das Schema"
       ],
       "ar": [
-        "تتبع الشحنات لحظياً على مدار دورة التسليم الكاملة",
-        "تنسيق العمليات مع سير عمل تسليم مُحسَّن",
-        "لوحة تحكم مركزية للطلبات والسائقين والحالات"
+        "المهام والعملاء والرحلات ممثَّلة ككيانات Doctrine وتُدار في مكان واحد",
+        "متابعة حالة مهمة النقل على امتداد دورة حياتها",
+        "عرض مركزي لتخطيط عمليات التسليم وتنسيقها في أنحاء البلاد",
+        "تطبيق Symfony وTwig فوق MariaDB مع ترحيلات Doctrine لبنية قاعدة البيانات"
       ]
     },
     "accent": "#fb923c",
     "github": "https://github.com/mohamedraedbouhali/Lourine-Logistics",
     "demo": "https://lourine-logistics.vercel.app",
-    "status": "done"
+    "status": "done",
+    "year": "2026"
   },
   "progress": {
     "category": "web",
     "image": "assets/img/progress.webp",
     "featured": false,
     "stack": [
-      "Python",
-      "Django",
-      "React",
-      "JavaScript"
+      "PHP",
+      "Symfony",
+      "Doctrine ORM",
+      "Twig",
+      "MariaDB",
+      "HTML / CSS / JS"
     ],
     "featureIcons": [
       "fa-bullseye",
@@ -1175,37 +1200,47 @@ window.PROJECTS = {
       "ar": "إدارة أعمال لتتبع الفرص وسير العمل"
     },
     "overview": {
-      "en": "Progress Opportunities is a business management platform built around opportunity tracking, structured workflows, and clear operational visibility. It centralizes user management and day-to-day operations so teams can follow every opportunity and act on it with confidence.",
-      "fr": "Progress Opportunities est une plateforme de gestion d'entreprise conçue autour du suivi des opportunités, de workflows structurés et d'une visibilité opérationnelle claire. Elle centralise la gestion des utilisateurs et les opérations quotidiennes pour suivre chaque opportunité et agir en toute confiance.",
-      "es": "Progress Opportunities es una plataforma de gestión empresarial construida en torno al seguimiento de oportunidades, flujos de trabajo estructurados y una visibilidad operativa clara. Centraliza la gestión de usuarios y las operaciones diarias para que los equipos sigan cada oportunidad y actúen con confianza.",
-      "de": "Progress Opportunities ist eine Business-Management-Plattform rund um Opportunity-Tracking, strukturierte Workflows und klare operative Transparenz. Sie bündelt Benutzerverwaltung und Tagesgeschäft, damit Teams jede Chance verfolgen und sicher handeln können.",
-      "ar": "Progress Opportunities منصة لإدارة الأعمال مبنية حول تتبع الفرص وسير العمل المنظّم ووضوح العمليات. تجمع إدارة المستخدمين والعمليات اليومية في مكان واحد لتتمكّن الفِرق من متابعة كل فرصة والتصرّف بثقة."
+      "en": "The Opportunity Management Platform was built for web-development companies to move a project opportunity through a governed approval pipeline instead of scattered e-mails. It connects four roles: an HR manager browses the available opportunities, fills in a structured proposal form and submits it; the admin approves or denies it, and the HR manager is notified either way; once approved, the admin forwards the proposal to the technical and financial teams, which each return their own approval or denial. Throughout, the admin keeps full visibility over every action, response and status change. It is a Symfony application — Doctrine entities for users, opportunities, forms and decisions, Twig templates for each role's screens — on a MariaDB database.",
+      "fr": "La plateforme de gestion des opportunités a été conçue pour les sociétés de développement web, afin de faire passer une opportunité de projet par un circuit d'approbation gouverné plutôt que par des e-mails dispersés. Elle relie quatre rôles : un responsable RH parcourt les opportunités disponibles, remplit un formulaire de proposition structuré et le soumet ; l'administrateur l'approuve ou la refuse, et le responsable RH est notifié dans les deux cas ; une fois approuvée, l'administrateur transmet la proposition aux équipes technique et financière, qui rendent chacune leur avis. Tout au long du parcours, l'administrateur garde une visibilité complète sur chaque action, réponse et changement de statut. C'est une application Symfony — entités Doctrine pour les utilisateurs, opportunités, formulaires et décisions, gabarits Twig pour les écrans de chaque rôle — sur une base MariaDB.",
+      "es": "La plataforma de gestión de oportunidades se creó para empresas de desarrollo web, para que una oportunidad de proyecto recorra un circuito de aprobación gobernado en lugar de correos dispersos. Conecta cuatro roles: un responsable de RR. HH. explora las oportunidades disponibles, rellena un formulario de propuesta estructurado y lo envía; el administrador lo aprueba o lo deniega, y el responsable recibe aviso en ambos casos; una vez aprobado, el administrador reenvía la propuesta a los equipos técnico y financiero, que responden cada uno con su decisión. Durante todo el proceso, el administrador mantiene visibilidad total sobre cada acción, respuesta y cambio de estado. Es una aplicación Symfony —entidades Doctrine para usuarios, oportunidades, formularios y decisiones, plantillas Twig para las pantallas de cada rol— sobre una base MariaDB.",
+      "de": "Die Opportunity-Management-Plattform entstand für Webentwicklungsfirmen, damit eine Projektchance einen geregelten Freigabeweg durchläuft statt verstreuter E-Mails. Sie verbindet vier Rollen: Eine HR-Verantwortliche sichtet die verfügbaren Chancen, füllt ein strukturiertes Vorschlagsformular aus und reicht es ein; der Admin genehmigt oder lehnt ab, und die HR-Seite wird in beiden Fällen benachrichtigt; nach Freigabe leitet der Admin den Vorschlag an Technik- und Finanzteam weiter, die jeweils eigenständig zustimmen oder ablehnen. Durchgehend behält der Admin volle Sicht auf jede Aktion, Antwort und Statusänderung. Es ist eine Symfony-Anwendung — Doctrine-Entitäten für Benutzer, Chancen, Formulare und Entscheidungen, Twig-Templates für die Masken jeder Rolle — auf einer MariaDB-Datenbank.",
+      "ar": "أُنشئت منصة إدارة الفرص لشركات تطوير الويب كي تمرّ فرصة المشروع عبر مسار موافقات منظَّم بدل رسائل بريد متناثرة. وهي تربط أربعة أدوار: يتصفّح مسؤول الموارد البشرية الفرص المتاحة، ويملأ استمارة اقتراح منظَّمة ويقدّمها؛ ثم يوافق المشرف أو يرفض، ويُخطَر المسؤول في الحالتين؛ وبعد الموافقة يحيل المشرف الاقتراح إلى الفريقين التقني والمالي، ويردّ كلٌّ منهما بموافقته أو رفضه. وطوال المسار يحتفظ المشرف برؤية كاملة لكل إجراء وردّ وتغيّر في الحالة. وهي تطبيق Symfony — كيانات Doctrine للمستخدمين والفرص والاستمارات والقرارات، وقوالب Twig لشاشات كل دور — فوق قاعدة بيانات MariaDB."
     },
     "features": {
       "en": [
-        "Opportunity tracking with structured, repeatable workflows",
-        "User management with role-based operational visibility",
-        "Dashboards that surface business performance at a glance"
+        "Role-based access for four actors: HR, admin, technical team and financial team",
+        "Structured proposal form, submitted by HR and routed through the pipeline",
+        "Multi-stage approval with status tracking and a notification at each decision",
+        "Central admin dashboard with full visibility over every action and response",
+        "Symfony and Doctrine on MariaDB, with Twig screens per role"
       ],
       "fr": [
-        "Suivi des opportunités avec des workflows structurés et reproductibles",
-        "Gestion des utilisateurs avec une visibilité opérationnelle par rôle",
-        "Des tableaux de bord qui révèlent la performance en un coup d'œil"
+        "Accès par rôle pour quatre acteurs : RH, administrateur, équipe technique et équipe financière",
+        "Formulaire de proposition structuré, soumis par les RH et acheminé dans le circuit",
+        "Approbation en plusieurs étapes avec suivi de statut et notification à chaque décision",
+        "Tableau de bord administrateur avec visibilité complète sur chaque action et réponse",
+        "Symfony et Doctrine sur MariaDB, avec des écrans Twig par rôle"
       ],
       "es": [
-        "Seguimiento de oportunidades con flujos estructurados y repetibles",
-        "Gestión de usuarios con visibilidad operativa basada en roles",
-        "Paneles que muestran el rendimiento del negocio de un vistazo"
+        "Acceso por rol para cuatro actores: RR. HH., administrador, equipo técnico y equipo financiero",
+        "Formulario de propuesta estructurado, enviado por RR. HH. y encaminado por el circuito",
+        "Aprobación en varias etapas con seguimiento de estado y notificación en cada decisión",
+        "Panel de administración con visibilidad total sobre cada acción y respuesta",
+        "Symfony y Doctrine sobre MariaDB, con pantallas Twig por rol"
       ],
       "de": [
-        "Opportunity-Tracking mit strukturierten, wiederholbaren Workflows",
-        "Benutzerverwaltung mit rollenbasierter operativer Transparenz",
-        "Dashboards, die die Geschäftsleistung auf einen Blick zeigen"
+        "Rollenbasierter Zugriff für vier Akteure: HR, Admin, Technikteam und Finanzteam",
+        "Strukturiertes Vorschlagsformular, von HR eingereicht und durch den Freigabeweg geleitet",
+        "Mehrstufige Freigabe mit Statusverfolgung und Benachrichtigung bei jeder Entscheidung",
+        "Zentrales Admin-Dashboard mit voller Sicht auf jede Aktion und Antwort",
+        "Symfony und Doctrine auf MariaDB, mit Twig-Masken je Rolle"
       ],
       "ar": [
-        "تتبع الفرص عبر سير عمل منظّم وقابل للتكرار",
-        "إدارة المستخدمين مع وضوح تشغيلي حسب الدور",
-        "لوحات تحكم تُظهر أداء العمل بلمحة واحدة"
+        "وصول بحسب الدور لأربعة أطراف: الموارد البشرية والمشرف والفريق التقني والفريق المالي",
+        "استمارة اقتراح منظَّمة تقدّمها الموارد البشرية وتسير في مسار الموافقات",
+        "موافقة متعددة المراحل مع تتبّع الحالة وإشعار عند كل قرار",
+        "لوحة إدارة مركزية برؤية كاملة لكل إجراء وردّ",
+        "‏Symfony وDoctrine فوق MariaDB مع شاشات Twig لكل دور"
       ]
     },
     "year": "2025",
@@ -1430,7 +1465,7 @@ window.PROJECTS = {
     "featureIcons": [
       "fa-map-location-dot",
       "fa-filter",
-      "fa-mobile-screen"
+      "fa-calendar-check"
     ],
     "title": "TUNISCO",
     "tagline": {
@@ -1441,37 +1476,47 @@ window.PROJECTS = {
       "ar": "اكتشف المؤسسات التونسية مع تصفية متقدمة"
     },
     "overview": {
-      "en": "TUNISCO is a comprehensive tourism platform for discovering establishments across Tunisia. With advanced filtering and a clean, responsive interface, it helps travelers find exactly the right place — restaurants, hotels, and attractions — in just a few clicks.",
-      "fr": "TUNISCO est une plateforme touristique complète pour découvrir les établissements à travers la Tunisie. Grâce à un filtrage avancé et à une interface épurée et responsive, elle aide les voyageurs à trouver le bon endroit — restaurants, hôtels et attractions — en quelques clics.",
-      "es": "TUNISCO es una plataforma turística integral para descubrir establecimientos por toda Túnez. Con filtrado avanzado y una interfaz limpia y responsive, ayuda a los viajeros a encontrar el lugar ideal —restaurantes, hoteles y atracciones— en unos pocos clics.",
-      "de": "TUNISCO ist eine umfassende Tourismusplattform zur Entdeckung von Einrichtungen in ganz Tunesien. Mit erweiterten Filtern und einer klaren, responsiven Oberfläche hilft sie Reisenden, in wenigen Klicks genau den richtigen Ort zu finden – Restaurants, Hotels und Attraktionen.",
-      "ar": "TUNISCO منصة سياحية متكاملة لاكتشاف المؤسسات في مختلف أنحاء تونس. بفضل التصفية المتقدمة والواجهة الأنيقة والمتجاوبة، تساعد المسافرين على العثور على المكان المناسب — مطاعم وفنادق ومعالم — بنقرات قليلة."
+      "en": "Tunisco is a full-stack travel companion for Tunisia, built to fix the fragmentation of local travel information: many Tunisian restaurants and boutique hotels (dars) have no central, usable booking presence. The site opens on city hubs — Tunis, Sousse, Djerba, Tozeur and Bizerte — each with its own heritage notes and local listings, then lets travellers filter a directory by cuisine or star rating and reserve on the spot. The reservation engine is written in PHP: before a booking is accepted it checks live availability in MySQL, so a place cannot be overbooked. Pages update asynchronously through the JavaScript Fetch API, the layout is a responsive grid for travellers on the move, and the back end hashes passwords and uses prepared statements against SQL injection.",
+      "fr": "Tunisco est un compagnon de voyage full-stack pour la Tunisie, conçu pour corriger l'éparpillement de l'information touristique locale : beaucoup de restaurants tunisiens et de dars d'hôtes n'ont aucune présence de réservation centralisée et utilisable. Le site s'ouvre sur des pôles par ville — Tunis, Sousse, Djerba, Tozeur et Bizerte —, chacun avec ses repères patrimoniaux et ses adresses, puis laisse filtrer un annuaire par cuisine ou par nombre d'étoiles et réserver dans la foulée. Le moteur de réservation est écrit en PHP : avant d'accepter, il vérifie la disponibilité en temps réel dans MySQL, de sorte qu'un établissement ne peut pas être surréservé. Les pages se mettent à jour de façon asynchrone via l'API Fetch, la grille est responsive pour les voyageurs en déplacement, et le back-end hache les mots de passe et utilise des requêtes préparées contre l'injection SQL.",
+      "es": "Tunisco es un compañero de viaje full-stack para Túnez, creado para corregir la dispersión de la información turística local: muchos restaurantes tunecinos y dars con encanto no tienen una presencia de reservas centralizada y usable. El sitio abre con hubs por ciudad —Túnez, Susa, Yerba, Tozeur y Bizerta—, cada uno con sus apuntes patrimoniales y sus direcciones, y después permite filtrar un directorio por cocina o por estrellas y reservar al momento. El motor de reservas está escrito en PHP: antes de aceptar, comprueba la disponibilidad en tiempo real en MySQL, de modo que un establecimiento no pueda sobrerreservarse. Las páginas se actualizan de forma asíncrona con la API Fetch, la rejilla es responsive para viajeros en movimiento, y el backend cifra las contraseñas y usa sentencias preparadas contra la inyección SQL.",
+      "de": "Tunisco ist ein Full-Stack-Reisebegleiter für Tunesien, gebaut gegen die Zersplitterung lokaler Reiseinformationen: Viele tunesische Restaurants und kleine Dar-Hotels haben keine zentrale, brauchbare Buchungspräsenz. Die Seite startet mit Stadt-Hubs — Tunis, Sousse, Djerba, Tozeur und Bizerte —, jeder mit eigenen Hinweisen zum Erbe und lokalen Adressen, und lässt Reisende dann ein Verzeichnis nach Küche oder Sternen filtern und direkt reservieren. Die Buchungslogik ist in PHP geschrieben: Vor der Annahme prüft sie die Verfügbarkeit live in MySQL, damit ein Haus nicht überbucht wird. Seiten aktualisieren sich asynchron über die Fetch-API, das Raster ist responsiv für Reisende unterwegs, und das Backend hasht Passwörter und nutzt Prepared Statements gegen SQL-Injection.",
+      "ar": "‏Tunisco رفيق سفر متكامل لتونس، صُمِّم لمعالجة تشتّت معلومات السياحة المحلية: فكثير من المطاعم التونسية ودُور الضيافة لا حضور مركزي عملي لها للحجز. يبدأ الموقع بمحاور لكل مدينة — تونس وسوسة وجربة وتوزر وبنزرت — لكلٍّ منها لمحاتها التراثية وعناوينها، ثم يتيح للمسافر تصفية الدليل حسب نوع المطبخ أو عدد النجوم والحجز مباشرةً. ومحرّك الحجز مكتوب بـPHP: فهو يتحقق من التوافر لحظياً في MySQL قبل القبول، كي لا يُحجز مكان أكثر من طاقته. وتتحدّث الصفحات لا تزامنياً عبر واجهة Fetch، والتصميم شبكي متجاوب للمسافرين أثناء التنقل، وتُجزَّأ كلمات المرور في الواجهة الخلفية مع استعمال الاستعلامات المُعدّة مسبقاً ضد حقن SQL."
     },
     "features": {
       "en": [
-        "Browse and discover establishments across Tunisia",
-        "Advanced filtering to find the right place fast",
-        "Clean, responsive interface for travelers"
+        "City hubs for Tunis, Sousse, Djerba, Tozeur and Bizerte, each with its own heritage notes",
+        "Directory of restaurants and hotels filtered by cuisine or star rating",
+        "PHP booking engine that checks live availability in MySQL, so nothing is overbooked",
+        "Asynchronous page updates through the JavaScript Fetch API, on a responsive grid",
+        "Hashed passwords and prepared statements against SQL injection"
       ],
       "fr": [
-        "Parcourez et découvrez les établissements à travers la Tunisie",
-        "Filtrage avancé pour trouver le bon endroit rapidement",
-        "Interface épurée et responsive pour les voyageurs"
+        "Pôles par ville — Tunis, Sousse, Djerba, Tozeur et Bizerte — chacun avec ses repères patrimoniaux",
+        "Annuaire de restaurants et d'hôtels filtrable par cuisine ou par nombre d'étoiles",
+        "Moteur de réservation PHP qui vérifie la disponibilité en direct dans MySQL, sans surréservation",
+        "Mises à jour de page asynchrones via l'API Fetch, sur une grille responsive",
+        "Mots de passe hachés et requêtes préparées contre l'injection SQL"
       ],
       "es": [
-        "Explora y descubre establecimientos por toda Túnez",
-        "Filtrado avanzado para encontrar el lugar ideal rápidamente",
-        "Interfaz limpia y responsive para viajeros"
+        "Hubs por ciudad —Túnez, Susa, Yerba, Tozeur y Bizerta— cada uno con sus apuntes patrimoniales",
+        "Directorio de restaurantes y hoteles filtrable por cocina o por estrellas",
+        "Motor de reservas en PHP que comprueba la disponibilidad en vivo en MySQL, sin sobrerreservas",
+        "Actualizaciones de página asíncronas con la API Fetch, sobre una rejilla responsive",
+        "Contraseñas cifradas y sentencias preparadas contra la inyección SQL"
       ],
       "de": [
-        "Einrichtungen in ganz Tunesien durchsuchen und entdecken",
-        "Erweiterte Filter, um schnell den richtigen Ort zu finden",
-        "Klare, responsive Oberfläche für Reisende"
+        "Stadt-Hubs für Tunis, Sousse, Djerba, Tozeur und Bizerte, je mit eigenen Hinweisen zum Erbe",
+        "Verzeichnis von Restaurants und Hotels, filterbar nach Küche oder Sternen",
+        "PHP-Buchungslogik, die die Verfügbarkeit live in MySQL prüft — keine Überbuchung",
+        "Asynchrone Seitenaktualisierung über die Fetch-API, auf responsivem Raster",
+        "Gehashte Passwörter und Prepared Statements gegen SQL-Injection"
       ],
       "ar": [
-        "تصفّح واكتشف المؤسسات في مختلف أنحاء تونس",
-        "تصفية متقدمة للعثور على المكان المناسب بسرعة",
-        "واجهة أنيقة ومتجاوبة للمسافرين"
+        "محاور لكل مدينة — تونس وسوسة وجربة وتوزر وبنزرت — لكلٍّ منها لمحاتها التراثية",
+        "دليل مطاعم وفنادق يمكن تصفيته حسب نوع المطبخ أو عدد النجوم",
+        "محرّك حجز بـPHP يتحقق من التوافر لحظياً في MySQL فلا يحدث حجز زائد",
+        "تحديث لا تزامني للصفحات عبر واجهة Fetch، على شبكة تصميم متجاوبة",
+        "كلمات مرور مجزَّأة واستعلامات مُعدّة مسبقاً ضد حقن SQL"
       ]
     },
     "accent": "#f87171",
@@ -1498,7 +1543,8 @@ window.PROJECTS = {
         }
       }
     ],
-    "status": "done"
+    "status": "done",
+    "year": "2026"
   },
   "mars": {
     "category": "ai",
@@ -1506,13 +1552,19 @@ window.PROJECTS = {
     "featured": false,
     "stack": [
       "Python",
-      "NLP",
-      "AI"
+      "Streamlit",
+      "Groq API",
+      "Llama 3 70B / 8B",
+      "Mixtral 8x7B",
+      "Google Gemini",
+      "SpeechRecognition",
+      "pydub",
+      "Pandas"
     ],
     "featureIcons": [
       "fa-comments",
-      "fa-lightbulb",
-      "fa-gears"
+      "fa-microphone",
+      "fa-sliders"
     ],
     "title": {
       "en": "Mars Chatbot",
@@ -1522,109 +1574,285 @@ window.PROJECTS = {
       "ar": "روبوت Mars للمحادثة"
     },
     "tagline": {
-      "en": "A conversational AI assistant with natural language understanding",
-      "fr": "Un assistant IA conversationnel doté de compréhension du langage naturel",
-      "es": "Un asistente de IA conversacional con comprensión del lenguaje natural",
-      "de": "Ein KI-Chat-Assistent mit Verständnis natürlicher Sprache",
-      "ar": "مساعد محادثة ذكي بفهم للّغة الطبيعية"
+      "en": "A Streamlit chat assistant with switchable models and voice input",
+      "fr": "Un assistant de chat Streamlit à modèles interchangeables et entrée vocale",
+      "es": "Un asistente de chat en Streamlit con modelos intercambiables y entrada por voz",
+      "de": "Ein Streamlit-Chatassistent mit wechselbaren Modellen und Spracheingabe",
+      "ar": "مساعد محادثة بـStreamlit بنماذج قابلة للتبديل وإدخال صوتي"
     },
     "overview": {
-      "en": "Mars is an intelligent conversational assistant built on natural language processing. It understands user intent, keeps track of context, and responds naturally — delivering a smooth, human-like chat experience through an extensible NLP pipeline.",
-      "fr": "Mars est un assistant conversationnel intelligent basé sur le traitement du langage naturel. Il comprend l'intention de l'utilisateur, garde le fil du contexte et répond naturellement — offrant une expérience de chat fluide et proche de l'humain grâce à un pipeline NLP extensible.",
-      "es": "Mars es un asistente conversacional inteligente basado en el procesamiento de lenguaje natural. Comprende la intención del usuario, mantiene el contexto y responde con naturalidad, ofreciendo una experiencia de chat fluida y cercana mediante un pipeline de NLP extensible.",
-      "de": "Mars ist ein intelligenter Konversationsassistent auf Basis von Natural Language Processing. Er versteht die Absicht der Nutzer, behält den Kontext im Blick und antwortet natürlich – für ein flüssiges, menschenähnliches Chat-Erlebnis über eine erweiterbare NLP-Pipeline.",
-      "ar": "Mars مساعد محادثة ذكي مبني على معالجة اللغة الطبيعية. يفهم نية المستخدم ويحافظ على سياق الحديث ويردّ بشكل طبيعي — ليقدّم تجربة محادثة سلِسة وقريبة من الإنسان عبر خط معالجة لغوية قابل للتوسيع."
+      "en": "Mars is a chat assistant built as a Streamlit application. The conversation runs against hosted language models: one version calls the Groq API, where Llama 3 70B, Llama 3 8B and Mixtral 8x7B can be swapped from the sidebar, and a second answers with Google Gemini. A question does not have to be typed — the microphone recorder captures audio, pydub converts it and speech recognition turns it into the prompt. The sidebar also carries the sampling temperature and running statistics of the conversation, and the whole interface is themed with custom CSS over an animated background.",
+      "fr": "Mars est un assistant de conversation construit comme une application Streamlit. L'échange s'appuie sur des modèles de langage hébergés : une version appelle l'API Groq, où Llama 3 70B, Llama 3 8B et Mixtral 8x7B se changent depuis la barre latérale, et une seconde répond avec Google Gemini. La question n'a pas à être tapée : l'enregistreur capte l'audio, pydub le convertit et la reconnaissance vocale en fait l'invite. La barre latérale porte aussi la température d'échantillonnage et des statistiques de la conversation, et toute l'interface est habillée en CSS sur un fond animé.",
+      "es": "Mars es un asistente de conversación construido como una aplicación Streamlit. El intercambio se apoya en modelos de lenguaje alojados: una versión llama a la API de Groq, donde Llama 3 70B, Llama 3 8B y Mixtral 8x7B se cambian desde la barra lateral, y otra responde con Google Gemini. La pregunta no tiene que escribirse: el grabador capta el audio, pydub lo convierte y el reconocimiento de voz lo convierte en el prompt. La barra lateral lleva además la temperatura de muestreo y estadísticas de la conversación, y toda la interfaz está tematizada con CSS sobre un fondo animado.",
+      "de": "Mars ist ein Chat-Assistent, gebaut als Streamlit-Anwendung. Das Gespräch läuft über gehostete Sprachmodelle: Eine Variante ruft die Groq-API auf, wo Llama 3 70B, Llama 3 8B und Mixtral 8x7B in der Seitenleiste gewechselt werden, eine zweite antwortet mit Google Gemini. Die Frage muss nicht getippt werden — der Mikrofonrekorder nimmt Audio auf, pydub wandelt es um, und die Spracherkennung macht daraus den Prompt. In der Seitenleiste liegen außerdem die Sampling-Temperatur und laufende Statistiken des Gesprächs; die gesamte Oberfläche ist mit eigenem CSS über einem animierten Hintergrund gestaltet.",
+      "ar": "‏Mars مساعد محادثة مبني كتطبيق Streamlit. يعتمد الحوار على نماذج لغوية مستضافة: نسخة تستدعي واجهة Groq حيث يمكن تبديل Llama 3 70B وLlama 3 8B وMixtral 8x7B من الشريط الجانبي، ونسخة أخرى تجيب عبر Google Gemini. ولا يلزم كتابة السؤال: فمسجّل الميكروفون يلتقط الصوت، ويحوّله pydub، ويحوّله التعرّف على الكلام إلى نصّ الطلب. ويضم الشريط الجانبي كذلك درجة العشوائية وإحصاءات جارية عن المحادثة، والواجهة كلها منسَّقة بـCSS مخصّص فوق خلفية متحركة."
     },
     "features": {
       "en": [
-        "Natural-language conversation and intent understanding",
-        "Context-aware responses for a smooth chat experience",
-        "Extensible NLP pipeline"
+        "Three models switchable from the sidebar: Llama 3 70B, Llama 3 8B and Mixtral 8x7B through Groq",
+        "A second variant of the app that answers with Google Gemini",
+        "Voice input: record a question, transcribe it and send it as the prompt",
+        "Sampling temperature and live conversation statistics in the sidebar",
+        "Custom-themed Streamlit interface over an animated background"
       ],
       "fr": [
-        "Conversation en langage naturel et compréhension de l'intention",
-        "Réponses contextuelles pour une expérience de chat fluide",
-        "Pipeline NLP extensible"
+        "Trois modèles interchangeables depuis la barre latérale : Llama 3 70B, Llama 3 8B et Mixtral 8x7B via Groq",
+        "Une seconde variante de l'application qui répond avec Google Gemini",
+        "Entrée vocale : enregistrer une question, la transcrire et l'envoyer comme invite",
+        "Température d'échantillonnage et statistiques de conversation dans la barre latérale",
+        "Interface Streamlit personnalisée sur un fond animé"
       ],
       "es": [
-        "Conversación en lenguaje natural y comprensión de la intención",
-        "Respuestas contextuales para una experiencia de chat fluida",
-        "Pipeline de NLP extensible"
+        "Tres modelos intercambiables desde la barra lateral: Llama 3 70B, Llama 3 8B y Mixtral 8x7B vía Groq",
+        "Una segunda variante de la aplicación que responde con Google Gemini",
+        "Entrada por voz: grabar una pregunta, transcribirla y enviarla como prompt",
+        "Temperatura de muestreo y estadísticas de la conversación en la barra lateral",
+        "Interfaz Streamlit personalizada sobre un fondo animado"
       ],
       "de": [
-        "Natürlichsprachliche Konversation und Absichtserkennung",
-        "Kontextbewusste Antworten für ein flüssiges Chat-Erlebnis",
-        "Erweiterbare NLP-Pipeline"
+        "Drei Modelle in der Seitenleiste wechselbar: Llama 3 70B, Llama 3 8B und Mixtral 8x7B über Groq",
+        "Eine zweite Variante der App, die mit Google Gemini antwortet",
+        "Spracheingabe: Frage aufnehmen, transkribieren und als Prompt senden",
+        "Sampling-Temperatur und laufende Gesprächsstatistiken in der Seitenleiste",
+        "Eigens gestaltete Streamlit-Oberfläche über animiertem Hintergrund"
       ],
       "ar": [
-        "محادثة باللغة الطبيعية وفهم لنية المستخدم",
-        "ردود واعية بالسياق لتجربة محادثة سلِسة",
-        "خط معالجة لغوية قابل للتوسيع"
+        "ثلاثة نماذج قابلة للتبديل من الشريط الجانبي: Llama 3 70B وLlama 3 8B وMixtral 8x7B عبر Groq",
+        "نسخة ثانية من التطبيق تجيب عبر Google Gemini",
+        "إدخال صوتي: تسجيل السؤال ونسخه نصّاً وإرساله كطلب",
+        "درجة العشوائية وإحصاءات المحادثة في الشريط الجانبي",
+        "واجهة Streamlit منسَّقة خصيصاً فوق خلفية متحركة"
       ]
     },
     "accent": "#fb7185",
     "github": "https://github.com/mohamedraedbouhali/Chat-bot",
-    "status": "done"
+    "status": "done",
+    "year": "2025",
+    "highlights": [
+      {
+        "num": "3",
+        "label": {
+          "en": "Models to choose from",
+          "fr": "Modèles au choix",
+          "es": "Modelos a elegir",
+          "de": "Modelle zur Auswahl",
+          "ar": "نماذج للاختيار بينها"
+        }
+      },
+      {
+        "num": "2",
+        "label": {
+          "en": "Ways in: typing or voice",
+          "fr": "Entrées : clavier ou voix",
+          "es": "Entradas: teclado o voz",
+          "de": "Eingaben: Tippen oder Sprache",
+          "ar": "طريقتان للإدخال: الكتابة أو الصوت"
+        }
+      },
+      {
+        "num": "2048",
+        "label": {
+          "en": "Max tokens per answer",
+          "fr": "Tokens maximum par réponse",
+          "es": "Tokens máximos por respuesta",
+          "de": "Maximale Tokens pro Antwort",
+          "ar": "أقصى عدد رموز للإجابة"
+        }
+      }
+    ]
   },
   "escape": {
     "category": "game",
     "image": "assets/img/escape.webp",
     "featured": false,
     "stack": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "PHP"
+      "React (Vite)",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "JWT",
+      "bcryptjs",
+      "Helmet",
+      "Nodemailer",
+      "Server-Sent Events",
+      "Docker Compose",
+      "Nginx"
     ],
     "featureIcons": [
+      "fa-ghost",
       "fa-calendar-check",
-      "fa-user-gear",
-      "fa-window-restore"
+      "fa-user-shield",
+      "fa-envelope-open-text",
+      "fa-cubes"
     ],
     "title": "The Room Escape Games",
     "tagline": {
-      "en": "Website & booking system for an escape-game business in Tunis",
-      "fr": "Site web & système de réservation pour un escape game à Tunis",
-      "es": "Sitio web y sistema de reservas para un escape game en Túnez",
-      "de": "Website & Buchungssystem für ein Escape-Game in Tunis",
-      "ar": "موقع ونظام حجز لنشاط ألعاب الهروب في تونس"
+      "en": "Booking site and admin back-office for an escape-game venue in Tunis",
+      "fr": "Site de réservation et back-office d'administration pour un escape game à Tunis",
+      "es": "Sitio de reservas y back-office de administración para un escape room en Túnez",
+      "de": "Buchungsseite und Admin-Backoffice für einen Escape-Room in Tunis",
+      "ar": "موقع حجز ولوحة إدارة خلفية لقاعة ألعاب هروب في تونس"
     },
     "overview": {
-      "en": "The Room Escape Games is a modern, multi-page website for an escape-game business in Tunis. It pairs a player-facing booking experience with an admin dashboard, making it easy for visitors to reserve a session and for the team to manage the schedule behind the scenes.",
-      "fr": "The Room Escape Games est un site web moderne multi-pages pour une entreprise d'escape game à Tunis. Il associe une expérience de réservation côté joueur à un tableau de bord administrateur, permettant aux visiteurs de réserver une session et à l'équipe de gérer le planning en coulisses.",
-      "es": "The Room Escape Games es un sitio web moderno de varias páginas para un negocio de escape game en Túnez. Combina una experiencia de reserva para el jugador con un panel de administración, facilitando que los visitantes reserven una sesión y que el equipo gestione la agenda entre bastidores.",
-      "de": "The Room Escape Games ist eine moderne, mehrseitige Website für ein Escape-Game-Unternehmen in Tunis. Sie verbindet ein Buchungserlebnis für Spieler mit einem Admin-Dashboard, sodass Besucher einfach eine Session reservieren und das Team den Zeitplan im Hintergrund verwalten kann.",
-      "ar": "The Room Escape Games موقع ويب حديث متعدّد الصفحات لنشاط ألعاب الهروب في تونس. يجمع بين تجربة حجز موجّهة للّاعب ولوحة تحكم إدارية، مما يسهّل على الزوّار حجز جلسة وعلى الفريق إدارة الجدول خلف الكواليس."
+      "en": "The Room is an escape-game venue in Tunis, and this project is its whole web presence in a single repository. A public React site lets visitors browse the six 60-minute scenarios — Saw chapters I and II, Pirates des Caraïbes, Le Cannibal, Guantánamo and Mafia — in French or English, then pick a date and a time slot and book online. A separate React dashboard is where the staff runs the business. Behind both sits an Express REST API on PostgreSQL, with JWT-protected admin routes, bcrypt password hashing, Helmet headers and booking confirmations sent by Nodemailer; new reservations reach the dashboard live over server-sent events. The admin side covers a reservation calendar, manual bookings, scenario and availability editing, revenue tracking, email templates, notifications, admin accounts and Excel or PDF exports of the booking history. Database, API, public site and dashboard each run in their own container — the two front ends behind Nginx — and the whole stack comes up with a single docker compose up; the API ships with its own test and load scripts.",
+      "fr": "The Room est un escape game à Tunis, et ce projet rassemble toute sa présence web dans un seul dépôt. Un site public en React permet de parcourir les six scénarios de 60 minutes — Saw chapitres I et II, Pirates des Caraïbes, Le Cannibal, Guantánamo et Mafia — en français ou en anglais, puis de choisir une date et un créneau et de réserver en ligne. Un tableau de bord React distinct sert à l'équipe pour piloter l'activité. Derrière les deux, une API REST Express sur PostgreSQL, avec routes d'administration protégées par JWT, mots de passe hachés avec bcrypt, en-têtes Helmet et confirmations de réservation envoyées par Nodemailer ; les nouvelles réservations arrivent en direct sur le tableau de bord via des server-sent events. Côté administration : calendrier des réservations, réservations manuelles, édition des scénarios et des disponibilités, suivi du chiffre d'affaires, modèles d'e-mails, notifications, comptes administrateurs et exports Excel ou PDF de l'historique. Base de données, API, site public et tableau de bord tournent chacun dans leur conteneur — les deux front-ends derrière Nginx — et l'ensemble démarre avec un seul docker compose up ; l'API est livrée avec ses propres scripts de test et de charge.",
+      "es": "The Room es un escape room en Túnez, y este proyecto reúne toda su presencia web en un solo repositorio. Un sitio público en React permite recorrer los seis escenarios de 60 minutos —Saw capítulos I y II, Piratas del Caribe, Le Cannibal, Guantánamo y Mafia— en francés o inglés, elegir fecha y franja horaria y reservar en línea. Un panel React aparte es el que usa el equipo para gestionar el negocio. Detrás de ambos hay una API REST Express sobre PostgreSQL, con rutas de administración protegidas por JWT, contraseñas cifradas con bcrypt, cabeceras Helmet y confirmaciones de reserva enviadas con Nodemailer; las nuevas reservas llegan al panel en directo mediante server-sent events. La administración cubre calendario de reservas, reservas manuales, edición de escenarios y disponibilidad, seguimiento de ingresos, plantillas de correo, notificaciones, cuentas de administrador y exportaciones a Excel o PDF del histórico. Base de datos, API, sitio público y panel corren cada uno en su contenedor —los dos front-ends tras Nginx— y todo arranca con un único docker compose up; la API incluye sus propios scripts de prueba y de carga.",
+      "de": "The Room ist ein Escape-Room in Tunis, und dieses Projekt bündelt seinen gesamten Webauftritt in einem einzigen Repository. Eine öffentliche React-Seite zeigt die sechs 60-Minuten-Szenarien — Saw Kapitel I und II, Pirates des Caraïbes, Le Cannibal, Guantánamo und Mafia — auf Französisch oder Englisch; Datum und Zeitfenster werden gewählt und online gebucht. Ein eigenes React-Dashboard dient dem Team zur Steuerung des Betriebs. Dahinter liegt eine Express-REST-API auf PostgreSQL, mit JWT-geschützten Admin-Routen, bcrypt-gehashten Passwörtern, Helmet-Headern und Buchungsbestätigungen per Nodemailer; neue Reservierungen erreichen das Dashboard live über Server-Sent Events. Die Verwaltung umfasst Reservierungskalender, manuelle Buchungen, Bearbeitung von Szenarien und Verfügbarkeiten, Umsatzverfolgung, E-Mail-Vorlagen, Benachrichtigungen, Admin-Konten und Excel- oder PDF-Exporte der Buchungshistorie. Datenbank, API, öffentliche Seite und Dashboard laufen je in einem eigenen Container — die beiden Frontends hinter Nginx — und der ganze Stack startet mit einem einzigen docker compose up; die API bringt eigene Test- und Lastskripte mit.",
+      "ar": "‏The Room قاعة ألعاب هروب في تونس، وهذا المشروع يجمع حضورها الرقمي كاملاً في مستودع واحد. موقع عام مبني بـReact يتيح تصفّح الستة سيناريوهات ومدّة كلٍّ منها 60 دقيقة — Saw بجزأيه الأول والثاني، وPirates des Caraïbes، وLe Cannibal، وGuantánamo، وMafia — بالفرنسية أو الإنجليزية، ثم اختيار التاريخ والموعد والحجز عبر الإنترنت. وهناك لوحة تحكم مستقلة بـReact يديرعبرها الفريق النشاط. وخلفهما واجهة REST برمجية بـExpress فوق PostgreSQL، بمسارات إدارة محمية بـJWT وكلمات مرور مجزّأة بـbcrypt وترويسات Helmet وتأكيدات حجز تُرسَل بـNodemailer؛ وتصل الحجوزات الجديدة إلى اللوحة مباشرةً عبر أحداث الخادم (SSE). وتشمل الإدارة تقويم الحجوزات والحجز اليدوي وتحرير السيناريوهات والأوقات المتاحة ومتابعة الإيرادات وقوالب البريد والإشعارات وحسابات المشرفين وتصدير السجل إلى Excel أو PDF. وتعمل قاعدة البيانات والواجهة البرمجية والموقع العام ولوحة التحكم كلٌّ في حاويته — والواجهتان خلف Nginx — وتنطلق المنظومة كلها بأمر docker compose up واحد؛ كما تأتي الواجهة البرمجية بسكربتات اختبار وحِمل خاصة بها."
     },
     "features": {
       "en": [
-        "Player-facing booking experience",
-        "Admin dashboard to manage sessions and reservations",
-        "Modern multi-page design"
+        "Public site in French and English: six scenarios with their duration and group size, booked by date and time slot",
+        "Admin dashboard: reservation calendar, manual bookings, scenario and availability editing, revenue and notifications",
+        "Express + PostgreSQL API with JWT-protected admin routes, bcrypt hashing and Helmet headers",
+        "Confirmation e-mails through Nodemailer and live dashboard updates over server-sent events",
+        "Four containers — database, API, public site and dashboard — brought up with one docker compose up"
       ],
       "fr": [
-        "Expérience de réservation côté joueur",
-        "Tableau de bord admin pour gérer les sessions et les réservations",
-        "Design moderne multi-pages"
+        "Site public en français et en anglais : six scénarios avec leur durée et leur nombre de joueurs, réservés par date et créneau",
+        "Tableau de bord : calendrier des réservations, réservations manuelles, édition des scénarios et disponibilités, chiffre d'affaires et notifications",
+        "API Express + PostgreSQL avec routes d'administration protégées par JWT, hachage bcrypt et en-têtes Helmet",
+        "E-mails de confirmation via Nodemailer et mises à jour du tableau de bord en direct par server-sent events",
+        "Quatre conteneurs — base, API, site public et tableau de bord — lancés avec un seul docker compose up"
       ],
       "es": [
-        "Experiencia de reserva para el jugador",
-        "Panel de administración para gestionar sesiones y reservas",
-        "Diseño moderno de varias páginas"
+        "Sitio público en francés e inglés: seis escenarios con su duración y número de jugadores, reservados por fecha y franja",
+        "Panel de administración: calendario de reservas, reservas manuales, edición de escenarios y disponibilidad, ingresos y notificaciones",
+        "API Express + PostgreSQL con rutas de administración protegidas por JWT, cifrado bcrypt y cabeceras Helmet",
+        "Correos de confirmación con Nodemailer y actualizaciones del panel en directo mediante server-sent events",
+        "Cuatro contenedores —base de datos, API, sitio público y panel— levantados con un solo docker compose up"
       ],
       "de": [
-        "Buchungserlebnis für Spieler",
-        "Admin-Dashboard zur Verwaltung von Sessions und Reservierungen",
-        "Modernes mehrseitiges Design"
+        "Öffentliche Seite auf Französisch und Englisch: sechs Szenarien mit Dauer und Gruppengröße, gebucht nach Datum und Zeitfenster",
+        "Admin-Dashboard: Reservierungskalender, manuelle Buchungen, Bearbeitung von Szenarien und Verfügbarkeiten, Umsatz und Benachrichtigungen",
+        "Express-+-PostgreSQL-API mit JWT-geschützten Admin-Routen, bcrypt-Hashing und Helmet-Headern",
+        "Bestätigungs-E-Mails über Nodemailer und Live-Updates im Dashboard per Server-Sent Events",
+        "Vier Container — Datenbank, API, öffentliche Seite und Dashboard — mit einem docker compose up gestartet"
       ],
       "ar": [
-        "تجربة حجز موجّهة للّاعب",
-        "لوحة تحكم إدارية لإدارة الجلسات والحجوزات",
-        "تصميم حديث متعدّد الصفحات"
+        "موقع عام بالفرنسية والإنجليزية: ستة سيناريوهات بمدّتها وعدد لاعبيها، تُحجز بالتاريخ والموعد",
+        "لوحة إدارة: تقويم الحجوزات والحجز اليدوي وتحرير السيناريوهات والأوقات المتاحة والإيرادات والإشعارات",
+        "واجهة برمجية بـExpress وPostgreSQL بمسارات إدارة محمية بـJWT وتجزئة bcrypt وترويسات Helmet",
+        "رسائل تأكيد عبر Nodemailer وتحديثات مباشرة للوحة عبر أحداث الخادم (SSE)",
+        "أربع حاويات — قاعدة البيانات والواجهة البرمجية والموقع العام ولوحة التحكم — تنطلق بأمر docker compose up واحد"
       ]
     },
     "accent": "#fbbf24",
-    "status": "done"
+    "status": "done",
+    "github": "https://github.com/mohamedraedbouhali/escape-room-site",
+    "year": "2026",
+    "highlights": [
+      {
+        "num": "6",
+        "label": {
+          "en": "Escape scenarios on offer",
+          "fr": "Scénarios proposés",
+          "es": "Escenarios disponibles",
+          "de": "Angebotene Szenarien",
+          "ar": "سيناريو هروب متاح"
+        }
+      },
+      {
+        "num": "60 min",
+        "label": {
+          "en": "Per session, 2 to 9 players",
+          "fr": "Par session, de 2 à 9 joueurs",
+          "es": "Por sesión, de 2 a 9 jugadores",
+          "de": "Pro Sitzung, 2 bis 9 Spieler",
+          "ar": "لكل جلسة، من 2 إلى 9 لاعبين"
+        }
+      },
+      {
+        "num": "2",
+        "label": {
+          "en": "Interface languages (FR / EN)",
+          "fr": "Langues de l'interface (FR / EN)",
+          "es": "Idiomas de la interfaz (FR / EN)",
+          "de": "Oberflächensprachen (FR / EN)",
+          "ar": "لغتان للواجهة (الفرنسية والإنجليزية)"
+        }
+      },
+      {
+        "num": "4",
+        "label": {
+          "en": "Containers in one compose stack",
+          "fr": "Conteneurs dans une seule stack compose",
+          "es": "Contenedores en una sola stack compose",
+          "de": "Container in einem Compose-Stack",
+          "ar": "حاويات في منظومة compose واحدة"
+        }
+      }
+    ],
+    "pipeline": [
+      {
+        "icon": "fa-ghost",
+        "t": {
+          "en": "Browse",
+          "fr": "Parcourir",
+          "es": "Explorar",
+          "de": "Stöbern",
+          "ar": "التصفّح"
+        },
+        "d": {
+          "en": "The public site lists the six scenarios with their duration, group size and atmosphere, in French or English.",
+          "fr": "Le site public liste les six scénarios avec leur durée, leur nombre de joueurs et leur ambiance, en français ou en anglais.",
+          "es": "El sitio público lista los seis escenarios con su duración, número de jugadores y ambiente, en francés o inglés.",
+          "de": "Die öffentliche Seite listet die sechs Szenarien mit Dauer, Gruppengröße und Atmosphäre, auf Französisch oder Englisch.",
+          "ar": "يعرض الموقع العام السيناريوهات الستة بمدّتها وعدد لاعبيها وأجوائها، بالفرنسية أو الإنجليزية."
+        }
+      },
+      {
+        "icon": "fa-calendar-check",
+        "t": {
+          "en": "Book",
+          "fr": "Réserver",
+          "es": "Reservar",
+          "de": "Buchen",
+          "ar": "الحجز"
+        },
+        "d": {
+          "en": "A date and a time slot are chosen in the booking modal; the API checks them against the scenario's availability before accepting.",
+          "fr": "Une date et un créneau sont choisis dans la fenêtre de réservation ; l'API les confronte aux disponibilités du scénario avant d'accepter.",
+          "es": "Se eligen fecha y franja en la ventana de reserva; la API las contrasta con la disponibilidad del escenario antes de aceptar.",
+          "de": "Datum und Zeitfenster werden im Buchungsdialog gewählt; die API prüft sie gegen die Verfügbarkeit des Szenarios, bevor sie annimmt.",
+          "ar": "يُختار التاريخ والموعد في نافذة الحجز، وتتحقق الواجهة البرمجية منهما أمام أوقات السيناريو المتاحة قبل القبول."
+        }
+      },
+      {
+        "icon": "fa-envelope-open-text",
+        "t": {
+          "en": "Confirm",
+          "fr": "Confirmer",
+          "es": "Confirmar",
+          "de": "Bestätigen",
+          "ar": "التأكيد"
+        },
+        "d": {
+          "en": "The reservation is written to PostgreSQL, a confirmation e-mail goes out through Nodemailer, and the dashboard is notified live.",
+          "fr": "La réservation est écrite dans PostgreSQL, un e-mail de confirmation part via Nodemailer, et le tableau de bord est notifié en direct.",
+          "es": "La reserva se escribe en PostgreSQL, sale un correo de confirmación por Nodemailer y el panel recibe el aviso en directo.",
+          "de": "Die Reservierung wird in PostgreSQL geschrieben, eine Bestätigungs-E-Mail geht über Nodemailer raus, und das Dashboard wird live benachrichtigt.",
+          "ar": "يُسجَّل الحجز في PostgreSQL، وتُرسَل رسالة تأكيد عبر Nodemailer، وتُخطَر لوحة التحكم مباشرةً."
+        }
+      },
+      {
+        "icon": "fa-user-shield",
+        "t": {
+          "en": "Manage",
+          "fr": "Gérer",
+          "es": "Gestionar",
+          "de": "Verwalten",
+          "ar": "الإدارة"
+        },
+        "d": {
+          "en": "Staff sign in with JWT to the calendar: manual bookings, scenarios and prices, revenue, e-mail templates and Excel or PDF exports.",
+          "fr": "L'équipe se connecte en JWT au calendrier : réservations manuelles, scénarios et tarifs, chiffre d'affaires, modèles d'e-mails et exports Excel ou PDF.",
+          "es": "El equipo entra con JWT al calendario: reservas manuales, escenarios y tarifas, ingresos, plantillas de correo y exportaciones a Excel o PDF.",
+          "de": "Das Team meldet sich per JWT am Kalender an: manuelle Buchungen, Szenarien und Preise, Umsatz, E-Mail-Vorlagen und Excel- oder PDF-Exporte.",
+          "ar": "يسجّل الفريق دخوله بـJWT إلى التقويم: حجوزات يدوية وسيناريوهات وأسعار وإيرادات وقوالب بريد وتصدير إلى Excel أو PDF."
+        }
+      }
+    ]
   },
   "hangman": {
     "category": "game",
@@ -1632,43 +1860,47 @@ window.PROJECTS = {
     "featured": false,
     "stack": [
       "Java",
-      "OOP",
-      "CLI"
+      "JavaFX",
+      "FXML",
+      "CSS",
+      "Maven",
+      "JUnit",
+      "OOP"
     ],
     "featureIcons": [
       "fa-gamepad",
-      "fa-keyboard",
-      "fa-code"
+      "fa-desktop",
+      "fa-layer-group"
     ],
     "highlights": [
       {
-        "num": "1P",
+        "num": "6",
         "label": {
-          "en": "Single-player console game",
-          "fr": "Jeu solo en console",
-          "es": "Juego en consola para un jugador",
-          "de": "Einzelspieler-Konsolenspiel",
-          "ar": "لعبة طرفية للاعب واحد"
+          "en": "Wrong guesses allowed",
+          "fr": "Erreurs autorisées",
+          "es": "Fallos permitidos",
+          "de": "Erlaubte Fehlversuche",
+          "ar": "أخطاء مسموح بها"
         }
       },
       {
-        "num": "OOP",
+        "num": "7",
         "label": {
-          "en": "Modular object-oriented design",
-          "fr": "Conception POO modulaire",
-          "es": "Diseño POO modular",
-          "de": "Modulares OOP-Design",
-          "ar": "تصميم كائني التوجّه معياري"
+          "en": "Stages of the hangman drawing",
+          "fr": "Étapes du dessin du pendu",
+          "es": "Etapas del dibujo del ahorcado",
+          "de": "Stufen der Galgenzeichnung",
+          "ar": "مراحل لرسم المشنقة"
         }
       },
       {
-        "num": "100%",
+        "num": "3",
         "label": {
-          "en": "Runs in the command line",
-          "fr": "Fonctionne en ligne de commande",
-          "es": "Se ejecuta en la línea de comandos",
-          "de": "Läuft in der Kommandozeile",
-          "ar": "يعمل بالكامل في سطر الأوامر"
+          "en": "Layers: interface, abstract class, implementation",
+          "fr": "Couches : interface, classe abstraite, implémentation",
+          "es": "Capas: interfaz, clase abstracta, implementación",
+          "de": "Schichten: Interface, abstrakte Klasse, Implementierung",
+          "ar": "طبقات: واجهة وصنف مجرَّد وتنفيذ"
         }
       }
     ],
@@ -1680,48 +1912,59 @@ window.PROJECTS = {
       "ar": "لعبة الرجل المشنوق"
     },
     "tagline": {
-      "en": "Console-based Hangman built in clean object-oriented Java",
-      "fr": "Jeu du pendu en console conçu en Java orienté objet",
-      "es": "Ahorcado en consola construido en Java orientado a objetos",
-      "de": "Konsolen-Galgenmännchen in sauberem objektorientiertem Java",
-      "ar": "لعبة الرجل المشنوق عبر الطرفية بلغة Java كائنية التوجّه"
+      "en": "A desktop Hangman in JavaFX, built on a clean object-oriented core",
+      "fr": "Un pendu de bureau en JavaFX, bâti sur un cœur objet soigné",
+      "es": "Un ahorcado de escritorio en JavaFX, sobre un núcleo orientado a objetos limpio",
+      "de": "Ein Desktop-Galgenmännchen in JavaFX, auf einem sauberen OO-Kern",
+      "ar": "لعبة مشنقة لسطح المكتب بـJavaFX على نواة كائنية التوجّه منظَّمة"
     },
     "overview": {
-      "en": "A single-player, console-based implementation of the classic Hangman word-guessing game, written in Java with a clean object-oriented design. The game runs entirely in the command-line interface and implements the full gameplay loop — random word selection, letter-by-letter guessing, and a live view of the player's progress and remaining attempts. Robust input validation, careful game-state tracking, and thorough error handling keep the experience reliable and forgiving of invalid input, while the OOP structure keeps the logic modular and easy to extend.",
-      "fr": "Une implémentation solo en mode console du jeu classique du pendu, écrite en Java avec une conception orientée objet soignée. Le jeu s'exécute entièrement dans l'interface en ligne de commande et met en œuvre la boucle de jeu complète — sélection aléatoire du mot, devinette lettre par lettre et affichage en direct de la progression du joueur et des tentatives restantes. Une validation robuste des entrées, un suivi rigoureux de l'état du jeu et une gestion complète des erreurs rendent l'expérience fiable et tolérante face aux saisies invalides, tandis que la structure POO garde la logique modulaire et facile à étendre.",
-      "es": "Una implementación para un jugador, basada en consola, del clásico juego del ahorcado, escrita en Java con un diseño orientado a objetos limpio. El juego se ejecuta por completo en la interfaz de línea de comandos e implementa el ciclo de juego completo: selección aleatoria de palabra, adivinanza letra por letra y una vista en vivo del progreso del jugador y los intentos restantes. Una validación robusta de entradas, un seguimiento cuidadoso del estado del juego y un manejo exhaustivo de errores mantienen la experiencia fiable y tolerante ante entradas no válidas, mientras que la estructura POO mantiene la lógica modular y fácil de ampliar.",
-      "de": "Eine konsolenbasierte Einzelspieler-Umsetzung des klassischen Galgenmännchen-Spiels, geschrieben in Java mit einem sauberen objektorientierten Design. Das Spiel läuft vollständig in der Kommandozeile und implementiert die gesamte Spielschleife — zufällige Wortauswahl, buchstabenweises Raten und eine Live-Anzeige des Spielfortschritts sowie der verbleibenden Versuche. Robuste Eingabevalidierung, sorgfältige Verfolgung des Spielzustands und gründliche Fehlerbehandlung machen das Spiel zuverlässig und nachsichtig gegenüber ungültigen Eingaben, während die OOP-Struktur die Logik modular und leicht erweiterbar hält.",
-      "ar": "تنفيذ للاعب واحد يعمل عبر الطرفية (console) للعبة الرجل المشنوق الكلاسيكية لتخمين الكلمات، مكتوب بلغة Java بتصميم كائني التوجّه نظيف. تعمل اللعبة بالكامل ضمن واجهة سطر الأوامر وتنفّذ حلقة اللعب الكاملة — اختيار عشوائي للكلمة، والتخمين حرفًا حرفًا، وعرض حيّ لتقدّم اللاعب والمحاولات المتبقية. ويضمن التحقق القوي من المدخلات والتتبع الدقيق لحالة اللعبة والمعالجة الشاملة للأخطاء تجربةً موثوقة ومتسامحة مع المدخلات غير الصالحة، بينما يحافظ الهيكل الكائني التوجّه على منطق البرنامج معياريًا وسهل التوسيع."
+      "en": "Hangman Game is a desktop game written in Java with JavaFX. The interface is declared in FXML and styled with its own stylesheet: the hangman drawing advances through seven images, beside the masked word, a letter field and a pane of the letters already tried. The words are French programming vocabulary — PROGRAMMATION, HÉRITAGE, POLYMORPHISME — drawn at random, and a round is lost after six wrong guesses. The rules sit apart from the interface in three layers: a HangmanGame interface, an abstract class holding the state (current word, guessed letters, wrong guesses) and a concrete implementation, so the game logic can be tested or reused behind another front end. The project builds with Maven, with JUnit on the test path.",
+      "fr": "Hangman Game est un jeu de bureau écrit en Java avec JavaFX. L'interface est déclarée en FXML et habillée par sa propre feuille de style : le dessin du pendu avance à travers sept images, à côté du mot masqué, d'un champ de saisie et d'un panneau des lettres déjà essayées. Les mots viennent d'un vocabulaire français de la programmation — PROGRAMMATION, HÉRITAGE, POLYMORPHISME — tirés au hasard, et la partie est perdue après six erreurs. Les règles sont séparées de l'interface en trois couches : une interface HangmanGame, une classe abstraite qui porte l'état (mot courant, lettres devinées, erreurs) et une implémentation concrète, de sorte que la logique peut être testée ou réutilisée derrière un autre front. Le projet se construit avec Maven, JUnit étant sur le chemin de test.",
+      "es": "Hangman Game es un juego de escritorio escrito en Java con JavaFX. La interfaz se declara en FXML y se estiliza con su propia hoja de estilos: el dibujo del ahorcado avanza por siete imágenes, junto a la palabra oculta, un campo de letra y un panel con las letras ya probadas. Las palabras son vocabulario francés de programación —PROGRAMMATION, HÉRITAGE, POLYMORPHISME— elegidas al azar, y la partida se pierde tras seis fallos. Las reglas están separadas de la interfaz en tres capas: una interfaz HangmanGame, una clase abstracta que guarda el estado (palabra actual, letras adivinadas, fallos) y una implementación concreta, de modo que la lógica puede probarse o reutilizarse tras otro front. El proyecto se construye con Maven, con JUnit en el classpath de pruebas.",
+      "de": "Hangman Game ist ein Desktop-Spiel in Java mit JavaFX. Die Oberfläche ist in FXML deklariert und mit einem eigenen Stylesheet gestaltet: Die Galgenzeichnung durchläuft sieben Bilder, daneben das verdeckte Wort, ein Buchstabenfeld und eine Fläche mit den bereits versuchten Buchstaben. Die Wörter stammen aus französischem Programmier-Vokabular — PROGRAMMATION, HÉRITAGE, POLYMORPHISME — und werden zufällig gezogen; nach sechs Fehlversuchen ist die Runde verloren. Die Regeln liegen getrennt von der Oberfläche in drei Schichten: ein HangmanGame-Interface, eine abstrakte Klasse mit dem Zustand (aktuelles Wort, geratene Buchstaben, Fehlversuche) und eine konkrete Implementierung, sodass die Logik testbar und hinter einem anderen Frontend wiederverwendbar ist. Gebaut wird mit Maven, JUnit liegt im Test-Classpath.",
+      "ar": "‏Hangman Game لعبة لسطح المكتب مكتوبة بلغة Java باستخدام JavaFX. الواجهة مُعرَّفة بـFXML ومنسَّقة بورقة أنماط خاصة بها: يتدرّج رسم المشنقة عبر سبع صور، إلى جانب الكلمة المخفية وحقل إدخال الحرف ولوحة بالحروف المجرَّبة. والكلمات من مفردات البرمجة الفرنسية — PROGRAMMATION وHÉRITAGE وPOLYMORPHISME — تُسحب عشوائياً، وتُخسر الجولة بعد ستة أخطاء. وقواعد اللعبة منفصلة عن الواجهة في ثلاث طبقات: واجهة HangmanGame، وصنف مجرَّد يحمل الحالة (الكلمة الحالية والحروف المجرَّبة وعدد الأخطاء)، وتنفيذ ملموس، بحيث يمكن اختبار المنطق أو إعادة استعماله خلف واجهة أخرى. ويُبنى المشروع بـMaven مع JUnit في مسار الاختبار."
     },
     "features": {
       "en": [
-        "Full gameplay loop with random word selection",
-        "Robust input validation and game-state tracking",
-        "Thorough error handling in a modular OOP design"
+        "JavaFX desktop interface declared in FXML and styled with its own CSS",
+        "A hangman drawing that advances through seven stages, six wrong guesses allowed",
+        "Random words drawn from a French programming vocabulary list",
+        "Game rules kept apart from the UI: interface, abstract base class and implementation",
+        "Maven build with JUnit on the test path"
       ],
       "fr": [
-        "Boucle de jeu complète avec sélection aléatoire du mot",
-        "Validation robuste des entrées et suivi de l'état du jeu",
-        "Gestion complète des erreurs dans une conception POO modulaire"
+        "Interface de bureau JavaFX déclarée en FXML et habillée par son propre CSS",
+        "Un dessin du pendu qui avance en sept étapes, six erreurs autorisées",
+        "Mots tirés au hasard dans un vocabulaire français de la programmation",
+        "Règles du jeu séparées de l'interface : interface, classe abstraite et implémentation",
+        "Build Maven avec JUnit sur le chemin de test"
       ],
       "es": [
-        "Ciclo de juego completo con selección aleatoria de palabras",
-        "Validación robusta de entradas y seguimiento del estado del juego",
-        "Manejo exhaustivo de errores en un diseño POO modular"
+        "Interfaz de escritorio JavaFX declarada en FXML y estilizada con su propio CSS",
+        "Un dibujo del ahorcado que avanza en siete etapas, con seis fallos permitidos",
+        "Palabras elegidas al azar de un vocabulario francés de programación",
+        "Reglas separadas de la interfaz: interfaz, clase abstracta e implementación",
+        "Build con Maven y JUnit en el classpath de pruebas"
       ],
       "de": [
-        "Vollständige Spielschleife mit zufälliger Wortauswahl",
-        "Robuste Eingabevalidierung und Verfolgung des Spielzustands",
-        "Gründliche Fehlerbehandlung in modularem OOP-Design"
+        "JavaFX-Desktopoberfläche, in FXML deklariert und mit eigenem CSS gestaltet",
+        "Eine Galgenzeichnung in sieben Stufen, sechs Fehlversuche erlaubt",
+        "Zufällige Wörter aus einer französischen Programmier-Vokabelliste",
+        "Spielregeln getrennt von der Oberfläche: Interface, abstrakte Klasse, Implementierung",
+        "Maven-Build mit JUnit im Test-Classpath"
       ],
       "ar": [
-        "حلقة لعب كاملة مع اختيار عشوائي للكلمة",
-        "تحقق قوي من المدخلات وتتبع لحالة اللعبة",
-        "معالجة شاملة للأخطاء ضمن تصميم كائني التوجّه معياري"
+        "واجهة سطح مكتب بـJavaFX مُعرَّفة بـFXML ومنسَّقة بورقة CSS خاصة بها",
+        "رسم مشنقة يتدرّج عبر سبع مراحل، مع السماح بستة أخطاء",
+        "كلمات تُسحب عشوائياً من قائمة مفردات برمجية بالفرنسية",
+        "قواعد اللعبة منفصلة عن الواجهة: واجهة برمجية وصنف مجرَّد وتنفيذ",
+        "بناء بـMaven مع JUnit في مسار الاختبار"
       ]
     },
     "accent": "#a3e635",
     "github": "https://github.com/mohamedraedbouhali/Hangman-Game",
-    "status": "done"
+    "status": "done",
+    "year": "2025"
   }
 };
